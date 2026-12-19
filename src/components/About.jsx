@@ -1,125 +1,128 @@
 import { motion } from 'framer-motion';
 
-const aboutSections = [
+const pillars = [
   {
-    id: "quienes-somos",
-    name: "Quiénes Somos",
-    subtitle: "Especialistas en Tecnología B2B",
-    description: "Somos una empresa peruana privada especialista en diseño web, desarrollo de software, ciencia de datos y consultoría tecnológica. Nuestra agilidad nos permite ofrecer soluciones personalizadas, garantizando calidad e innovación en cada línea de código.",
-    benefits: ["Equipo de 2 a 10 expertos", "Metodologías ágiles", "Enfoque 100% corporativo", "Desarrollo local (Perú)"],
-    color: "amber",
-    icon: (
-      <svg className="w-6 h-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-      </svg>
-    )
+    num: '01',
+    name: 'Quiénes Somos',
+    subtitle: 'Especialistas en Tecnología B2B',
+    description:
+      'Somos una empresa peruana privada especialista en diseño web, desarrollo de software, ciencia de datos y consultoría tecnológica. Nuestra agilidad nos permite ofrecer soluciones personalizadas, garantizando calidad e innovación en cada línea de código.',
+    benefits: ['Equipo de 2 a 10 expertos', 'Metodologías ágiles', 'Enfoque 100% corporativo', 'Desarrollo local (Perú)'],
+    dark: false,
   },
   {
-    id: "mision",
-    name: "Nuestra Misión",
-    subtitle: "Impulsando el Ecosistema Digital",
-    description: "Nuestra misión es construir un ecosistema digital donde las empresas puedan operar a su máxima capacidad. Optimizamos el rendimiento de tu empresa con software a medida y transformamos ideas en soluciones escalables.",
-    benefits: ["Escalabilidad absoluta", "Transformación Digital", "Eficiencia Operativa", "Seguridad de Datos"],
-    color: "orange",
-    icon: (
-      <svg className="w-6 h-6 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-      </svg>
-    )
+    num: '02',
+    name: 'Nuestra Misión',
+    subtitle: 'Impulsando el Ecosistema Digital',
+    description:
+      'Nuestra misión es construir un ecosistema digital donde las empresas puedan operar a su máxima capacidad. Optimizamos el rendimiento de tu empresa con software a medida y transformamos ideas en soluciones escalables.',
+    benefits: ['Escalabilidad absoluta', 'Transformación Digital', 'Eficiencia Operativa', 'Seguridad de Datos'],
+    dark: true,
   },
   {
-    id: "experiencia",
-    name: "Experiencia Multisectorial",
-    subtitle: "Soluciones para industrias clave",
-    description: "Contamos con amplia experiencia creando soluciones robustas para sectores altamente exigentes como la minería, agricultura y otras industrias clave que requieren sistemas precisos y eficientes.",
-    benefits: ["Minería", "Agricultura", "Comercio B2B", "Servicios Empresariales"],
-    color: "red",
-    icon: (
-      <svg className="w-6 h-6 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-      </svg>
-    )
-  }
+    num: '03',
+    name: 'Experiencia Multisectorial',
+    subtitle: 'Soluciones para industrias clave',
+    description:
+      'Contamos con amplia experiencia creando soluciones robustas para sectores altamente exigentes como la minería, agricultura y otras industrias clave que requieren sistemas precisos y eficientes.',
+    benefits: ['Minería', 'Agricultura', 'Comercio B2B', 'Servicios Empresariales'],
+    dark: false,
+  },
 ];
-
-// Helper to get hex colors
-const getColorHex = (color) => {
-  const map = {
-    'amber': '#fbbf24',
-    'orange': '#fb923c',
-    'red': '#f87171',
-    'emerald': '#34d399'
-  };
-  return map[color] || '#fb923c';
-};
 
 export default function About() {
   return (
-    <section className="pt-8 pb-12 sm:pt-12 sm:pb-16 relative overflow-hidden">
+    <section className="bg-[#F7F6F2] text-[#111113] py-16 md:py-24 border-b border-[#E4E4E7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-6 md:mb-10"
-        >
-          <div className="flex items-center justify-center gap-3 mb-2.5">
-            <div className="h-[2px] w-6 md:w-10 bg-gradient-to-r from-amber-400 to-red-500 rounded-full"></div>
-            <span className="text-[10px] md:text-xs font-bold tracking-widest text-orange-400 uppercase">
-              AlphaSoft Innovation
+        {/* Editorial Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 mb-14 border-b border-[#E4E4E7]">
+          <div className="lg:col-span-8">
+            <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#EA580C] mb-3">
+              01 / Sobre Nosotros
             </span>
-            <div className="h-[2px] w-6 md:w-10 bg-gradient-to-l from-amber-400 to-red-500 rounded-full"></div>
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#111113]">
+              Ingeniería de software pensada para la operación real.
+            </h1>
           </div>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2.5 text-white leading-tight">
-            Nuestra <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-red-500">Identidad</span>
-          </h2>
-          <p className="text-xs text-slate-400 leading-relaxed px-2 sm:px-0">
-            Conoce el núcleo operativo, la visión y la experiencia que respaldan cada proyecto tecnológico que desarrollamos.
-          </p>
-        </motion.div>
-        
-        <div className="space-y-4 lg:space-y-5">
-          {aboutSections.map((section, index) => (
-            <motion.div 
-              key={section.id}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7 }}
-              className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-5 items-center bg-slate-900/40 border border-slate-800 rounded-2xl p-4 sm:p-5 hover:bg-slate-900/60 hover:border-orange-500/30 transition-colors`}
+          <div className="lg:col-span-4">
+            <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
+              Construimos herramientas digitales duraderas para empresas en Perú que buscan orden, velocidad y control total de su tecnología.
+            </p>
+          </div>
+        </div>
+
+        {/* 3-Col Editorial Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
+          {pillars.map((item, idx) => (
+            <motion.div
+              key={item.num}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              className={`rounded-2xl p-7 sm:p-8 flex flex-col justify-between border ${
+                item.dark
+                  ? 'bg-[#0E0E11] text-white border-[#27272A]'
+                  : 'bg-white text-[#111113] border-[#E4E4E7]'
+              }`}
             >
-              <div className={`w-12 h-12 shrink-0 rounded-xl flex items-center justify-center border shadow-lg`} 
-                   style={{ 
-                     borderColor: getColorHex(section.color),
-                     backgroundColor: 'rgba(15, 23, 42, 0.8)'
-                   }}>
-                {section.icon}
-              </div>
-              
-              <div className="flex-1 text-center sm:text-left flex flex-col items-center sm:items-start lg:block">
-                <h2 className="text-sm sm:text-base font-bold text-white mb-0.5">{section.name}</h2>
-                <h3 className="text-[10px] font-bold tracking-wider uppercase mb-1.5" 
-                    style={{ color: getColorHex(section.color) }}>
-                  {section.subtitle}
-                </h3>
-                <p className="text-slate-300 text-xs mb-3 leading-relaxed">
-                  {section.description}
-                </p>
-                
-                <div className="grid sm:grid-cols-2 gap-1.5 md:gap-2 w-full">
-                  {section.benefits.map((benefit, i) => (
-                    <div key={i} className="flex items-center justify-center sm:justify-start gap-2">
-                      <svg className="w-3.5 h-3.5 text-orange-500/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span className="text-slate-400 text-[11px] font-medium text-left">{benefit}</span>
-                    </div>
-                  ))}
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="text-xs font-mono font-semibold text-[#EA580C]">{item.num}</span>
+                  <span
+                    className={`text-[11px] font-medium px-2.5 py-1 rounded-md ${
+                      item.dark
+                        ? 'bg-[#18181B] text-zinc-400 border border-[#27272A]'
+                        : 'bg-[#F4F4F5] text-[#52525B]'
+                    }`}
+                  >
+                    {item.subtitle}
+                  </span>
                 </div>
+
+                <h2 className={`text-2xl font-bold tracking-tight mb-3 ${item.dark ? 'text-white' : 'text-[#111113]'}`}>
+                  {item.name}
+                </h2>
+                <p className={`text-sm leading-relaxed mb-6 ${item.dark ? 'text-zinc-400' : 'text-[#52525B]'}`}>
+                  {item.description}
+                </p>
+              </div>
+
+              <div className={`pt-5 border-t ${item.dark ? 'border-[#27272A]' : 'border-[#E4E4E7]'}`}>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {item.benefits.map((b) => (
+                    <li key={b} className="flex items-center gap-2 text-xs font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C] shrink-0" />
+                      <span className={item.dark ? 'text-zinc-300' : 'text-[#27272A]'}>{b}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Bottom CTA Strip */}
+        <div className="bg-[#0E0E11] text-white rounded-2xl border border-[#27272A] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-1.5">
+              ¿Listo para trabajar con un equipo técnico directo?
+            </h3>
+            <p className="text-sm text-zinc-400">
+              Agenda una reunión de diagnóstico sin costo y revisemos la arquitectura de tu proyecto.
+            </p>
+          </div>
+          <a
+            href={`https://wa.me/51959464155?text=${encodeURIComponent('Hola AlphaSoft, me gustaría conversar sobre un proyecto para mi empresa.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-semibold rounded-lg transition-colors shrink-0 cursor-pointer"
+          >
+            <span>Agendar Diagnóstico</span>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>
