@@ -10,53 +10,58 @@ const technologies = [
   { name: 'PostgreSQL', icon: '/icons/tech/postgresql.svg' },
   { name: 'Astro', icon: '/icons/tech/astro.svg' },
   { name: 'Java', icon: '/icons/tech/java.svg' },
-  { name: 'AWS', icon: '/icons/tech/aws.svg' }
+  { name: 'AWS', icon: '/icons/tech/aws.svg' },
 ];
 
 export default function Technologies() {
-  // Duplicamos el arreglo para hacer el efecto de scroll infinito
   const duplicatedTech = [...technologies, ...technologies];
 
   return (
-    <section className="py-10 md:py-14 border-y border-slate-800 bg-slate-950 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 md:mb-8 text-center">
-        <div className="flex items-center justify-center gap-3 mb-2.5">
-          <div className="h-[2px] w-6 md:w-10 bg-gradient-to-r from-amber-400 to-red-500 rounded-full"></div>
-          <span className="text-[10px] md:text-xs font-bold tracking-widest text-orange-400 uppercase">
-            Tecnologías Modernas
+    <section className="py-14 md:py-20 bg-[#F7F6F2] text-[#111113] border-b border-[#E4E4E7] overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 md:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#EA580C] mb-2">
+            03 / Stack Tecnológico
           </span>
-          <div className="h-[2px] w-6 md:w-10 bg-gradient-to-l from-amber-400 to-red-500 rounded-full"></div>
+          <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#111113]">
+            Herramientas probadas en producción.
+          </h3>
         </div>
-        <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-1.5">
-          Nuestro <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-red-500">Stack Tecnológico</span>
-        </h3>
-        <p className="text-xs sm:text-sm text-slate-400 px-2 sm:px-0">Dominamos las herramientas más modernas y robustas del mercado</p>
+        <p className="text-xs sm:text-sm text-[#52525B] max-w-md">
+          Elegimos tecnologías modernas, mantenibles y con respaldo empresarial a largo plazo.
+        </p>
       </div>
-      
+
       <div className="relative w-full overflow-hidden">
-        {/* Gradientes para suavizar los bordes del carrusel */}
-        <div className="absolute top-0 left-0 w-24 h-full bg-gradient-to-r from-slate-950 to-transparent z-10"></div>
-        <div className="absolute top-0 right-0 w-24 h-full bg-gradient-to-l from-slate-950 to-transparent z-10"></div>
-        
-        <motion.div 
-          className="flex gap-8 w-max pr-8"
-          animate={{ x: ["0%", "-50%"] }}
+        <div className="absolute top-0 left-0 w-20 sm:w-28 h-full bg-gradient-to-r from-[#F7F6F2] to-transparent z-10 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-20 sm:w-28 h-full bg-gradient-to-l from-[#F7F6F2] to-transparent z-10 pointer-events-none" />
+
+        <motion.div
+          className="flex gap-4 w-max pr-4"
+          animate={{ x: ['0%', '-50%'] }}
           transition={{
             x: {
               repeat: Infinity,
-              repeatType: "loop",
-              duration: 25,
-              ease: "linear",
+              repeatType: 'loop',
+              duration: 28,
+              ease: 'linear',
             },
           }}
         >
           {duplicatedTech.map((tech, index) => (
-            <div 
-              key={index} 
-              className="flex items-center gap-2.5 bg-slate-900 border border-slate-800 hover:border-orange-500/40 px-4 py-2 rounded-full hover:bg-slate-800/80 transition-colors cursor-default"
+            <div
+              key={index}
+              className="flex items-center gap-3 bg-[#0E0E11] border border-[#27272A] px-4 py-2.5 rounded-xl cursor-default"
             >
-              <img src={tech.icon} alt={tech.name} className="w-6 h-6 object-contain" width="24" height="24" loading="lazy" />
-              <span className="text-slate-300 text-xs sm:text-sm font-medium">{tech.name}</span>
+              <img
+                src={tech.icon}
+                alt={tech.name}
+                className="w-5 h-5 object-contain"
+                width="20"
+                height="20"
+                loading="lazy"
+              />
+              <span className="text-zinc-200 text-xs sm:text-sm font-medium">{tech.name}</span>
             </div>
           ))}
         </motion.div>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 
-export default function Header() {
+export default function Header({ variant = 'default' }) {
+  const isEditorial = variant === 'editorial';
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentPath, setCurrentPath] = useState('');
@@ -25,16 +26,20 @@ export default function Header() {
   ];
 
   return (
-    <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-slate-950/95 backdrop-blur-md shadow-lg shadow-slate-950/40 border-b border-slate-800/60' : 'bg-slate-950/80 backdrop-blur-md border-b border-slate-900/40'}`}>
+    <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+      isEditorial
+        ? (scrolled ? 'bg-[#F7F6F2]/95 backdrop-blur-md border-b border-[#E4E4E7]' : 'bg-[#F7F6F2]/85 backdrop-blur-md border-b border-[#E4E4E7]/70')
+        : (scrolled ? 'bg-slate-950/95 backdrop-blur-md shadow-lg shadow-slate-950/40 border-b border-slate-800/60' : 'bg-slate-950/80 backdrop-blur-md border-b border-slate-900/40')
+    }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <a href="/" className="flex-shrink-0 flex items-center gap-2 hover:opacity-90 transition-opacity cursor-pointer">
             <img src="/apple-touch-icon.png?v=2" alt="AlphaSoft Logo" className="w-9 h-9 md:w-10 md:h-10 object-contain drop-shadow-[0_0_8px_rgba(249,115,22,0.25)]" />
             <div className="flex flex-col leading-none">
-              <span className="font-extrabold text-base md:text-lg tracking-tight text-white">
-                ALPHA<span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-red-500">SOFT</span>
+              <span className={`font-extrabold text-base md:text-lg tracking-tight ${isEditorial ? 'text-[#111113]' : 'text-white'}`}>
+                ALPHA<span className={isEditorial ? 'text-[#EA580C]' : 'text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-red-500'}>SOFT</span>
               </span>
-              <span className="text-[8px] md:text-[9px] tracking-[0.18em] text-slate-400 uppercase font-medium mt-0.5">
+              <span className={`text-[8px] md:text-[9px] tracking-[0.18em] uppercase font-medium mt-0.5 ${isEditorial ? 'text-[#71717A]' : 'text-slate-400'}`}>
                 Innovation Technology
               </span>
             </div>
@@ -47,7 +52,11 @@ export default function Header() {
                 <a 
                   key={link.name} 
                   href={link.href}
-                  className={`transition-colors duration-200 text-xs lg:text-sm font-medium ${isActive ? 'text-orange-400' : 'text-slate-300 hover:text-white'}`}
+                  className={`transition-colors duration-200 text-xs lg:text-sm font-medium ${
+                    isEditorial
+                      ? (isActive ? 'text-[#EA580C]' : 'text-[#52525B] hover:text-[#111113]')
+                      : (isActive ? 'text-orange-400' : 'text-slate-300 hover:text-white')
+                  }`}
                 >
                   {link.name}
                 </a>

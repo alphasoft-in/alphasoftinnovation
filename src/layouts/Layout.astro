@@ -6,11 +6,13 @@ import WhatsAppButton from '../components/WhatsAppButton.jsx';
 interface Props {
 	title: string;
 	description?: string;
+	theme?: 'default' | 'editorial';
 }
 
 const { 
 	title, 
-	description = "Transformamos y automatizamos tu empresa con software a medida, sistemas ERP/CRM, facturación electrónica SUNAT y desarrollo web de alto rendimiento en Perú."
+	description = "Transformamos y automatizamos tu empresa con software a medida, sistemas ERP/CRM, facturación electrónica SUNAT y desarrollo web de alto rendimiento en Perú.",
+	theme = 'default'
 } = Astro.props;
 
 const fullTitle = title.includes("AlphaSoft") ? title : `${title} | AlphaSoft Innovation`;
@@ -60,7 +62,9 @@ const ogImageUrl = "https://www.alphasoftinnovation.com/android-chrome-512x512.p
 		
 		<title>{fullTitle}</title>
 	</head>
-	<body class="bg-slate-950 text-slate-50 font-['Inter'] antialiased selection:bg-orange-500/30 overflow-x-hidden">
+	<body class={theme === 'editorial'
+		? "bg-[#F7F6F2] text-[#111113] font-['Inter'] antialiased selection:bg-orange-500/20 overflow-x-hidden editorial-theme"
+		: "bg-slate-950 text-slate-50 font-['Inter'] antialiased selection:bg-orange-500/30 overflow-x-hidden"}>
 		<slot />
 		<CookieBanner client:idle />
 		<WhatsAppButton client:idle />
@@ -68,8 +72,8 @@ const ogImageUrl = "https://www.alphasoftinnovation.com/android-chrome-512x512.p
 </html>
 
 <style is:global>
-	/* Background glow effects */
-	body::before {
+	/* Background glow effects (only for default dark theme) */
+	body:not(.editorial-theme)::before {
 		content: "";
 		position: absolute;
 		top: 0;
