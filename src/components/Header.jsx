@@ -69,7 +69,11 @@ export default function Header({ variant = 'default' }) {
               href="https://wa.me/51959464155?text=Hola%20AlphaSoft%2C%20me%20gustar%C3%ADa%20agendar%20una%20asesor%C3%ADa%20tecnol%C3%B3gica%20para%20mi%20empresa."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500/15 to-red-600/15 hover:from-amber-500/25 hover:to-red-600/25 text-white px-4 py-1.5 lg:px-5 lg:py-2 rounded-full text-xs lg:text-sm font-medium transition-all border border-orange-500/30 hover:border-orange-400/60 backdrop-blur-sm cursor-pointer"
+              className={`inline-flex items-center gap-1.5 px-4 py-2 lg:px-5 lg:py-2 rounded-lg text-xs lg:text-sm font-semibold transition-colors cursor-pointer ${
+                isEditorial
+                  ? 'bg-[#111113] hover:bg-[#EA580C] text-white'
+                  : 'bg-gradient-to-r from-amber-500/15 to-red-600/15 hover:from-amber-500/25 hover:to-red-600/25 text-white rounded-full font-medium border border-orange-500/30 hover:border-orange-400/60 backdrop-blur-sm'
+              }`}
             >
               Agendar Asesoría
             </a>
@@ -80,7 +84,7 @@ export default function Header({ variant = 'default' }) {
             <button 
               aria-label={mobileMenuOpen ? "Cerrar menú principal" : "Abrir menú principal"}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-slate-300 hover:text-white cursor-pointer"
+              className={`cursor-pointer ${isEditorial ? 'text-[#111113] hover:text-[#EA580C]' : 'text-slate-300 hover:text-white'}`}
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {mobileMenuOpen ? (
