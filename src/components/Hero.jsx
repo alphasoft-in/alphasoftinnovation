@@ -14,19 +14,6 @@ export default function Hero() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Top Editorial Meta Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-[#E4E4E7] text-[11px] font-medium tracking-[0.14em] uppercase text-[#52525B]">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-block w-2 h-2 rounded-full bg-[#EA580C]" />
-            <span>Estudio de Ingeniería de Software · Lima, Perú</span>
-          </div>
-          <div className="hidden sm:flex items-center gap-6">
-            <span>ERP &amp; Facturación SUNAT</span>
-            <span>·</span>
-            <span>Desarrollo a Medida</span>
-          </div>
-        </div>
-
         {/* Main Asymmetric 12-Col Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left 7 Cols: Editorial Headline & Actions */}
@@ -90,55 +77,55 @@ export default function Hero() {
             transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
-            <div className="bg-[#0E0E11] text-white rounded-2xl border border-[#27272A] p-6 sm:p-7 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.18)]">
+            <div className="bg-white text-[#111113] rounded-2xl border border-[#E4E4E7] p-6 sm:p-7 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.06)]">
               {/* Card Header */}
-              <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#27272A]">
+              <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E4E4E7]">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  <span className="text-xs font-medium text-zinc-300 tracking-wide uppercase">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <span className="text-xs font-semibold text-[#111113] tracking-wide uppercase">
                     AlphaSoft Core · v4.2
                   </span>
                 </div>
-                <span className="text-[11px] font-mono text-zinc-500">PROD / PE</span>
+                <span className="text-[11px] font-mono text-[#71717A]">PROD / PE</span>
               </div>
 
               {/* System Modules List */}
               <div className="space-y-3 mb-6">
-                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#18181B] border border-[#27272A]">
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#F7F6F2] border border-[#E4E4E7]">
                   <div>
-                    <div className="text-xs font-semibold text-white">Facturación Electrónica</div>
-                    <div className="text-[11px] text-zinc-400 mt-0.5">Validación OSE / SUNAT en tiempo real</div>
+                    <div className="text-xs font-semibold text-[#111113]">Facturación Electrónica</div>
+                    <div className="text-[11px] text-[#52525B] mt-0.5">Validación OSE / SUNAT en tiempo real</div>
                   </div>
-                  <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
                     Activo
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#18181B] border border-[#27272A]">
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#F7F6F2] border border-[#E4E4E7]">
                   <div>
-                    <div className="text-xs font-semibold text-white">Control de Inventario &amp; Kardex</div>
-                    <div className="text-[11px] text-zinc-400 mt-0.5">Multialmacén y trazabilidad por lote</div>
+                    <div className="text-xs font-semibold text-[#111113]">Control de Inventario &amp; Kardex</div>
+                    <div className="text-[11px] text-[#52525B] mt-0.5">Multialmacén y trazabilidad por lote</div>
                   </div>
-                  <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-orange-500/10 text-orange-400 border border-orange-500/20">
+                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-orange-500/10 text-[#EA580C] border border-orange-500/20">
                     Sync
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#18181B] border border-[#27272A]">
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#F7F6F2] border border-[#E4E4E7]">
                   <div>
-                    <div className="text-xs font-semibold text-white">Portal Web &amp; Pasarela</div>
-                    <div className="text-[11px] text-zinc-400 mt-0.5">Arquitectura Astro + API REST</div>
+                    <div className="text-xs font-semibold text-[#111113]">Portal Web &amp; Pasarela</div>
+                    <div className="text-[11px] text-[#52525B] mt-0.5">Arquitectura Astro + API REST</div>
                   </div>
-                  <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700">
+                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-white text-[#52525B] border border-[#D4D4D8]">
                     99ms
                   </span>
                 </div>
               </div>
 
               {/* Bottom Bar */}
-              <div className="flex items-center justify-between pt-4 border-t border-[#27272A] text-[11px] text-zinc-400">
+              <div className="flex items-center justify-between pt-4 border-t border-[#E4E4E7] text-[11px] text-[#71717A]">
                 <span>Arquitectura modular escalable</span>
-                <a href="/sistemas" className="text-white hover:text-[#EA580C] font-medium transition-colors">
+                <a href="/sistemas" className="text-[#111113] hover:text-[#EA580C] font-semibold transition-colors">
                   Ver sistemas →
                 </a>
               </div>
