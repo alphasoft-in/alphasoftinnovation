@@ -29,7 +29,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-base sm:text-lg text-[#52525B] max-w-xl leading-relaxed mb-8">
-              Diseñamos y construimos sistemas ERP, plataformas web y automatizaciones a medida para empresas en Perú que necesitan control real, velocidad y cero plantillas genéricas.
+              Diseñamos y construimos sistemas empresariales, plataformas SaaS, ERP y automatizaciones a medida para empresas en Perú que necesitan control real, velocidad y cero plantillas genéricas.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-12">
@@ -79,14 +79,13 @@ export default function Hero() {
           >
             <div className="bg-white text-[#111113] rounded-2xl border border-[#E4E4E7] p-6 sm:p-7 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.06)]">
               {/* Card Header */}
-              <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E4E4E7]">
+              <div className="flex items-center pb-4 mb-5 border-b border-[#E4E4E7]">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   <span className="text-xs font-semibold text-[#111113] tracking-wide uppercase">
-                    Sistema Empresarial
+                    Sistemas Empresariales &amp; SaaS
                   </span>
                 </div>
-                <span className="text-[11px] font-medium text-[#71717A]">En Producción · Perú</span>
               </div>
 
               {/* System Modules List */}
