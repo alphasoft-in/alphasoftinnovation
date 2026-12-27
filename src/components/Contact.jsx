@@ -169,7 +169,7 @@ export default function Contact() {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2">Ponte en <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-red-500">Contacto</span></h2>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed px-2 sm:px-0">
+            <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed px-2 sm:px-0">
               ¿Listo para transformar tu empresa con tecnología de primer nivel? Hablemos de tu próximo proyecto.
             </p>
           </motion.div>
@@ -184,11 +184,11 @@ export default function Contact() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="flex flex-col gap-4 order-1"
           >
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 md:p-6 relative">
+            <div className="bg-white border border-[#E4E4E7] rounded-2xl p-5 md:p-6 relative">
               {/* Ambient glow */}
               <div className="absolute -inset-4 bg-gradient-to-r from-orange-500/20 to-red-500/20 blur-xl opacity-30 -z-10 rounded-2xl"></div>
               
-              <h3 className="text-sm sm:text-base md:text-lg font-bold text-white mb-4 text-center sm:text-left">Nuestros Datos</h3>
+              <h3 className="text-sm sm:text-base md:text-lg font-bold text-[#111113] mb-4 text-center sm:text-left">Nuestros Datos</h3>
               
               <div className="space-y-3.5">
                 <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3">
@@ -199,8 +199,8 @@ export default function Contact() {
                   </div>
                   <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <h4 className="text-xs font-semibold text-white">Llámanos o escríbenos</h4>
-                      <a href="tel:959464155" className="text-[11px] sm:text-xs text-slate-400 hover:text-orange-400 transition-colors mt-0.5 block">959 464 155</a>
+                      <h4 className="text-xs font-semibold text-[#111113]">Llámanos o escríbenos</h4>
+                      <a href="tel:959464155" className="text-[11px] sm:text-xs text-[#52525B] hover:text-orange-400 transition-colors mt-0.5 block">959 464 155</a>
                     </div>
                     <a
                       href={`https://wa.me/51959464155?text=${encodeURIComponent('Hola AlphaSoft, me gustaría recibir asesoría directa por WhatsApp.')}`}
@@ -223,8 +223,8 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="text-xs font-semibold text-white">Correos</h4>
-                    <a href="mailto:hola@alphasoftinnovation.com" className="text-[11px] sm:text-xs text-slate-400 hover:text-orange-400 transition-colors mt-0.5 block break-all">hola@alphasoftinnovation.com</a>
+                    <h4 className="text-xs font-semibold text-[#111113]">Correos</h4>
+                    <a href="mailto:hola@alphasoftinnovation.com" className="text-[11px] sm:text-xs text-[#52525B] hover:text-orange-400 transition-colors mt-0.5 block break-all">hola@alphasoftinnovation.com</a>
                   </div>
                 </div>
 
@@ -235,8 +235,8 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="text-xs font-semibold text-white">Empresa</h4>
-                    <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5">Alphasoft Innovation — RUC: 20612026387</p>
+                    <h4 className="text-xs font-semibold text-[#111113]">Empresa</h4>
+                    <p className="text-[11px] sm:text-xs text-[#52525B] mt-0.5">Alphasoft Innovation — RUC: 20612026387</p>
                   </div>
                 </div>
 
@@ -248,15 +248,15 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <h4 className="text-xs font-semibold text-white">Ubicación</h4>
-                    <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5">Lima, Perú</p>
+                    <h4 className="text-xs font-semibold text-[#111113]">Ubicación</h4>
+                    <p className="text-[11px] sm:text-xs text-[#52525B] mt-0.5">Lima, Perú</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Mapa Iframe */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-2 flex-1 min-h-[160px] overflow-hidden shadow-xl">
+            <div className="bg-white border border-[#E4E4E7] rounded-2xl p-2 flex-1 min-h-[160px] overflow-hidden shadow-xl">
               <iframe
                 title="Ubicación AlphaSoft Innovation - Lima, Perú"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124859.95770457913!2d-77.11572655!3d-12.05216515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c5f619ee3ec7%3A0x14206cb9cc452e4a!2sLima!5e0!3m2!1ses-419!2spe!4v1710000000000!5m2!1ses-419!2spe"
@@ -273,7 +273,7 @@ export default function Contact() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="bg-slate-900 border border-slate-800 rounded-2xl p-5 md:p-6 shadow-xl order-2"
+            className="bg-white border border-[#E4E4E7] rounded-2xl p-5 md:p-6 shadow-xl order-2"
           >
             {isSubmitted ? (
               <motion.div
@@ -286,13 +286,13 @@ export default function Contact() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-white mb-2">¡Mensaje Enviado!</h3>
-                <p className="text-slate-400 text-xs mb-5 max-w-sm mx-auto">
+                <h3 className="text-base sm:text-lg font-bold text-[#111113] mb-2">¡Mensaje Enviado!</h3>
+                <p className="text-[#52525B] text-xs mb-5 max-w-sm mx-auto">
                   Gracias por contactarnos. Nuestro equipo revisará tu solicitud y se comunicará contigo a la brevedad.
                 </p>
                 <button
                   onClick={() => setIsSubmitted(false)}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium rounded-lg transition-colors cursor-pointer"
+                  className="px-4 py-2 bg-[#111113] hover:bg-[#EA580C] text-white text-xs font-medium rounded-lg transition-colors cursor-pointer"
                 >
                   Enviar otro mensaje
                 </button>
@@ -312,12 +312,12 @@ export default function Contact() {
                 />
 
                 <div>
-                  <label htmlFor="serviceType" className="block text-[11px] sm:text-xs font-medium text-slate-300 mb-1">Tipo de Servicio *</label>
+                  <label htmlFor="serviceType" className="block text-[11px] sm:text-xs font-medium text-[#27272A] mb-1">Tipo de Servicio *</label>
                   <select
                     id="serviceType"
                     value={formData.serviceType}
                     onChange={handleChange}
-                    className={`w-full bg-slate-950 border ${errors.serviceType ? 'border-red-500' : 'border-slate-700'} rounded-lg pl-3 pr-9 py-1.5 md:py-2 text-xs ${formData.serviceType ? 'text-white' : 'text-slate-500'} focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors cursor-pointer`}
+                    className={`w-full bg-[#FAFAF9] text-[#111113] border ${errors.serviceType ? 'border-red-500' : 'border-slate-700'} rounded-lg pl-3 pr-9 py-1.5 md:py-2 text-xs ${formData.serviceType ? 'text-[#111113]' : 'text-[#71717A]'} focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors cursor-pointer`}
                     style={{
                       WebkitAppearance: 'none',
                       MozAppearance: 'none',
@@ -328,36 +328,36 @@ export default function Contact() {
                       backgroundSize: '1em'
                     }}
                   >
-                    <option value="" disabled className="text-slate-500 bg-slate-950">Selecciona el servicio de tu interés...</option>
+                    <option value="" disabled className="text-[#71717A] bg-white text-[#111113]">Selecciona el servicio de tu interés...</option>
                     {serviceOptions.map((srv, idx) => (
-                      <option key={idx} value={srv} className="text-white bg-slate-950">{srv}</option>
+                      <option key={idx} value={srv} className="text-[#111113] bg-white text-[#111113]">{srv}</option>
                     ))}
                   </select>
                   {errors.serviceType && <p className="text-red-500 text-[10px] mt-0.5">{errors.serviceType}</p>}
                 </div>
 
                 <div>
-                  <label htmlFor="documentNumber" className="block text-[11px] sm:text-xs font-medium text-slate-300 mb-1">N° de Documento (DNI / RUC) *</label>
+                  <label htmlFor="documentNumber" className="block text-[11px] sm:text-xs font-medium text-[#27272A] mb-1">N° de Documento (DNI / RUC) *</label>
                   <input 
                     type="text" 
                     id="documentNumber"
                     maxLength={15}
                     value={formData.documentNumber}
                     onChange={handleChange}
-                    className={`w-full bg-slate-950 border ${errors.documentNumber ? 'border-red-500' : 'border-slate-700'} rounded-lg px-3 py-1.5 md:py-2 text-xs text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors placeholder:text-slate-600`}
+                    className={`w-full bg-[#FAFAF9] text-[#111113] border ${errors.documentNumber ? 'border-red-500' : 'border-slate-700'} rounded-lg px-3 py-1.5 md:py-2 text-xs text-[#111113] focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors placeholder:text-slate-600`}
                     placeholder="Ej. 20612026387 o 74839210"
                   />
                   {errors.documentNumber && <p className="text-red-500 text-[10px] mt-0.5">{errors.documentNumber}</p>}
                 </div>
 
                 <div>
-                  <label htmlFor="name" className="block text-[11px] sm:text-xs font-medium text-slate-300 mb-1">Nombre o Razón Social *</label>
+                  <label htmlFor="name" className="block text-[11px] sm:text-xs font-medium text-[#27272A] mb-1">Nombre o Razón Social *</label>
                   <input 
                     type="text" 
                     id="name"
                     value={formData.name}
                     onChange={handleChange}
-                    className={`w-full bg-slate-950 border ${errors.name ? 'border-red-500' : 'border-slate-700'} rounded-lg px-3 py-1.5 md:py-2 text-xs text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors placeholder:text-slate-600`}
+                    className={`w-full bg-[#FAFAF9] text-[#111113] border ${errors.name ? 'border-red-500' : 'border-slate-700'} rounded-lg px-3 py-1.5 md:py-2 text-xs text-[#111113] focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors placeholder:text-slate-600`}
                     placeholder="Ej. Juan Pérez / Empresa SAC"
                   />
                   {errors.name && <p className="text-red-500 text-[10px] mt-0.5">{errors.name}</p>}
@@ -365,26 +365,26 @@ export default function Contact() {
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="phone" className="block text-[11px] sm:text-xs font-medium text-slate-300 mb-1">Teléfono *</label>
+                    <label htmlFor="phone" className="block text-[11px] sm:text-xs font-medium text-[#27272A] mb-1">Teléfono *</label>
                     <input 
                       type="tel" 
                       id="phone" 
                       value={formData.phone}
                       onChange={handleChange}
-                      className={`w-full bg-slate-950 border ${errors.phone ? 'border-red-500' : 'border-slate-700'} rounded-lg px-3 py-1.5 md:py-2 text-xs text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors placeholder:text-slate-600`}
+                      className={`w-full bg-[#FAFAF9] text-[#111113] border ${errors.phone ? 'border-red-500' : 'border-slate-700'} rounded-lg px-3 py-1.5 md:py-2 text-xs text-[#111113] focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors placeholder:text-slate-600`}
                       placeholder="Ej. 987 654 321"
                     />
                     {errors.phone && <p className="text-red-500 text-[10px] mt-0.5">{errors.phone}</p>}
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="block text-[11px] sm:text-xs font-medium text-slate-300 mb-1">Correo Electrónico *</label>
+                    <label htmlFor="email" className="block text-[11px] sm:text-xs font-medium text-[#27272A] mb-1">Correo Electrónico *</label>
                     <input 
                       type="email" 
                       id="email" 
                       value={formData.email}
                       onChange={handleChange}
-                      className={`w-full bg-slate-950 border ${errors.email ? 'border-red-500' : 'border-slate-700'} rounded-lg px-3 py-1.5 md:py-2 text-xs text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors placeholder:text-slate-600`}
+                      className={`w-full bg-[#FAFAF9] text-[#111113] border ${errors.email ? 'border-red-500' : 'border-slate-700'} rounded-lg px-3 py-1.5 md:py-2 text-xs text-[#111113] focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors placeholder:text-slate-600`}
                       placeholder="ejemplo@correo.com"
                     />
                     {errors.email && <p className="text-red-500 text-[10px] mt-0.5">{errors.email}</p>}
@@ -392,13 +392,13 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-[11px] sm:text-xs font-medium text-slate-300 mb-1">Mensaje *</label>
+                  <label htmlFor="message" className="block text-[11px] sm:text-xs font-medium text-[#27272A] mb-1">Mensaje *</label>
                   <textarea 
                     id="message" 
                     rows={2}
                     value={formData.message}
                     onChange={handleChange}
-                    className={`w-full bg-slate-950 border ${errors.message ? 'border-red-500' : 'border-slate-700'} rounded-lg px-3 py-1.5 md:py-2 text-xs text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors resize-none placeholder:text-slate-600`}
+                    className={`w-full bg-[#FAFAF9] text-[#111113] border ${errors.message ? 'border-red-500' : 'border-slate-700'} rounded-lg px-3 py-1.5 md:py-2 text-xs text-[#111113] focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors resize-none placeholder:text-slate-600`}
                     placeholder="Cuéntanos sobre tu proyecto..."
                   ></textarea>
                   {errors.message && <p className="text-red-500 text-[10px] mt-0.5">{errors.message}</p>}
@@ -422,7 +422,7 @@ export default function Contact() {
                       aria-checked={captchaVerified}
                       tabIndex={0}
                       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleCustomCaptchaClick()}
-                      className={`flex items-center justify-between w-full max-w-[260px] bg-slate-950 border ${errors.captcha ? 'border-red-500' : captchaVerified ? 'border-emerald-500/50' : 'border-slate-700 hover:border-slate-600'} rounded-xl px-3.5 py-2 cursor-pointer select-none transition-colors`}
+                      className={`flex items-center justify-between w-full max-w-[260px] bg-[#FAFAF9] text-[#111113] border ${errors.captcha ? 'border-red-500' : captchaVerified ? 'border-emerald-500/50' : 'border-slate-700 hover:border-slate-600'} rounded-xl px-3.5 py-2 cursor-pointer select-none transition-colors`}
                     >
                       <div className="flex items-center gap-2.5">
                         <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${captchaVerified ? 'bg-emerald-500/20 border-emerald-500' : 'bg-slate-900 border-slate-600'}`}>
@@ -439,8 +439,8 @@ export default function Contact() {
                         </div>
                         <span className="text-[11px] text-slate-200 font-medium">No soy un robot</span>
                       </div>
-                      <div className="flex flex-col items-center text-[8px] text-slate-500 leading-tight">
-                        <svg className="w-4 h-4 text-slate-400 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <div className="flex flex-col items-center text-[8px] text-[#71717A] leading-tight">
+                        <svg className="w-4 h-4 text-[#52525B] mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                         </svg>
                         <span>reCAPTCHA</span>
@@ -461,11 +461,11 @@ export default function Contact() {
                   disabled={isSubmitting}
                   whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
                   whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
-                  className={`w-full bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 text-white font-bold py-2 md:py-2.5 px-4 rounded-lg hover:shadow-lg hover:shadow-orange-500/25 transition-all cursor-pointer text-xs mt-1 flex items-center justify-center gap-2 ${isSubmitting ? 'opacity-75 cursor-wait' : ''}`}
+                  className={`w-full bg-[#111113] hover:bg-[#EA580C] text-white font-bold py-2 md:py-2.5 px-4 rounded-lg hover:shadow-lg hover:shadow-orange-500/25 transition-all cursor-pointer text-xs mt-1 flex items-center justify-center gap-2 ${isSubmitting ? 'opacity-75 cursor-wait' : ''}`}
                 >
                   {isSubmitting ? (
                     <>
-                      <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <svg className="animate-spin h-4 w-4 text-[#111113]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
