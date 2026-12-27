@@ -83,10 +83,10 @@ export default function Hero() {
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   <span className="text-xs font-semibold text-[#111113] tracking-wide uppercase">
-                    AlphaSoft Core · v4.2
+                    Sistema Empresarial
                   </span>
                 </div>
-                <span className="text-[11px] font-mono text-[#71717A]">PROD / PE</span>
+                <span className="text-[11px] font-medium text-[#71717A]">En Producción · Perú</span>
               </div>
 
               {/* System Modules List */}

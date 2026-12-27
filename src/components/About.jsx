@@ -68,7 +68,7 @@ export default function About() {
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <span className="text-xs font-mono font-semibold text-[#EA580C]">{item.num}</span>
+                  <span className="text-xs font-semibold text-[#EA580C]">{item.num}</span>
                   <span
                     className={`text-[11px] font-medium px-2.5 py-1 rounded-md ${
                       item.dark

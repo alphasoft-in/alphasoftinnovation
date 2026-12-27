@@ -85,7 +85,7 @@ export default function Services() {
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <span className="text-xs font-mono font-semibold text-[#EA580C]">{srv.num}</span>
+                  <span className="text-xs font-semibold text-[#EA580C]">{srv.num}</span>
                   <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#52525B]">
                     {srv.subtitle}
                   </span>

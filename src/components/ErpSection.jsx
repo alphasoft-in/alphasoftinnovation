@@ -86,7 +86,7 @@ export default function ErpSection() {
                   <span className="w-2.5 h-2.5 rounded-full bg-zinc-600" />
                   <span className="w-2.5 h-2.5 rounded-full bg-zinc-600" />
                 </div>
-                <span className="text-[11px] font-mono text-zinc-400">erp.alphasoftinnovation.com</span>
+                <span className="text-[11px] text-zinc-400">erp.alphasoftinnovation.com</span>
                 <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                   SUNAT OK
                 </span>
@@ -122,7 +122,7 @@ export default function ErpSection() {
                   <div className="divide-y divide-[#27272A] text-xs">
                     <div className="px-4 py-3 flex items-center justify-between">
                       <div>
-                        <span className="font-mono font-semibold text-white">F001-004821</span>
+                        <span className="font-semibold text-white">F001-004821</span>
                         <span className="text-zinc-400 ml-2.5">Corporación Andina S.A.C.</span>
                       </div>
                       <div className="flex items-center gap-3">
@@ -132,7 +132,7 @@ export default function ErpSection() {
                     </div>
                     <div className="px-4 py-3 flex items-center justify-between">
                       <div>
-                        <span className="font-mono font-semibold text-white">B001-019204</span>
+                        <span className="font-semibold text-white">B001-019204</span>
                         <span className="text-zinc-400 ml-2.5">Cliente Mostrador</span>
                       </div>
                       <div className="flex items-center gap-3">
@@ -142,7 +142,7 @@ export default function ErpSection() {
                     </div>
                     <div className="px-4 py-3 flex items-center justify-between">
                       <div>
-                        <span className="font-mono font-semibold text-white">T001-000912</span>
+                        <span className="font-semibold text-white">T001-000912</span>
                         <span className="text-zinc-400 ml-2.5">Guía de Remisión Electrónica</span>
                       </div>
                       <div className="flex items-center gap-3">

@@ -45,7 +45,7 @@ export default function CasesAndFaq() {
                   className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
                 >
                   <span className="text-base sm:text-lg font-semibold text-white">{item.q}</span>
-                  <span className="text-xl font-mono text-[#EA580C] shrink-0">
+                  <span className="text-xl text-[#EA580C] shrink-0">
                     {isOpen ? '−' : '+'}
                   </span>
                 </button>
