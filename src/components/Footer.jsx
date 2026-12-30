@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 border-t border-slate-900 pt-12 pb-8 relative overflow-hidden">
+    <footer className="bg-[#0E0E11] border-t border-[#27272A] pt-14 pb-8 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12 text-center md:text-left">
           
@@ -16,11 +16,11 @@ export default function Footer() {
                 </span>
               </div>
             </a>
-            <p className="text-xs sm:text-sm text-slate-400 max-w-sm mx-auto md:mx-0 mb-6 leading-relaxed">
-              Conectando la creatividad y la tecnología para optimizar el rendimiento empresarial mediante soluciones personalizadas.
+            <p className="text-xs sm:text-sm text-zinc-400 max-w-sm mx-auto md:mx-0 mb-6 leading-relaxed">
+              Sistemas empresariales, plataformas SaaS y desarrollo de software a medida para empresas que buscan control y escalabilidad.
             </p>
             <div className="flex items-center gap-5">
-              <a href="https://wa.me/51959464155" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-orange-400 transition-colors inline-flex items-center gap-2 text-xs font-medium" aria-label="WhatsApp">
+              <a href="https://wa.me/51959464155" target="_blank" rel="noopener noreferrer" className="text-zinc-300 hover:text-orange-400 transition-colors inline-flex items-center gap-2 text-xs font-medium bg-[#18181B] border border-[#27272A] px-3.5 py-2 rounded-lg" aria-label="WhatsApp">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9l-5.05.9" />
                   <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0-1h-1a.5 .5 0 0 0 0 1" />
@@ -66,12 +66,12 @@ export default function Footer() {
           
         </div>
         
-        <div className="pt-8 border-t border-slate-800 text-center md:flex md:justify-between md:items-center">
-          <p className="text-slate-400 text-xs md:text-sm">
+        <div className="pt-8 border-t border-[#27272A] text-center md:flex md:justify-between md:items-center">
+          <p className="text-zinc-400 text-xs md:text-sm">
             &copy; {new Date().getFullYear()} Alphasoft Innovation - RUC 20612026387
           </p>
-          <div className="mt-4 md:mt-0 flex flex-wrap justify-center md:justify-end items-center gap-4 md:gap-6 text-xs md:text-sm text-slate-400">
-            <a href="/libro-de-reclamaciones" className="flex items-center gap-2 hover:text-white transition-colors bg-slate-900/50 px-3 py-1.5 rounded-lg border border-slate-800 hover:border-orange-500/40 text-slate-300">
+          <div className="mt-4 md:mt-0 flex flex-wrap justify-center md:justify-end items-center gap-4 md:gap-6 text-xs md:text-sm text-zinc-400">
+            <a href="/libro-de-reclamaciones" className="flex items-center gap-2 hover:text-white transition-colors bg-[#18181B] px-3 py-1.5 rounded-lg border border-[#27272A] hover:border-orange-500/40 text-zinc-300">
               <svg className="w-4 h-4 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
               </svg>
