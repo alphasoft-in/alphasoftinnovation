@@ -34,7 +34,7 @@ export default function Header({ variant = 'default' }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <a href="/" className="flex-shrink-0 flex items-center gap-2 hover:opacity-90 transition-opacity cursor-pointer">
-            <img src="/apple-touch-icon.png?v=2" alt="AlphaSoft Logo" className="w-9 h-9 md:w-10 md:h-10 object-contain drop-shadow-[0_0_8px_rgba(249,115,22,0.25)]" />
+            <img src="/icons/logo-80.png" alt="AlphaSoft Logo" width="40" height="40" className="w-9 h-9 md:w-10 md:h-10 object-contain drop-shadow-[0_0_8px_rgba(249,115,22,0.25)]" />
             <div className="flex flex-col leading-none">
               <span className={`font-extrabold text-base md:text-lg tracking-tight ${isEditorial ? 'text-[#111113]' : 'text-white'}`}>
                 ALPHA<span className={isEditorial ? 'text-[#EA580C]' : 'text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-red-500'}>SOFT</span>
