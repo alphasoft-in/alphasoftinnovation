@@ -44,6 +44,10 @@
   color-scheme: dark;
 }
 
+.editorial-theme {
+  color-scheme: light;
+}
+
 /* Scrollbar corporativo oscuro y delgado */
 ::-webkit-scrollbar {
   width: 6px;
