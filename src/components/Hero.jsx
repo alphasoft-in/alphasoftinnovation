@@ -16,12 +16,12 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left 7 Cols: Editorial Headline & Actions */}
           <div className="lg:col-span-7">
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.035em] leading-[1.03] text-[#111113] mb-6">
+            <h1 className="text-3xl sm:text-4xl lg:text-[3rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#111113] mb-5">
               Software que ordena tu operación y escala{' '}
               <span className="text-[#EA580C]">sin fricciones.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#52525B] max-w-xl leading-relaxed mb-8">
+            <p className="text-sm sm:text-base text-[#52525B] max-w-xl leading-relaxed mb-7">
               Diseñamos y construimos sistemas empresariales, plataformas SaaS, ERP y automatizaciones a medida para empresas que necesitan control real, velocidad y cero plantillas genéricas.
             </p>
 
