@@ -33,7 +33,7 @@ export default function Technologies() {
           {technologies.map((tech) => (
             <div
               key={tech.name}
-              className="flex items-center gap-3.5 bg-[#0E0E11] border border-[#27272A] px-4 py-3.5 rounded-xl"
+              className="flex items-center gap-3.5 bg-white border border-[#E4E4E7] hover:border-[#111113]/30 transition-colors px-4 py-3.5 rounded-xl"
             >
               <img
                 src={tech.icon}
@@ -44,8 +44,8 @@ export default function Technologies() {
                 loading="lazy"
               />
               <div className="min-w-0">
-                <div className="text-white text-xs sm:text-sm font-semibold truncate">{tech.name}</div>
-                <div className="text-zinc-400 text-[11px] truncate">{tech.role}</div>
+                <div className="text-[#111113] text-xs sm:text-sm font-semibold truncate">{tech.name}</div>
+                <div className="text-[#52525B] text-[11px] truncate">{tech.role}</div>
               </div>
             </div>
           ))}
