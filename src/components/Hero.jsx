@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion';
-
 export default function Hero() {
   return (
     <section className="relative bg-[#F7F6F2] text-[#111113] pt-28 pb-16 md:pt-36 md:pb-24 border-b border-[#E4E4E7] overflow-hidden">
@@ -17,12 +15,7 @@ export default function Hero() {
         {/* Main Asymmetric 12-Col Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left 7 Cols: Editorial Headline & Actions */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
-          >
+          <div className="lg:col-span-7">
             <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.035em] leading-[1.03] text-[#111113] mb-6">
               Software que ordena tu operación y escala{' '}
               <span className="text-[#EA580C]">sin fricciones.</span>
@@ -68,15 +61,10 @@ export default function Hero() {
                 <div className="text-xs text-[#52525B] mt-0.5">Código propietario</div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right 5 Cols: Architectural System Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
-          >
+          <div className="lg:col-span-5">
             <div className="bg-white text-[#111113] rounded-2xl border border-[#E4E4E7] p-6 sm:p-7 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.06)]">
               {/* Card Header */}
               <div className="flex items-center pb-4 mb-5 border-b border-[#E4E4E7]">
@@ -129,7 +117,7 @@ export default function Hero() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
