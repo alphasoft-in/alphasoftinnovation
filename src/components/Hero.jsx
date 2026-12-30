@@ -18,7 +18,8 @@ export default function Hero() {
           <div className="lg:col-span-7 flex flex-col justify-between">
             <div>
               <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#111113] mb-5">
-                Software que ordena tu operación y escala{' '}
+                Software que ordena tu operación y escala
+                <br className="hidden sm:inline" />{' '}
                 <span className="text-[#EA580C] whitespace-nowrap">sin fricciones.</span>
               </h1>
 
