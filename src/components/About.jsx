@@ -15,7 +15,7 @@ const pillars = [
     description:
       'Nuestra misión es construir un ecosistema digital donde las empresas puedan operar a su máxima capacidad. Optimizamos el rendimiento de tu empresa con software a medida y transformamos ideas en soluciones escalables.',
     benefits: ['Escalabilidad absoluta', 'Transformación Digital', 'Eficiencia Operativa', 'Seguridad de Datos'],
-    dark: true,
+    dark: false,
   },
   {
     num: '03',
@@ -30,21 +30,21 @@ const pillars = [
 
 export default function About() {
   return (
-    <section className="bg-[#F7F6F2] text-[#111113] py-16 md:py-24 border-b border-[#E4E4E7]">
+    <section className="bg-[#F7F6F2] text-[#111113] py-12 md:py-16 border-b border-[#E4E4E7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 mb-14 border-b border-[#E4E4E7]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-10 mb-10 border-b border-[#E4E4E7]">
           <div className="lg:col-span-8">
             <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C2410C] mb-3">
               01 / Sobre Nosotros
             </span>
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#111113]">
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#111113]">
               Ingeniería de software pensada para la operación real.
             </h1>
           </div>
           <div className="lg:col-span-4">
             <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
-              Construimos herramientas digitales duraderas para empresas en Perú que buscan orden, velocidad y control total de su tecnología.
+              Construimos herramientas digitales duraderas para empresas que buscan orden, velocidad y control total de su tecnología.
             </p>
           </div>
         </div>
