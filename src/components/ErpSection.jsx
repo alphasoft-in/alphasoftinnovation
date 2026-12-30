@@ -1,19 +1,23 @@
-const capabilities = [
+const deliverables = [
   {
-    title: 'Facturación Electrónica SUNAT',
-    desc: 'Emisión de boletas, facturas, notas de crédito y guías de remisión validadas al instante.',
+    num: '01',
+    title: 'Propiedad total del sistema',
+    desc: 'Sin cobros mensuales por usuario ni ataduras a licencias externas. El sistema y su base de datos son tuyos.',
   },
   {
-    title: 'Inventario & Kardex Multialmacén',
-    desc: 'Control exacto de stock, transferencias entre sedes, alertas de reposición y costos.',
+    num: '02',
+    title: 'Conectado a SUNAT y tus APIs',
+    desc: 'Facturación electrónica, pasarelas de pago, WhatsApp y sincronización con tus herramientas actuales.',
   },
   {
-    title: 'Reportes Gerenciales en Vivo',
-    desc: 'Márgenes por producto, flujo de caja diario y cuentas por cobrar sin exportar a Excel.',
+    num: '03',
+    title: 'Control por sedes y roles',
+    desc: 'Permisos granulares por área, auditoría de movimientos y operación en tiempo real desde cualquier lugar.',
   },
   {
-    title: 'Roles, Permisos y Auditoría',
-    desc: 'Trazabilidad completa de cada movimiento realizado por tus vendedores o administradores.',
+    num: '04',
+    title: 'Soporte técnico directo',
+    desc: 'Atención sin intermediarios ni tickets eternos, directamente con el equipo que construyó tu plataforma.',
   },
 ];
 
@@ -21,34 +25,25 @@ export default function ErpSection() {
   return (
     <section className="bg-[#0E0E11] text-white py-14 md:py-20 border-b border-[#27272A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-stretch">
-          {/* Left 6 Cols: Editorial Copy */}
-          <div className="lg:col-span-6 flex flex-col justify-between">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left 5 Cols: Direct Value Prop */}
+          <div className="lg:col-span-5">
             <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#EA580C] mb-3">
-              02 / Sistema Insignia
+              02 / Sistemas Empresariales
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.08] text-white mb-5">
-              Un ERP diseñado para la realidad operativa de tu empresa.
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.1] text-white mb-5">
+              Software que se adapta a tu empresa, no al revés.
             </h2>
             <p className="text-sm sm:text-base text-zinc-400 leading-relaxed mb-8">
-              Olvídate de adaptar tu negocio a softwares rígidos o pagar licencias por cada usuario adicional. Implementamos nuestro núcleo ERP adaptado a tus reglas de negocio.
+              Construimos sistemas de gestión, plataformas SaaS y herramientas internas a medida para que tu equipo opere con orden, sin depender de hojas de cálculo ni softwares enlatados.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-9">
-              {capabilities.map((cap) => (
-                <div key={cap.title} className="border-t border-[#27272A] pt-4">
-                  <h3 className="text-sm font-semibold text-white mb-1">{cap.title}</h3>
-                  <p className="text-xs text-zinc-400 leading-relaxed">{cap.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3.5">
               <a
                 href="/sistemas"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
               >
-                <span>Conocer el ERP</span>
+                <span>Ver Sistemas</span>
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
@@ -57,95 +52,25 @@ export default function ErpSection() {
                 href="/a-medida"
                 className="inline-flex items-center px-5 py-3 bg-[#18181B] hover:bg-[#27272A] border border-[#27272A] text-zinc-200 text-sm font-medium rounded-lg transition-colors cursor-pointer"
               >
-                ¿Necesitas algo a medida?
+                Software a Medida
               </a>
             </div>
           </div>
 
-          {/* Right 6 Cols: Clean Product Console Preview */}
-          <div className="lg:col-span-6 flex">
-            <div className="w-full bg-[#141418] border border-[#27272A] rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between">
-              {/* Window Top Bar */}
-              <div className="flex items-center justify-between px-5 py-3.5 bg-[#18181B] border-b border-[#27272A]">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-zinc-600" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-zinc-600" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-zinc-600" />
-                </div>
-                <span className="text-[11px] text-zinc-400">erp.alphasoftinnovation.com</span>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                  SUNAT OK
-                </span>
-              </div>
-
-              {/* Console Body */}
-              <div className="p-6 space-y-5">
-                {/* Top KPIs */}
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="p-3.5 rounded-xl bg-[#0E0E11] border border-[#27272A]">
-                    <div className="text-[11px] text-zinc-400">Ventas del Día</div>
-                    <div className="text-lg sm:text-xl font-bold text-white mt-1">S/ 14,820</div>
-                    <div className="text-[10px] text-emerald-400 mt-1">+12.4% vs ayer</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-[#0E0E11] border border-[#27272A]">
-                    <div className="text-[11px] text-zinc-400">Comprobantes</div>
-                    <div className="text-lg sm:text-xl font-bold text-white mt-1">184</div>
-                    <div className="text-[10px] text-zinc-400 mt-1">100% aceptados</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-[#0E0E11] border border-[#27272A]">
-                    <div className="text-[11px] text-zinc-400">Stock Crítico</div>
-                    <div className="text-lg sm:text-xl font-bold text-[#EA580C] mt-1">3 ítems</div>
-                    <div className="text-[10px] text-zinc-400 mt-1">Alerta automática</div>
-                  </div>
-                </div>
-
-                {/* Recent Invoices Table */}
-                <div className="rounded-xl bg-[#0E0E11] border border-[#27272A] overflow-hidden">
-                  <div className="px-4 py-2.5 border-b border-[#27272A] flex items-center justify-between text-[11px] font-medium text-zinc-400">
-                    <span>Últimos Comprobantes Emitidos</span>
-                    <span>Estado OSE</span>
-                  </div>
-                  <div className="divide-y divide-[#27272A] text-xs">
-                    <div className="px-4 py-3 flex items-center justify-between">
-                      <div>
-                        <span className="font-semibold text-white">F001-004821</span>
-                        <span className="text-zinc-400 ml-2.5">Corporación Andina S.A.C.</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className="font-medium text-white">S/ 3,450.00</span>
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-400">Aceptado</span>
-                      </div>
-                    </div>
-                    <div className="px-4 py-3 flex items-center justify-between">
-                      <div>
-                        <span className="font-semibold text-white">B001-019204</span>
-                        <span className="text-zinc-400 ml-2.5">Cliente Mostrador</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className="font-medium text-white">S/ 280.00</span>
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-400">Aceptado</span>
-                      </div>
-                    </div>
-                    <div className="px-4 py-3 flex items-center justify-between">
-                      <div>
-                        <span className="font-semibold text-white">T001-000912</span>
-                        <span className="text-zinc-400 ml-2.5">Guía de Remisión Electrónica</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className="font-medium text-zinc-400">Sede Norte → Sur</span>
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-400">Validado</span>
-                      </div>
-                    </div>
-                  </div>
+          {/* Right 7 Cols: 2x2 Concrete Deliverables Grid */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {deliverables.map((item) => (
+              <div
+                key={item.num}
+                className="bg-[#141418] border border-[#27272A] rounded-2xl p-6 flex flex-col justify-between"
+              >
+                <span className="text-xs font-semibold text-[#EA580C] mb-4 block">{item.num}</span>
+                <div>
+                  <h3 className="text-base font-bold text-white mb-2">{item.title}</h3>
+                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{item.desc}</p>
                 </div>
               </div>
-
-              {/* Console Footer */}
-              <div className="px-6 py-3.5 bg-[#18181B] border-t border-[#27272A] flex items-center justify-between text-[11px] text-zinc-400">
-                <span>Sincronización OSE / SUNAT en tiempo real</span>
-                <span className="text-emerald-400 font-medium">● En línea</span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
