@@ -36,7 +36,7 @@ const industries = [
 
 export default function MethodologyAndIndustries() {
   return (
-    <section className="bg-[#F7F6F2] text-[#111113] py-20 md:py-28 border-b border-[#E4E4E7]">
+    <section className="bg-[#F7F6F2] text-[#111113] py-14 md:py-20 border-b border-[#E4E4E7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14">
@@ -139,18 +139,19 @@ export default function MethodologyAndIndustries() {
         </div>
 
         {/* Industries Index Strip */}
-        <div className="pt-8 border-t border-[#E4E4E7] flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="text-xs font-semibold tracking-[0.14em] uppercase text-[#52525B] shrink-0">
+        <div className="pt-8 border-t border-[#E4E4E7]">
+          <div className="text-xs font-semibold tracking-[0.14em] uppercase text-[#52525B] mb-4">
             Sectores que impulsamos
           </div>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {industries.map((ind) => (
-              <span
+              <div
                 key={ind}
-                className="px-3.5 py-1.5 rounded-lg bg-white border border-[#E4E4E7] text-xs font-medium text-[#111113]"
+                className="px-3.5 py-2.5 rounded-xl bg-white border border-[#E4E4E7] text-xs font-medium text-[#111113] flex items-center gap-2"
               >
-                {ind}
-              </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C2410C] shrink-0" />
+                <span>{ind}</span>
+              </div>
             ))}
           </div>
         </div>
