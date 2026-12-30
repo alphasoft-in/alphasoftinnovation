@@ -97,12 +97,12 @@ export default function About() {
         </div>
 
         {/* Bottom CTA Strip */}
-        <div className="bg-[#0E0E11] text-white rounded-2xl border border-[#27272A] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="bg-white text-[#111113] rounded-2xl border border-[#E4E4E7] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-1.5">
               ¿Listo para trabajar con un equipo técnico directo?
             </h3>
-            <p className="text-sm text-zinc-400">
+            <p className="text-sm text-[#52525B]">
               Agenda una reunión de diagnóstico sin costo y revisemos la arquitectura de tu proyecto.
             </p>
           </div>
@@ -110,7 +110,7 @@ export default function About() {
             href={`https://wa.me/51959464155?text=${encodeURIComponent('Hola AlphaSoft, me gustaría conversar sobre un proyecto para mi empresa.')}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-semibold rounded-lg transition-colors shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#111113] hover:bg-[#EA580C] text-white text-sm font-semibold rounded-lg transition-colors shrink-0 cursor-pointer"
           >
             <span>Agendar Diagnóstico</span>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

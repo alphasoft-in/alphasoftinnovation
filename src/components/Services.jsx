@@ -102,20 +102,20 @@ export default function Services() {
           ))}
         </div>
 
-        {/* Bottom Dark CTA */}
-        <div className="bg-[#0E0E11] text-white rounded-2xl border border-[#27272A] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        {/* Bottom Light CTA */}
+        <div className="bg-white text-[#111113] rounded-2xl border border-[#E4E4E7] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-1.5">
               ¿No sabes qué arquitectura necesita tu empresa?
             </h3>
-            <p className="text-sm text-zinc-400">
+            <p className="text-sm text-[#52525B]">
               Cuéntanos tu flujo actual y te proponemos una ruta técnica clara y cotizada.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <a
               href="/contacto"
-              className="px-5 py-3 bg-[#18181B] hover:bg-[#27272A] border border-[#27272A] text-white text-sm font-medium rounded-lg transition-colors"
+              className="px-5 py-3 bg-[#F7F6F2] hover:bg-[#E4E4E7] border border-[#D4D4D8] text-[#111113] text-sm font-medium rounded-lg transition-colors"
             >
               Ir a Contacto
             </a>
@@ -123,7 +123,7 @@ export default function Services() {
               href={`https://wa.me/51959464155?text=${encodeURIComponent('Hola AlphaSoft, quiero información sobre sus servicios de desarrollo.')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#111113] hover:bg-[#EA580C] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
             >
               <span>Consultar por WhatsApp</span>
             </a>

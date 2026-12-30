@@ -100,13 +100,13 @@ export default function SystemsGuide() {
           ))}
         </div>
 
-        {/* Bottom Dark CTA */}
-        <div className="bg-[#0E0E11] text-white rounded-2xl border border-[#27272A] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        {/* Bottom Light CTA */}
+        <div className="bg-white text-[#111113] rounded-2xl border border-[#E4E4E7] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-1.5">
               Solicita una demostración en vivo de nuestro ERP
             </h3>
-            <p className="text-sm text-zinc-400">
+            <p className="text-sm text-[#52525B]">
               Te mostramos el sistema funcionando con facturación SUNAT, inventarios y reportes en 20 minutos.
             </p>
           </div>
@@ -114,7 +114,7 @@ export default function SystemsGuide() {
             href={`https://wa.me/51959464155?text=${encodeURIComponent('Hola AlphaSoft, quiero agendar una demo en vivo del sistema ERP.')}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-semibold rounded-lg transition-colors shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#111113] hover:bg-[#EA580C] text-white text-sm font-semibold rounded-lg transition-colors shrink-0 cursor-pointer"
           >
             <span>Agendar Demo</span>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
