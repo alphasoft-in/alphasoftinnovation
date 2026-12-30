@@ -21,11 +21,9 @@ export default function ErpSection() {
   return (
     <section className="bg-[#0E0E11] text-white py-14 md:py-20 border-b border-[#27272A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-stretch">
           {/* Left 6 Cols: Editorial Copy */}
-          <div
-            className="lg:col-span-6"
-          >
+          <div className="lg:col-span-6 flex flex-col justify-between">
             <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#EA580C] mb-3">
               02 / Sistema Insignia
             </span>
@@ -65,10 +63,8 @@ export default function ErpSection() {
           </div>
 
           {/* Right 6 Cols: Clean Product Console Preview */}
-          <div
-            className="lg:col-span-6"
-          >
-            <div className="bg-[#141418] border border-[#27272A] rounded-2xl overflow-hidden shadow-2xl">
+          <div className="lg:col-span-6 flex">
+            <div className="w-full bg-[#141418] border border-[#27272A] rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between">
               {/* Window Top Bar */}
               <div className="flex items-center justify-between px-5 py-3.5 bg-[#18181B] border-b border-[#27272A]">
                 <div className="flex items-center gap-2">
@@ -142,6 +138,12 @@ export default function ErpSection() {
                     </div>
                   </div>
                 </div>
+              </div>
+
+              {/* Console Footer */}
+              <div className="px-6 py-3.5 bg-[#18181B] border-t border-[#27272A] flex items-center justify-between text-[11px] text-zinc-400">
+                <span>Sincronización OSE / SUNAT en tiempo real</span>
+                <span className="text-emerald-400 font-medium">● En línea</span>
               </div>
             </div>
           </div>
