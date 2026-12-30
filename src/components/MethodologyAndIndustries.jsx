@@ -158,7 +158,7 @@ export default function MethodologyAndIndustries() {
 
         {/* Industries Index Strip */}
         <div className="pt-8 border-t border-[#E4E4E7] flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="text-xs font-semibold tracking-[0.14em] uppercase text-[#71717A] shrink-0">
+          <div className="text-xs font-semibold tracking-[0.14em] uppercase text-[#52525B] shrink-0">
             Sectores que impulsamos
           </div>
           <div className="flex flex-wrap gap-2.5">

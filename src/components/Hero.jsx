@@ -57,15 +57,15 @@ export default function Hero() {
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#E4E4E7] max-w-lg">
               <div>
                 <div className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111113]">+40</div>
-                <div className="text-xs text-[#71717A] mt-0.5">Sistemas en producción</div>
+                <div className="text-xs text-[#52525B] mt-0.5">Sistemas en producción</div>
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111113]">99.9%</div>
-                <div className="text-xs text-[#71717A] mt-0.5">Disponibilidad cloud</div>
+                <div className="text-xs text-[#52525B] mt-0.5">Disponibilidad cloud</div>
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111113]">100%</div>
-                <div className="text-xs text-[#71717A] mt-0.5">Código propietario</div>
+                <div className="text-xs text-[#52525B] mt-0.5">Código propietario</div>
               </div>
             </div>
           </motion.div>
