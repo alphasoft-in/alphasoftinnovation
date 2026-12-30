@@ -22,7 +22,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-base sm:text-lg text-[#52525B] max-w-xl leading-relaxed mb-8">
-              Diseñamos y construimos sistemas empresariales, plataformas SaaS, ERP y automatizaciones a medida para empresas en Perú que necesitan control real, velocidad y cero plantillas genéricas.
+              Diseñamos y construimos sistemas empresariales, plataformas SaaS, ERP y automatizaciones a medida para empresas que necesitan control real, velocidad y cero plantillas genéricas.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-12">
