@@ -13,41 +13,43 @@ export default function Hero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Main Asymmetric 12-Col Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left 7 Cols: Editorial Headline & Actions */}
-          <div className="lg:col-span-7">
-            <h1 className="text-3xl sm:text-4xl lg:text-[3rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#111113] mb-5">
-              Software que ordena tu operación y escala{' '}
-              <span className="text-[#EA580C]">sin fricciones.</span>
-            </h1>
+          <div className="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#111113] mb-5">
+                Software que ordena tu operación y escala{' '}
+                <span className="text-[#EA580C]">sin fricciones.</span>
+              </h1>
 
-            <p className="text-sm sm:text-base text-[#52525B] max-w-xl leading-relaxed mb-7">
-              Diseñamos y construimos sistemas empresariales, plataformas SaaS, ERP y automatizaciones a medida para empresas que necesitan control real, velocidad y cero plantillas genéricas.
-            </p>
+              <p className="text-sm sm:text-base text-[#52525B] max-w-xl leading-relaxed mb-7">
+                Diseñamos y construimos sistemas empresariales, plataformas SaaS, ERP y automatizaciones a medida para empresas que necesitan control real, velocidad y cero plantillas genéricas.
+              </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-12">
-              <a
-                href={`https://wa.me/51959464155?text=${encodeURIComponent('Hola AlphaSoft, me gustaría agendar un diagnóstico tecnológico para mi empresa.')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#111113] hover:bg-[#EA580C] text-white text-sm font-semibold rounded-lg transition-colors duration-200 cursor-pointer"
-              >
-                <span>Agendar Diagnóstico</span>
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </a>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
+                <a
+                  href={`https://wa.me/51959464155?text=${encodeURIComponent('Hola AlphaSoft, me gustaría agendar un diagnóstico tecnológico para mi empresa.')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#111113] hover:bg-[#EA580C] text-white text-sm font-semibold rounded-lg transition-colors duration-200 cursor-pointer"
+                >
+                  <span>Agendar Diagnóstico</span>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
 
-              <a
-                href="/servicios"
-                className="inline-flex items-center justify-center px-6 py-3.5 bg-white hover:bg-[#F4F4F5] text-[#111113] border border-[#D4D4D8] text-sm font-semibold rounded-lg transition-colors duration-200 cursor-pointer"
-              >
-                Explorar Servicios
-              </a>
+                <a
+                  href="/servicios"
+                  className="inline-flex items-center justify-center px-6 py-3.5 bg-white hover:bg-[#F4F4F5] text-[#111113] border border-[#D4D4D8] text-sm font-semibold rounded-lg transition-colors duration-200 cursor-pointer"
+                >
+                  Explorar Servicios
+                </a>
+              </div>
             </div>
 
             {/* Key Metrics Strip */}
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#E4E4E7] max-w-lg">
+            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#E4E4E7] max-w-xl">
               <div>
                 <div className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111113]">+40</div>
                 <div className="text-xs text-[#52525B] mt-0.5">Sistemas en producción</div>
@@ -64,8 +66,8 @@ export default function Hero() {
           </div>
 
           {/* Right 5 Cols: Architectural System Card */}
-          <div className="lg:col-span-5">
-            <div className="bg-white text-[#111113] rounded-2xl border border-[#E4E4E7] p-6 sm:p-7 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.06)]">
+          <div className="lg:col-span-5 flex">
+            <div className="w-full bg-white text-[#111113] rounded-2xl border border-[#E4E4E7] p-6 sm:p-7 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.06)] flex flex-col justify-between">
               {/* Card Header */}
               <div className="flex items-center pb-4 mb-5 border-b border-[#E4E4E7]">
                 <div className="flex items-center gap-2">
