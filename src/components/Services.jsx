@@ -58,7 +58,7 @@ export default function Services() {
         {/* Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 mb-14 border-b border-[#E4E4E7]">
           <div className="lg:col-span-8">
-            <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#EA580C] mb-3">
+            <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C2410C] mb-3">
               01 / Portafolio de Servicios
             </span>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#111113]">
@@ -85,7 +85,7 @@ export default function Services() {
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <span className="text-xs font-semibold text-[#EA580C]">{srv.num}</span>
+                  <span className="text-xs font-semibold text-[#C2410C]">{srv.num}</span>
                   <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#52525B]">
                     {srv.subtitle}
                   </span>

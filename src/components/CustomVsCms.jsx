@@ -30,7 +30,7 @@ export default function CustomVsCms() {
         {/* Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 mb-14 border-b border-[#E4E4E7]">
           <div className="lg:col-span-8">
-            <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#EA580C] mb-3">
+            <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C2410C] mb-3">
               01 / Ingeniería vs Plantillas
             </span>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#111113]">
@@ -56,7 +56,7 @@ export default function CustomVsCms() {
             <div className="md:col-span-4 px-6 py-4 border-b md:border-b-0 md:border-r border-[#27272A]">
               Criterio Técnico
             </div>
-            <div className="md:col-span-4 px-6 py-4 border-b md:border-b-0 md:border-r border-[#27272A] text-[#EA580C]">
+            <div className="md:col-span-4 px-6 py-4 border-b md:border-b-0 md:border-r border-[#27272A] text-[#C2410C]">
               AlphaSoft (A Medida)
             </div>
             <div className="md:col-span-4 px-6 py-4 text-zinc-400">

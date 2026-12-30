@@ -20,7 +20,7 @@ export default function Technologies() {
     <section className="py-14 md:py-20 bg-[#F7F6F2] text-[#111113] border-b border-[#E4E4E7] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 md:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#EA580C] mb-2">
+          <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C2410C] mb-2">
             03 / Stack Tecnológico
           </span>
           <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#111113]">

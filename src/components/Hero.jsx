@@ -105,7 +105,7 @@ export default function Hero() {
                     <div className="text-xs font-semibold text-[#111113]">Control de Inventario &amp; Kardex</div>
                     <div className="text-[11px] text-[#52525B] mt-0.5">Multialmacén y trazabilidad por lote</div>
                   </div>
-                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-orange-500/10 text-[#EA580C] border border-orange-500/20">
+                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-orange-50 text-[#C2410C] border border-orange-200">
                     Sync
                   </span>
                 </div>

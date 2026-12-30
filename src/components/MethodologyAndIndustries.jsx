@@ -43,7 +43,7 @@ export default function MethodologyAndIndustries() {
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14">
           <div className="lg:col-span-7">
-            <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#EA580C] mb-3">
+            <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C2410C] mb-3">
               01 / Cómo Trabajamos
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#111113]">
@@ -68,7 +68,7 @@ export default function MethodologyAndIndustries() {
             className="md:col-span-7 bg-white border border-[#E4E4E7] rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:border-[#111113]/30 transition-colors"
           >
             <div className="flex items-center justify-between mb-8">
-              <span className="text-xs font-semibold text-[#EA580C]">{steps[0].num}</span>
+              <span className="text-xs font-semibold text-[#C2410C]">{steps[0].num}</span>
               <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#52525B]">
                 {steps[0].tag}
               </span>
@@ -92,7 +92,7 @@ export default function MethodologyAndIndustries() {
             className="md:col-span-5 bg-[#0E0E11] text-white border border-[#27272A] rounded-2xl p-7 sm:p-8 flex flex-col justify-between"
           >
             <div className="flex items-center justify-between mb-8">
-              <span className="text-xs font-semibold text-[#EA580C]">{steps[1].num}</span>
+              <span className="text-xs font-semibold text-[#C2410C]">{steps[1].num}</span>
               <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#18181B] text-zinc-400 border border-[#27272A]">
                 {steps[1].tag}
               </span>
@@ -116,7 +116,7 @@ export default function MethodologyAndIndustries() {
             className="md:col-span-5 bg-white border border-[#E4E4E7] rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:border-[#111113]/30 transition-colors"
           >
             <div className="flex items-center justify-between mb-8">
-              <span className="text-xs font-semibold text-[#EA580C]">{steps[2].num}</span>
+              <span className="text-xs font-semibold text-[#C2410C]">{steps[2].num}</span>
               <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#52525B]">
                 {steps[2].tag}
               </span>
@@ -140,7 +140,7 @@ export default function MethodologyAndIndustries() {
             className="md:col-span-7 bg-white border border-[#E4E4E7] rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:border-[#111113]/30 transition-colors"
           >
             <div className="flex items-center justify-between mb-8">
-              <span className="text-xs font-semibold text-[#EA580C]">{steps[3].num}</span>
+              <span className="text-xs font-semibold text-[#C2410C]">{steps[3].num}</span>
               <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#52525B]">
                 {steps[3].tag}
               </span>
