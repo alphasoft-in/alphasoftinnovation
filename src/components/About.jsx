@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion';
-
 const pillars = [
   {
     num: '01',
@@ -54,18 +52,16 @@ export default function About() {
         {/* 3-Col Editorial Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
           {pillars.map((item, idx) => (
-            <motion.div
-              key={item.num}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className={`rounded-2xl p-7 sm:p-8 flex flex-col justify-between border ${
-                item.dark
-                  ? 'bg-[#0E0E11] text-white border-[#27272A]'
-                  : 'bg-white text-[#111113] border-[#E4E4E7]'
-              }`}
-            >
+            
+    param($m)
+    $tag = $m.Value
+    $tag = $tag -replace "\s*initial=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*whileInView=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*viewport=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*transition=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "<motion\.div", "<div"
+    return $tag
+  
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <span className="text-xs font-semibold text-[#C2410C]">{item.num}</span>
@@ -98,7 +94,7 @@ export default function About() {
                   ))}
                 </ul>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

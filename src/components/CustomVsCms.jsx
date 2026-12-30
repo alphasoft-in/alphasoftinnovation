@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion';
-
 const comparisons = [
   {
     aspect: 'Propiedad del Código',
@@ -45,13 +43,16 @@ export default function CustomVsCms() {
         </div>
 
         {/* Comparison Table */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="bg-white border border-[#E4E4E7] rounded-2xl overflow-hidden"
-        >
+        
+    param($m)
+    $tag = $m.Value
+    $tag = $tag -replace "\s*initial=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*whileInView=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*viewport=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*transition=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "<motion\.div", "<div"
+    return $tag
+  
           <div className="grid grid-cols-1 md:grid-cols-12 bg-[#0E0E11] text-white text-xs font-semibold tracking-wider uppercase">
             <div className="md:col-span-4 px-6 py-4 border-b md:border-b-0 md:border-r border-[#27272A]">
               Criterio Técnico
@@ -80,7 +81,7 @@ export default function CustomVsCms() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion';
-
 const steps = [
   {
     num: '01',
@@ -60,13 +58,16 @@ export default function MethodologyAndIndustries() {
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 mb-16">
           {/* Card 01 - Wide */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45 }}
-            className="md:col-span-7 bg-white border border-[#E4E4E7] rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:border-[#111113]/30 transition-colors"
-          >
+          
+    param($m)
+    $tag = $m.Value
+    $tag = $tag -replace "\s*initial=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*whileInView=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*viewport=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*transition=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "<motion\.div", "<div"
+    return $tag
+  
             <div className="flex items-center justify-between mb-8">
               <span className="text-xs font-semibold text-[#C2410C]">{steps[0].num}</span>
               <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#52525B]">
@@ -81,16 +82,19 @@ export default function MethodologyAndIndustries() {
                 {steps[0].desc}
               </p>
             </div>
-          </motion.div>
+          </div>
 
           {/* Card 02 - Dark Contrast */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="md:col-span-5 bg-[#0E0E11] text-white border border-[#27272A] rounded-2xl p-7 sm:p-8 flex flex-col justify-between"
-          >
+          
+    param($m)
+    $tag = $m.Value
+    $tag = $tag -replace "\s*initial=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*whileInView=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*viewport=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*transition=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "<motion\.div", "<div"
+    return $tag
+  
             <div className="flex items-center justify-between mb-8">
               <span className="text-xs font-semibold text-[#C2410C]">{steps[1].num}</span>
               <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#18181B] text-zinc-400 border border-[#27272A]">
@@ -105,16 +109,19 @@ export default function MethodologyAndIndustries() {
                 {steps[1].desc}
               </p>
             </div>
-          </motion.div>
+          </div>
 
           {/* Card 03 */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.12 }}
-            className="md:col-span-5 bg-white border border-[#E4E4E7] rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:border-[#111113]/30 transition-colors"
-          >
+          
+    param($m)
+    $tag = $m.Value
+    $tag = $tag -replace "\s*initial=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*whileInView=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*viewport=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*transition=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "<motion\.div", "<div"
+    return $tag
+  
             <div className="flex items-center justify-between mb-8">
               <span className="text-xs font-semibold text-[#C2410C]">{steps[2].num}</span>
               <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#52525B]">
@@ -129,16 +136,19 @@ export default function MethodologyAndIndustries() {
                 {steps[2].desc}
               </p>
             </div>
-          </motion.div>
+          </div>
 
           {/* Card 04 - Wide */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.16 }}
-            className="md:col-span-7 bg-white border border-[#E4E4E7] rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:border-[#111113]/30 transition-colors"
-          >
+          
+    param($m)
+    $tag = $m.Value
+    $tag = $tag -replace "\s*initial=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*whileInView=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*viewport=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*transition=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "<motion\.div", "<div"
+    return $tag
+  
             <div className="flex items-center justify-between mb-8">
               <span className="text-xs font-semibold text-[#C2410C]">{steps[3].num}</span>
               <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#52525B]">
@@ -153,7 +163,7 @@ export default function MethodologyAndIndustries() {
                 {steps[3].desc}
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Industries Index Strip */}

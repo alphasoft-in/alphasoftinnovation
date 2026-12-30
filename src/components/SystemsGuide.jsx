@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion';
-
 const systems = [
   {
     num: '01',
@@ -59,18 +57,16 @@ export default function SystemsGuide() {
         {/* 2x2 Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
           {systems.map((sys, idx) => (
-            <motion.div
-              key={sys.num}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className={`rounded-2xl p-7 sm:p-8 border flex flex-col justify-between ${
-                sys.dark
-                  ? 'bg-[#0E0E11] text-white border-[#27272A]'
-                  : 'bg-white text-[#111113] border-[#E4E4E7]'
-              }`}
-            >
+            
+    param($m)
+    $tag = $m.Value
+    $tag = $tag -replace "\s*initial=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*whileInView=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*viewport=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*transition=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "<motion\.div", "<div"
+    return $tag
+  
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <span className="text-xs font-semibold text-[#C2410C]">{sys.num}</span>
@@ -102,7 +98,7 @@ export default function SystemsGuide() {
                   ))}
                 </ul>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion';
-
 const capabilities = [
   {
     title: 'Facturación Electrónica SUNAT',
@@ -25,13 +23,16 @@ export default function ErpSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Left 6 Cols: Editorial Copy */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-6"
-          >
+          
+    param($m)
+    $tag = $m.Value
+    $tag = $tag -replace "\s*initial=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*whileInView=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*viewport=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*transition=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "<motion\.div", "<div"
+    return $tag
+  
             <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#EA580C] mb-3">
               02 / Sistema Insignia
             </span>
@@ -68,16 +69,19 @@ export default function ErpSection() {
                 ¿Necesitas algo a medida?
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right 6 Cols: Clean Product Console Preview */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: 0.1 }}
-            className="lg:col-span-6"
-          >
+          
+    param($m)
+    $tag = $m.Value
+    $tag = $tag -replace "\s*initial=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*whileInView=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*viewport=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "\s*transition=\{\{[^}]*\}\}", ""
+    $tag = $tag -replace "<motion\.div", "<div"
+    return $tag
+  
             <div className="bg-[#141418] border border-[#27272A] rounded-2xl overflow-hidden shadow-2xl">
               {/* Window Top Bar */}
               <div className="flex items-center justify-between px-5 py-3.5 bg-[#18181B] border-b border-[#27272A]">
@@ -154,7 +158,7 @@ export default function ErpSection() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
