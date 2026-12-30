@@ -45,7 +45,7 @@ export default function CookieBanner() {
                 Privacidad y Cookies
               </h4>
               <p>
-                Utilizamos cookies propias y de terceros para mejorar su experiencia, analizar el tráfico y personalizar el contenido. Al hacer clic en "Aceptar", usted consiente el uso de todas las cookies. Puede obtener más información leyendo nuestra <a href="/privacidad" className="text-orange-400 hover:underline">Política de Privacidad</a>.
+                Utilizamos cookies propias y de terceros para mejorar su experiencia, analizar el tráfico y personalizar el contenido. Al hacer clic en "Aceptar", usted consiente el uso de todas las cookies. Puede obtener más información leyendo nuestra <a href="/privacidad" className="text-orange-400 underline underline-offset-2 hover:text-orange-300">Política de Privacidad</a>.
               </p>
             </div>
             
