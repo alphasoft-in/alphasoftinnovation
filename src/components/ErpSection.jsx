@@ -28,7 +28,7 @@ export default function ErpSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left 5 Cols: Direct Value Prop */}
           <div className="lg:col-span-5">
-            <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#EA580C] mb-3">
+            <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-orange-400 mb-3">
               02 / Sistemas Empresariales
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.1] text-white mb-5">
@@ -64,7 +64,7 @@ export default function ErpSection() {
                 key={item.num}
                 className="bg-[#141418] border border-[#27272A] rounded-2xl p-6 flex flex-col justify-between"
               >
-                <span className="text-xs font-semibold text-[#EA580C] mb-4 block">{item.num}</span>
+                <span className="text-xs font-semibold text-orange-400 mb-4 block">{item.num}</span>
                 <div>
                   <h3 className="text-base font-bold text-white mb-2">{item.title}</h3>
                   <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{item.desc}</p>
