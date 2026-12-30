@@ -1,26 +1,26 @@
 const steps = [
   {
     num: '01',
-    title: 'Diagnóstico y Arquitectura',
-    desc: 'Analizamos tus cuellos de botella operativos y definimos una arquitectura de software limpia antes de escribir una sola línea de código.',
+    title: 'Levantamiento y Alcance',
+    desc: 'Mapeamos tus procesos actuales, definimos los módulos prioritarios y cerramos un plan de trabajo con fechas exactas.',
     tag: 'Semana 1',
   },
   {
     num: '02',
-    title: 'Diseño de Producto & UX',
-    desc: 'Prototipamos flujos claros para que tu equipo adopte el sistema desde el primer día, sin curvas de aprendizaje innecesarias.',
+    title: 'Prototipo y Flujos',
+    desc: 'Validas las pantallas y la experiencia de uso antes de programar, asegurando que tu equipo entienda el sistema desde el día uno.',
     tag: 'Semana 2',
   },
   {
     num: '03',
-    title: 'Desarrollo por Sprints',
-    desc: 'Entregas semanales verificables con código propietario, pruebas automatizadas y conexión directa a tus bases de datos o SUNAT.',
+    title: 'Construcción e Integración',
+    desc: 'Programamos tu plataforma por módulos con acceso a un entorno de pruebas en vivo, conectada a SUNAT, pagos o tus APIs.',
     tag: 'Iterativo',
   },
   {
     num: '04',
-    title: 'Despliegue y Evolución',
-    desc: 'Puesta en marcha en servidores cloud de alta disponibilidad, capacitación al personal y soporte técnico continuo.',
+    title: 'Lanzamiento y Soporte',
+    desc: 'Publicamos en servidores seguros con respaldos automáticos, capacitamos a tu personal y te acompañamos en cada mejora.',
     tag: 'Producción',
   },
 ];
@@ -42,15 +42,15 @@ export default function MethodologyAndIndustries() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14">
           <div className="lg:col-span-7">
             <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C2410C] mb-3">
-              01 / Cómo Trabajamos
+              01 / Proceso de Trabajo
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#111113]">
-              Ingeniería disciplinada, sin cajas negras.
+              De la idea a producción, con entregas cada semana.
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
-              Cada proyecto sigue un proceso transparente con entregables concretos cada semana. Sin sorpresas ni dependencias ocultas.
+              Trabajamos por etapas claras y medibles para que veas avances reales desde la primera semana, sin retrasos ni costos ocultos.
             </p>
           </div>
         </div>
