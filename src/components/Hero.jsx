@@ -1,6 +1,6 @@
 export default function Hero() {
   return (
-    <section className="relative bg-[#F7F6F2] text-[#111113] pt-28 pb-16 md:pt-36 md:pb-24 border-b border-[#E4E4E7] overflow-hidden">
+    <section className="relative bg-[#F7F6F2] text-[#111113] pt-32 pb-16 md:pt-44 md:pb-24 border-b border-[#E4E4E7] overflow-hidden">
       {/* Subtle architectural grid background */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.35]"
@@ -19,7 +19,7 @@ export default function Hero() {
             <div>
               <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#111113] mb-5">
                 Software que ordena tu operación y escala{' '}
-                <span className="text-[#EA580C]">sin fricciones.</span>
+                <span className="text-[#EA580C] whitespace-nowrap">sin fricciones.</span>
               </h1>
 
               <p className="text-sm sm:text-base text-[#52525B] max-w-xl leading-relaxed mb-7">
