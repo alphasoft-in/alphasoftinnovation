@@ -20,7 +20,7 @@ export default function Footer() {
               Sistemas empresariales, plataformas SaaS y desarrollo de software a medida para empresas que buscan control y escalabilidad.
             </p>
             <div className="flex items-center gap-5">
-              <a href="https://wa.me/51959464155" target="_blank" rel="noopener noreferrer" className="text-zinc-300 hover:text-orange-400 transition-colors inline-flex items-center gap-2 text-xs font-medium bg-[#18181B] border border-[#27272A] px-3.5 py-2 rounded-lg" aria-label="WhatsApp">
+              <a href="https://wa.me/51959464155?text=Hola%20AlphaSoft%2C%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer" className="text-zinc-300 hover:text-orange-400 transition-colors inline-flex items-center gap-2 text-xs font-medium bg-[#18181B] border border-[#27272A] px-3.5 py-2 rounded-lg" aria-label="WhatsApp">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9l-5.05.9" />
                   <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0-1h-1a.5 .5 0 0 0 0 1" />

@@ -22,7 +22,7 @@ export default function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"
-        className="relative flex items-center justify-center w-13 h-13 md:w-14 md:h-14 bg-[#111113] hover:bg-[#EA580C] text-white rounded-full border border-[#27272A] shadow-lg transition-colors cursor-pointer"
+        className="relative flex items-center justify-center w-13 h-13 md:w-14 md:h-14 bg-[#111113] hover:bg-[#EA580C] text-white rounded-full border-2 border-zinc-500/70 ring-2 ring-white/10 shadow-xl transition-colors cursor-pointer"
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
       >
