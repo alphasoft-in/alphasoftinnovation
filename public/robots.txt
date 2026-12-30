@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://www.alphasoftinnovation.com/sitemap.xml
+Sitemap: https://alphasoftinnovation.com/sitemap.xml

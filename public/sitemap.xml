@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.alphasoftinnovation.com/</loc>
+    <loc>https://alphasoftinnovation.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.alphasoftinnovation.com/servicios</loc>
+    <loc>https://alphasoftinnovation.com/servicios</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.alphasoftinnovation.com/sistemas</loc>
+    <loc>https://alphasoftinnovation.com/sistemas</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.alphasoftinnovation.com/a-medida</loc>
+    <loc>https://alphasoftinnovation.com/a-medida</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.alphasoftinnovation.com/nosotros</loc>
+    <loc>https://alphasoftinnovation.com/nosotros</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.alphasoftinnovation.com/contacto</loc>
+    <loc>https://alphasoftinnovation.com/contacto</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
