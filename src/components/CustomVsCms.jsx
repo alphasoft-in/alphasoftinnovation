@@ -43,16 +43,9 @@ export default function CustomVsCms() {
         </div>
 
         {/* Comparison Table */}
-        
-    param($m)
-    $tag = $m.Value
-    $tag = $tag -replace "\s*initial=\{\{[^}]*\}\}", ""
-    $tag = $tag -replace "\s*whileInView=\{\{[^}]*\}\}", ""
-    $tag = $tag -replace "\s*viewport=\{\{[^}]*\}\}", ""
-    $tag = $tag -replace "\s*transition=\{\{[^}]*\}\}", ""
-    $tag = $tag -replace "<motion\.div", "<div"
-    return $tag
-  
+        <div
+          className="bg-white border border-[#E4E4E7] rounded-2xl overflow-hidden"
+        >
           <div className="grid grid-cols-1 md:grid-cols-12 bg-[#0E0E11] text-white text-xs font-semibold tracking-wider uppercase">
             <div className="md:col-span-4 px-6 py-4 border-b md:border-b-0 md:border-r border-[#27272A]">
               Criterio Técnico

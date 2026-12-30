@@ -73,16 +73,10 @@ export default function Services() {
         {/* 6-Card Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {services.map((srv, idx) => (
-            
-    param($m)
-    $tag = $m.Value
-    $tag = $tag -replace "\s*initial=\{\{[^}]*\}\}", ""
-    $tag = $tag -replace "\s*whileInView=\{\{[^}]*\}\}", ""
-    $tag = $tag -replace "\s*viewport=\{\{[^}]*\}\}", ""
-    $tag = $tag -replace "\s*transition=\{\{[^}]*\}\}", ""
-    $tag = $tag -replace "<motion\.div", "<div"
-    return $tag
-  
+            <div
+              key={srv.num}
+              className="bg-white border border-[#E4E4E7] hover:border-[#111113]/30 rounded-2xl p-7 flex flex-col justify-between transition-colors"
+            >
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <span className="text-xs font-semibold text-[#C2410C]">{srv.num}</span>

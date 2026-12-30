@@ -52,16 +52,14 @@ export default function About() {
         {/* 3-Col Editorial Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
           {pillars.map((item, idx) => (
-            
-    param($m)
-    $tag = $m.Value
-    $tag = $tag -replace "\s*initial=\{\{[^}]*\}\}", ""
-    $tag = $tag -replace "\s*whileInView=\{\{[^}]*\}\}", ""
-    $tag = $tag -replace "\s*viewport=\{\{[^}]*\}\}", ""
-    $tag = $tag -replace "\s*transition=\{\{[^}]*\}\}", ""
-    $tag = $tag -replace "<motion\.div", "<div"
-    return $tag
-  
+            <div
+              key={item.num}
+              className={`rounded-2xl p-7 sm:p-8 flex flex-col justify-between border ${
+                item.dark
+                  ? 'bg-[#0E0E11] text-white border-[#27272A]'
+                  : 'bg-white text-[#111113] border-[#E4E4E7]'
+              }`}
+            >
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <span className="text-xs font-semibold text-[#C2410C]">{item.num}</span>
