@@ -77,21 +77,21 @@ export default function MethodologyAndIndustries() {
             </div>
           </div>
 
-          {/* Card 02 - Dark Contrast */}
+          {/* Card 02 */}
           <div
-            className="md:col-span-5 bg-[#0E0E11] text-white border border-[#27272A] rounded-2xl p-7 sm:p-8 flex flex-col justify-between"
+            className="md:col-span-5 bg-white border border-[#E4E4E7] rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:border-[#111113]/30 transition-colors"
           >
             <div className="flex items-center justify-between mb-8">
               <span className="text-xs font-semibold text-[#C2410C]">{steps[1].num}</span>
-              <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#18181B] text-zinc-400 border border-[#27272A]">
+              <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#F4F4F5] text-[#52525B]">
                 {steps[1].tag}
               </span>
             </div>
             <div>
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-2.5">
+              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111113] mb-2.5">
                 {steps[1].title}
               </h3>
-              <p className="text-sm text-zinc-400 leading-relaxed">
+              <p className="text-sm text-[#52525B] leading-relaxed">
                 {steps[1].desc}
               </p>
             </div>
