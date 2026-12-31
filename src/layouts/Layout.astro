@@ -36,8 +36,8 @@ const ogImageUrl = "https://alphasoftinnovation.com/android-chrome-512x512.png?v
 		<link rel="manifest" href="/site.webmanifest" />
 		<link rel="canonical" href={canonicalUrl} />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="geo.region" content="PE-LIM" />
-		<meta name="geo.placename" content="Lima, Perú" />
+		<meta name="geo.region" content="PE-LIM; PE-ICA" />
+		<meta name="geo.placename" content="Lima, Ica, Perú" />
 
 		<!-- Structured Data (SEO + GEO) -->
 		<script type="application/ld+json" set:html={JSON.stringify({
@@ -56,10 +56,20 @@ const ogImageUrl = "https://alphasoftinnovation.com/android-chrome-512x512.png?v
 				"addressRegion": "Lima",
 				"addressCountry": "PE"
 			},
-			"areaServed": {
-				"@type": "Country",
-				"name": "Perú"
-			},
+			"areaServed": [
+				{
+					"@type": "City",
+					"name": "Lima"
+				},
+				{
+					"@type": "City",
+					"name": "Ica"
+				},
+				{
+					"@type": "Country",
+					"name": "Perú"
+				}
+			],
 			"serviceType": [
 				"Desarrollo de Software a Medida",
 				"Sistemas Empresariales ERP y CRM",
