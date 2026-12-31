@@ -162,17 +162,21 @@ export default function Contact() {
     <section className="pt-6 pb-10 md:pt-8 md:pb-14 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-2xl mx-auto mb-6 md:mb-8">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2">Ponte en <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-red-500">Contacto</span></h2>
-            <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed px-2 sm:px-0">
-              ¿Listo para transformar tu empresa con tecnología de primer nivel? Hablemos de tu próximo proyecto.
+        {/* Editorial Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-10 mb-10 border-b border-[#E4E4E7]">
+          <div className="lg:col-span-8">
+            <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C2410C] mb-3">
+              01 / Contacto
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#111113]">
+              Hablemos de tu próximo proyecto.
+            </h1>
+          </div>
+          <div className="lg:col-span-4">
+            <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
+              Cuéntanos qué necesita tu empresa y te respondemos con una propuesta técnica clara y sin compromisos.
             </p>
-          </motion.div>
+          </div>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
