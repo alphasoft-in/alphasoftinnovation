@@ -260,7 +260,7 @@ export default function Contact() {
               <iframe
                 title="Ubicación AlphaSoft Innovation - Lima, Perú"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124859.95770457913!2d-77.11572655!3d-12.05216515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c5f619ee3ec7%3A0x14206cb9cc452e4a!2sLima!5e0!3m2!1ses-419!2spe!4v1710000000000!5m2!1ses-419!2spe"
-                className="w-full h-full min-h-[150px] rounded-xl border-0 grayscale invert-[90%] hue-rotate-180 contrast-125 opacity-85 hover:opacity-100 transition-opacity"
+                className="w-full h-full min-h-[150px] rounded-xl border-0 transition-opacity"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
@@ -437,7 +437,7 @@ export default function Contact() {
                             </svg>
                           ) : null}
                         </div>
-                        <span className="text-[11px] text-slate-200 font-medium">No soy un robot</span>
+                        <span className="text-[11px] text-[#111113] font-medium">No soy un robot</span>
                       </div>
                       <div className="flex flex-col items-center text-[8px] text-[#71717A] leading-tight">
                         <svg className="w-4 h-4 text-[#52525B] mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
