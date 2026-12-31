@@ -188,7 +188,7 @@ export default function Contact() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="flex flex-col gap-4 order-1"
           >
-            <div className="bg-white border border-[#E4E4E7] rounded-2xl p-5 md:p-6 relative">
+            <div className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-7 relative">
               {/* Ambient glow */}
               <div className="absolute -inset-4 bg-gradient-to-r from-orange-500/20 to-red-500/20 blur-xl opacity-30 -z-10 rounded-2xl"></div>
               
@@ -260,7 +260,7 @@ export default function Contact() {
             </div>
 
             {/* Mapa Iframe */}
-            <div className="bg-white border border-[#E4E4E7] rounded-2xl p-2 flex-1 min-h-[160px] overflow-hidden shadow-xl">
+            <div className="bg-white border border-[#E4E4E7] rounded-2xl p-2 flex-1 min-h-[180px] overflow-hidden">
               <iframe
                 title="Ubicación AlphaSoft Innovation - Lima, Perú"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124859.95770457913!2d-77.11572655!3d-12.05216515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c5f619ee3ec7%3A0x14206cb9cc452e4a!2sLima!5e0!3m2!1ses-419!2spe!4v1710000000000!5m2!1ses-419!2spe"
@@ -277,7 +277,7 @@ export default function Contact() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="bg-white border border-[#E4E4E7] rounded-2xl p-5 md:p-6 shadow-xl order-2"
+            className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-7 order-2"
           >
             {isSubmitted ? (
               <motion.div
@@ -426,10 +426,10 @@ export default function Contact() {
                       aria-checked={captchaVerified}
                       tabIndex={0}
                       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleCustomCaptchaClick()}
-                      className={`flex items-center justify-between w-full max-w-[260px] bg-[#FAFAF9] text-[#111113] border ${errors.captcha ? 'border-red-500' : captchaVerified ? 'border-emerald-500/50' : 'border-slate-700 hover:border-slate-600'} rounded-xl px-3.5 py-2 cursor-pointer select-none transition-colors`}
+                      className={`flex items-center justify-between w-full max-w-[260px] bg-[#FAFAF9] text-[#111113] border ${errors.captcha ? 'border-red-500' : captchaVerified ? 'border-emerald-600' : 'border-[#D4D4D8] hover:border-[#111113]/40'} rounded-xl px-3.5 py-2 cursor-pointer select-none transition-colors`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${captchaVerified ? 'bg-emerald-500/20 border-emerald-500' : 'bg-slate-900 border-slate-600'}`}>
+                        <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-colors ${captchaVerified ? 'bg-emerald-50 border-emerald-600' : 'bg-white border-[#D4D4D8]'}`}>
                           {captchaChecking ? (
                             <svg className="w-3.5 h-3.5 text-orange-400 animate-spin" fill="none" viewBox="0 0 24 24">
                               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3"></circle>
