@@ -26,7 +26,7 @@ export default function CasesAndFaq() {
     <section className="bg-[#0E0E11] text-white py-20 md:py-24 border-b border-[#27272A]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
-          <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#EA580C] mb-3">
+          <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-orange-400 mb-3">
             02 / Preguntas Frecuentes
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">
