@@ -46,14 +46,14 @@ export default function CustomVsCms() {
         <div
           className="bg-white border border-[#E4E4E7] rounded-2xl overflow-hidden"
         >
-          <div className="grid grid-cols-1 md:grid-cols-12 bg-[#0E0E11] text-white text-xs font-semibold tracking-wider uppercase">
-            <div className="md:col-span-4 px-6 py-4 border-b md:border-b-0 md:border-r border-[#27272A]">
+          <div className="grid grid-cols-1 md:grid-cols-12 bg-[#FAFAF9] border-b border-[#E4E4E7] text-xs font-semibold tracking-wider uppercase">
+            <div className="md:col-span-4 px-6 py-4 border-b md:border-b-0 md:border-r border-[#E4E4E7] text-[#111113]">
               Criterio Técnico
             </div>
-            <div className="md:col-span-4 px-6 py-4 border-b md:border-b-0 md:border-r border-[#27272A] text-orange-400">
+            <div className="md:col-span-4 px-6 py-4 border-b md:border-b-0 md:border-r border-[#E4E4E7] text-[#C2410C]">
               AlphaSoft (A Medida)
             </div>
-            <div className="md:col-span-4 px-6 py-4 text-zinc-400">
+            <div className="md:col-span-4 px-6 py-4 text-[#52525B]">
               Plantillas / CMS Genéricos
             </div>
           </div>
