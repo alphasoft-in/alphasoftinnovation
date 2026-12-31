@@ -36,6 +36,41 @@ const ogImageUrl = "https://alphasoftinnovation.com/android-chrome-512x512.png?v
 		<link rel="manifest" href="/site.webmanifest" />
 		<link rel="canonical" href={canonicalUrl} />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="geo.region" content="PE-LIM" />
+		<meta name="geo.placename" content="Lima, Perú" />
+
+		<!-- Structured Data (SEO + GEO) -->
+		<script type="application/ld+json" set:html={JSON.stringify({
+			"@context": "https://schema.org",
+			"@type": "ProfessionalService",
+			"name": "AlphaSoft Innovation",
+			"legalName": "AlphaSoft Innovation Technology",
+			"url": "https://alphasoftinnovation.com",
+			"logo": "https://alphasoftinnovation.com/android-chrome-512x512.png",
+			"email": "hola@alphasoftinnovation.com",
+			"telephone": "+51959464155",
+			"taxID": "20612026387",
+			"address": {
+				"@type": "PostalAddress",
+				"addressLocality": "Lima",
+				"addressRegion": "Lima",
+				"addressCountry": "PE"
+			},
+			"areaServed": {
+				"@type": "Country",
+				"name": "Perú"
+			},
+			"serviceType": [
+				"Desarrollo de Software a Medida",
+				"Sistemas Empresariales ERP y CRM",
+				"Plataformas SaaS",
+				"Facturación Electrónica SUNAT",
+				"Diseño y Desarrollo Web"
+			],
+			"sameAs": [
+				"https://wa.me/51959464155"
+			]
+		})} />
 
 		<!-- Open Graph / WhatsApp / Facebook / LinkedIn -->
 		<meta property="og:type" content="website" />
