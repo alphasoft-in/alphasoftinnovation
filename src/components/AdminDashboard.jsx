@@ -231,7 +231,7 @@ export default function AdminDashboard() {
   if (!token) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#F7F6F2] text-[#111113]">
-        <div className="w-full max-w-md bg-white border border-[#E4E4E7] rounded-2xl p-7 sm:p-8">
+        <div className="w-full max-w-md bg-white border border-zinc-200/80 rounded-xl p-7 sm:p-8 shadow-xs">
           <div className="mb-6">
             <div className="flex items-center gap-2.5 mb-5">
               <img
@@ -256,7 +256,7 @@ export default function AdminDashboard() {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-[11px] sm:text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-[#52525B] mb-1.5">
                 Correo de Superadministrador
               </label>
               <input
@@ -265,12 +265,12 @@ export default function AdminDashboard() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@empresa.com"
-                className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                className="w-full bg-[#FAFAF9] border border-zinc-200 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-[#111113] focus:bg-white focus:outline-none focus:border-[#EA580C]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] sm:text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-[#52525B] mb-1.5">
                 Contraseña
               </label>
               <div className="relative">
@@ -280,7 +280,7 @@ export default function AdminDashboard() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg pl-3.5 pr-12 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                  className="w-full bg-[#FAFAF9] border border-zinc-200 rounded-lg pl-3.5 pr-12 py-2.5 text-xs sm:text-sm text-[#111113] focus:bg-white focus:outline-none focus:border-[#EA580C]"
                 />
                 <button
                   type="button"
@@ -301,7 +301,7 @@ export default function AdminDashboard() {
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="w-full bg-[#111113] hover:bg-[#EA580C] text-white font-medium py-3 rounded-xl text-xs sm:text-sm transition-colors cursor-pointer"
+              className="w-full bg-[#111113] hover:bg-[#EA580C] text-white font-medium py-2.5 rounded-lg text-xs sm:text-sm transition-colors cursor-pointer"
             >
               {isLoggingIn ? 'Verificando acceso...' : 'Ingresar al Panel'}
             </button>
