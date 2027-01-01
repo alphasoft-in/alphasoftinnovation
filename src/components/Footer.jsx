@@ -39,6 +39,7 @@ export default function Footer() {
               <li><a href="/servicios" className="text-slate-400 hover:text-orange-400 transition-colors">Servicios</a></li>
               <li><a href="/sistemas" className="text-slate-400 hover:text-orange-400 transition-colors">Sistemas</a></li>
               <li><a href="/a-medida" className="text-slate-400 hover:text-orange-400 transition-colors">A Medida</a></li>
+              <li><a href="/portal" className="text-slate-400 hover:text-orange-400 transition-colors">Portal Clientes</a></li>
               <li><a href="/contacto" className="text-slate-400 hover:text-orange-400 transition-colors">Contacto</a></li>
             </ul>
           </div>
