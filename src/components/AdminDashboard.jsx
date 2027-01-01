@@ -523,17 +523,20 @@ export default function AdminDashboard() {
 
             {/* Modal para Asignar Servicio */}
             {showAssignModal && (
-              <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-                <div className="w-full max-w-lg bg-white border border-slate-200 rounded-2xl p-6 shadow-2xl">
-                  <div className="flex items-center justify-between pb-4 mb-5 border-b border-slate-200">
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111111]/60 backdrop-blur-sm p-4">
+                <div className="w-full max-w-lg bg-white border border-[#E5E0D8] rounded-3xl p-6 sm:p-7 shadow-2xl">
+                  <div className="flex items-start justify-between pb-4 mb-5 border-b border-[#F0ECE4]">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900">Asignar Servicio a Cliente</h3>
-                      <p className="text-xs text-slate-500">El cliente lo verá de inmediato en su Portal (/portal).</p>
+                      <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#EA580C] mb-1">
+                        Nuevo Registro
+                      </span>
+                      <h3 className="text-lg font-bold text-[#111111]">Asignar Servicio a Cliente</h3>
+                      <p className="text-xs text-[#666666] mt-0.5">El cliente lo verá de inmediato en su Portal (/portal).</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowAssignModal(false)}
-                      className="text-slate-400 hover:text-slate-700 text-lg font-bold px-2 cursor-pointer"
+                      className="w-8 h-8 rounded-full bg-[#FBF9F6] border border-[#E5E0D8] text-[#666666] hover:text-[#111111] hover:border-[#D4CEC3] flex items-center justify-center text-sm font-semibold transition-colors cursor-pointer"
                     >
                       ✕
                     </button>
@@ -573,12 +576,12 @@ export default function AdminDashboard() {
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">DNI / RUC (RENIEC / SUNAT)</label>
+                        <label className="block text-xs font-medium text-[#333333] mb-1.5">DNI / RUC (RENIEC / SUNAT)</label>
                         <div className="relative">
                           <input
                             type="text"
                             maxLength={11}
-                            placeholder="Ej. 20612026387 o 42578369"
+                            placeholder="Ingresa 8 u 11 dígitos"
                             value={newService.documentNumber}
                             onChange={async (e) => {
                               const val = e.target.value.replace(/\D/g, '');
@@ -598,58 +601,58 @@ export default function AdminDashboard() {
                                 }
                               }
                             }}
-                            className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900"
+                            className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#EA580C] focus:bg-white transition-colors"
                           />
                           {isLookingUpDoc && (
-                            <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-orange-600 font-medium">
+                            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-[#EA580C] font-medium">
                               Buscando...
                             </span>
                           )}
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">Correo del cliente *</label>
+                        <label className="block text-xs font-medium text-[#333333] mb-1.5">Correo del cliente *</label>
                         <input
                           type="email"
                           required
                           placeholder="cliente@empresa.com"
                           value={newService.email}
                           onChange={(e) => setNewService({ ...newService, email: e.target.value })}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900"
+                          className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#EA580C] focus:bg-white transition-colors"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 mb-1">Nombre o Razón Social</label>
+                      <label className="block text-xs font-medium text-[#333333] mb-1.5">Nombre o Razón Social</label>
                       <input
                         type="text"
                         placeholder="Se completa automáticamente con DNI/RUC"
                         value={newService.clientName}
                         onChange={(e) => setNewService({ ...newService, clientName: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900"
+                        className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#EA580C] focus:bg-white transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 mb-1">Servicio Contratado *</label>
+                      <label className="block text-xs font-medium text-[#333333] mb-1.5">Servicio Contratado *</label>
                       <input
                         type="text"
                         required
                         placeholder="Ej. Sistema ERP + Facturación SUNAT"
                         value={newService.serviceName}
                         onChange={(e) => setNewService({ ...newService, serviceName: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900"
+                        className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#EA580C] focus:bg-white transition-colors"
                       />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">Plan</label>
+                        <label className="block text-xs font-medium text-[#333333] mb-1.5">Plan</label>
                         <select
                           value={newService.planType}
                           onChange={(e) => setNewService({ ...newService, planType: e.target.value })}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900"
+                          className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white transition-colors"
                         >
                           <option value="Mensual">Mensual</option>
                           <option value="Anual">Anual</option>
@@ -657,7 +660,7 @@ export default function AdminDashboard() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">Monto (S/) *</label>
+                        <label className="block text-xs font-medium text-[#333333] mb-1.5">Monto (S/) *</label>
                         <input
                           type="number"
                           step="0.01"
@@ -665,32 +668,32 @@ export default function AdminDashboard() {
                           placeholder="350.00"
                           value={newService.amountSoles}
                           onChange={(e) => setNewService({ ...newService, amountSoles: e.target.value })}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900"
+                          className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#EA580C] focus:bg-white transition-colors"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">Próx. Renovación</label>
+                        <label className="block text-xs font-medium text-[#333333] mb-1.5">Próx. Renovación</label>
                         <input
                           type="date"
                           value={newService.nextRenewalDate}
                           onChange={(e) => setNewService({ ...newService, nextRenewalDate: e.target.value })}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900"
+                          className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white transition-colors"
                         />
                       </div>
                     </div>
 
-                    <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
+                    <div className="flex justify-end gap-2.5 pt-4 border-t border-[#F0ECE4]">
                       <button
                         type="button"
                         onClick={() => setShowAssignModal(false)}
-                        className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg cursor-pointer"
+                        className="px-4 py-2.5 bg-[#FBF9F6] hover:bg-[#F3EFE8] border border-[#E5E0D8] text-[#444444] text-xs font-semibold rounded-xl transition-colors cursor-pointer"
                       >
                         Cancelar
                       </button>
                       <button
                         type="submit"
                         disabled={isAssigning}
-                        className="px-5 py-2 bg-slate-900 hover:bg-orange-600 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                        className="px-5 py-2.5 bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
                       >
                         {isAssigning ? 'Guardando...' : 'Guardar Servicio'}
                       </button>
