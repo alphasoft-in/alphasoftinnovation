@@ -227,24 +227,30 @@ export default function AdminDashboard() {
     );
   };
 
-  // Vista 1: Login de Superadministrador (Tema Claro)
+  // Vista 1: Login de Superadministrador (Tema Editorial Claro)
   if (!token) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-slate-50">
-        <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-red-600"></div>
-          <div className="text-center mb-6 pt-2">
-            <img
-              src="/apple-touch-icon.png?v=2"
-              alt="AlphaSoft Logo"
-              className="w-12 h-12 mx-auto mb-3 object-contain"
-            />
-            <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-orange-600 bg-orange-50 border border-orange-200 px-2.5 py-0.5 rounded-full mb-2">
-              Acceso Restringido
+      <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#F7F6F2] text-[#111113]">
+        <div className="w-full max-w-md bg-white border border-[#E4E4E7] rounded-2xl p-7 sm:p-8">
+          <div className="mb-6">
+            <div className="flex items-center gap-2.5 mb-5">
+              <img
+                src="/icons/logo-80.png"
+                alt="AlphaSoft Logo"
+                width="32"
+                height="32"
+                className="w-8 h-8 object-contain"
+              />
+              <span className="font-bold text-sm tracking-tight text-[#111113]">
+                ALPHA<span className="text-[#EA580C]">SOFT</span>
+              </span>
+            </div>
+            <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C2410C] mb-1.5">
+              Acceso Interno
             </span>
-            <h1 className="text-lg sm:text-xl font-bold text-slate-900">Panel Superadministrador</h1>
-            <p className="text-xs text-slate-500 mt-1">
-              Gestión de Libro de Reclamaciones y Solicitudes Comerciales
+            <h1 className="text-xl font-bold tracking-tight text-[#111113]">Panel de Administración</h1>
+            <p className="text-xs text-[#52525B] mt-1">
+              Gestión de reclamos, solicitudes comerciales y clientes.
             </p>
           </div>
 
@@ -295,7 +301,7 @@ export default function AdminDashboard() {
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 hover:from-amber-400 hover:to-red-500 text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-md shadow-orange-500/20 cursor-pointer"
+              className="w-full bg-[#111113] hover:bg-[#EA580C] text-white font-medium py-3 rounded-xl text-xs sm:text-sm transition-colors cursor-pointer"
             >
               {isLoggingIn ? 'Verificando acceso...' : 'Ingresar al Panel'}
             </button>
