@@ -208,7 +208,7 @@ export default function ClientPortal() {
                     <Lock className="w-4 h-4 text-[#C2410C]" strokeWidth={1.8} />
                   </div>
                   <div>
-                    <h2 className="text-base font-bold text-[#111113]">Iniciar Sesión</h2>
+                    <h2 className="text-base font-semibold text-[#111113]">Iniciar Sesión</h2>
                     <p className="text-xs text-[#52525B]">Ingresa con tu correo corporativo</p>
                   </div>
                 </div>
@@ -222,7 +222,7 @@ export default function ClientPortal() {
                 {!otpSent ? (
                   <form onSubmit={handleSendOtp} className="space-y-4">
                     <div>
-                      <label htmlFor="portal-email" className="block text-xs font-semibold text-[#111113] mb-1.5">
+                      <label htmlFor="portal-email" className="block text-xs font-medium text-[#52525B] mb-1.5">
                         Correo Electrónico
                       </label>
                       <input
@@ -246,7 +246,7 @@ export default function ClientPortal() {
                 ) : (
                   <form onSubmit={handleVerifyOtp} className="space-y-4">
                     <div>
-                      <label htmlFor="portal-code" className="block text-xs font-semibold text-[#111113] mb-1.5">
+                      <label htmlFor="portal-code" className="block text-xs font-medium text-[#52525B] mb-1.5">
                         Código de 6 dígitos enviado a {email}
                       </label>
                       <input
@@ -257,13 +257,13 @@ export default function ClientPortal() {
                         value={code}
                         onChange={(e) => setCode(e.target.value)}
                         placeholder="123456"
-                        className="w-full bg-[#FAFAF9] border border-[#D4D4D8] rounded-xl px-3.5 py-2.5 text-center text-lg font-bold tracking-[0.25em] text-[#111113] focus:outline-none focus:border-[#EA580C]"
+                        className="w-full bg-[#FAFAF9] border border-[#D4D4D8] rounded-xl px-3.5 py-2.5 text-center text-lg font-medium tracking-[0.25em] text-[#111113] focus:outline-none focus:border-[#EA580C]"
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={authLoading}
-                      className="w-full py-3 bg-[#111113] hover:bg-[#EA580C] text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer"
+                      className="w-full py-3 bg-[#111113] hover:bg-[#EA580C] text-white text-sm font-medium rounded-xl transition-colors cursor-pointer"
                     >
                       {authLoading ? 'Verificando...' : 'Ingresar al Portal'}
                     </button>
