@@ -241,8 +241,8 @@ export default function Contact() {
                     <MapPin className="w-4 h-4 text-[#C2410C]" strokeWidth={1.8} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-semibold text-[#111113]">Ubicación</h4>
-                    <p className="text-xs text-[#52525B] mt-0.5">Lima, Perú</p>
+                    <h4 className="text-xs font-semibold text-[#111113]">Ubicación y Cobertura</h4>
+                    <p className="text-xs text-[#52525B] mt-0.5">Lima e Ica, Perú · Atención a todo el país y el mundo</p>
                   </div>
                 </div>
               </div>
