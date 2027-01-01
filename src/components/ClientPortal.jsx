@@ -161,9 +161,44 @@ export default function ClientPortal() {
 
   if (loading) {
     return (
-      <section className="bg-[#F7F6F2] min-h-[70vh] flex items-center justify-center py-20">
-        <div className="text-sm text-[#52525B] font-medium">Cargando Portal de Clientes...</div>
-      </section>
+      <div className="min-h-screen bg-[#F7F6F2] text-[#111113]">
+        <header className="bg-white border-b border-[#E4E4E7]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-[#E4E4E7] animate-pulse" />
+              <div className="h-4 w-32 rounded bg-[#E4E4E7] animate-pulse" />
+            </div>
+            <div className="h-8 w-28 rounded-lg bg-[#F4F4F5] border border-[#E4E4E7] animate-pulse" />
+          </div>
+        </header>
+
+        <section className="py-10 md:py-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="pb-6 mb-8 border-b border-[#E4E4E7]">
+              <div className="h-7 w-48 rounded-lg bg-[#E4E4E7] animate-pulse mb-2" />
+              <div className="h-4 w-64 rounded bg-[#E4E4E7]/70 animate-pulse" />
+            </div>
+
+            <div className="h-5 w-56 rounded bg-[#E4E4E7] animate-pulse mb-4" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+              {[1, 2].map((i) => (
+                <div key={i} className="bg-white border border-[#E4E4E7] rounded-2xl p-6 space-y-4">
+                  <div className="flex justify-between">
+                    <div className="h-6 w-24 rounded-md bg-[#F4F4F5] animate-pulse" />
+                    <div className="h-6 w-16 rounded-md bg-[#F4F4F5] animate-pulse" />
+                  </div>
+                  <div className="h-6 w-3/4 rounded bg-[#E4E4E7] animate-pulse" />
+                  <div className="h-8 w-1/3 rounded bg-[#E4E4E7] animate-pulse" />
+                  <div className="pt-4 border-t border-[#E4E4E7] flex justify-between items-center">
+                    <div className="h-4 w-36 rounded bg-[#F4F4F5] animate-pulse" />
+                    <div className="h-9 w-28 rounded-lg bg-[#E4E4E7] animate-pulse" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
     );
   }
 
