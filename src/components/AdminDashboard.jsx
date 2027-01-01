@@ -11,7 +11,19 @@ export default function AdminDashboard() {
   const [loginError, setLoginError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
-  const [activeTab, setActiveTab] = useState('claims'); // 'claims' | 'contacts' | 'scans'
+  const [activeTab, setActiveTab] = useState('claims'); // 'claims' | 'contacts' | 'scans' | 'portal'
+  const [portalClients, setPortalClients] = useState([]);
+  const [portalServices, setPortalServices] = useState([]);
+  const [newService, setNewService] = useState({
+    email: '',
+    clientName: '',
+    serviceName: '',
+    planType: 'Mensual',
+    amountSoles: '',
+    nextRenewalDate: '',
+    status: 'active',
+  });
+  const [isAssigning, setIsAssigning] = useState(false);
   const [claims, setClaims] = useState([]);
   const [contacts, setContacts] = useState([]);
   const [scans, setScans] = useState([]);
@@ -61,6 +73,16 @@ export default function AdminDashboard() {
         setContacts(data.contacts || []);
         setScans(data.scans || []);
         if (data.error) setDataError(data.error);
+
+        // Cargar clientes y servicios del portal
+        const portalRes = await fetch('/api/admin/portal', {
+          headers: { Authorization: `Bearer ${authToken}` }
+        });
+        if (portalRes.ok) {
+          const portalData = await portalRes.json();
+          setPortalClients(portalData.clients || []);
+          setPortalServices(portalData.services || []);
+        }
       }
     } catch (err) {
       setDataError('Error de conexión al cargar los registros.');
@@ -408,7 +430,143 @@ export default function AdminDashboard() {
           >
             Auditorías Web ({scans.length})
           </button>
+          <button
+            onClick={() => setActiveTab('portal')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'portal'
+                ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 text-white shadow-sm shadow-orange-500/20'
+                : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-100'
+            }`}
+          >
+            Clientes &amp; Servicios ({portalServices.length})
+          </button>
         </div>
+
+        {/* TAB 4: CLIENTES & SERVICIOS DEL PORTAL */}
+        {activeTab === 'portal' && (
+          <div className="space-y-6">
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                setIsAssigning(true);
+                try {
+                  const res = await fetch('/api/admin/portal', {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json',
+                      Authorization: `Bearer ${token}`,
+                    },
+                    body: JSON.stringify(newService),
+                  });
+                  if (res.ok) {
+                    setNewService({
+                      email: '',
+                      clientName: '',
+                      serviceName: '',
+                      planType: 'Mensual',
+                      amountSoles: '',
+                      nextRenewalDate: '',
+                      status: 'active',
+                    });
+                    await fetchData(token);
+                  }
+                } finally {
+                  setIsAssigning(false);
+                }
+              }}
+              className="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs space-y-4"
+            >
+              <h3 className="text-sm font-bold text-slate-900">Asignar Servicio a Cliente</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <input
+                  type="email"
+                  required
+                  placeholder="Correo del cliente (ej. rtipiani@gmail.com)"
+                  value={newService.email}
+                  onChange={(e) => setNewService({ ...newService, email: e.target.value })}
+                  className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900"
+                />
+                <input
+                  type="text"
+                  placeholder="Nombre o Empresa (opcional)"
+                  value={newService.clientName}
+                  onChange={(e) => setNewService({ ...newService, clientName: e.target.value })}
+                  className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Servicio (ej. Sistema ERP + SUNAT)"
+                  value={newService.serviceName}
+                  onChange={(e) => setNewService({ ...newService, serviceName: e.target.value })}
+                  className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900"
+                />
+                <select
+                  value={newService.planType}
+                  onChange={(e) => setNewService({ ...newService, planType: e.target.value })}
+                  className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900"
+                >
+                  <option value="Mensual">Plan Mensual</option>
+                  <option value="Anual">Plan Anual</option>
+                  <option value="Único">Pago Único</option>
+                </select>
+                <input
+                  type="number"
+                  step="0.01"
+                  required
+                  placeholder="Monto en S/ (ej. 350)"
+                  value={newService.amountSoles}
+                  onChange={(e) => setNewService({ ...newService, amountSoles: e.target.value })}
+                  className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900"
+                />
+                <input
+                  type="date"
+                  value={newService.nextRenewalDate}
+                  onChange={(e) => setNewService({ ...newService, nextRenewalDate: e.target.value })}
+                  className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={isAssigning}
+                className="px-5 py-2.5 bg-slate-900 hover:bg-orange-600 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
+              >
+                {isAssigning ? 'Guardando...' : 'Asignar Servicio'}
+              </button>
+            </form>
+
+            <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs">
+              <div className="px-5 py-3.5 border-b border-slate-200 font-bold text-xs text-slate-700 uppercase tracking-wider">
+                Servicios Contratados ({portalServices.length})
+              </div>
+              <div className="divide-y divide-slate-100">
+                {portalServices.length === 0 ? (
+                  <div className="p-6 text-center text-xs text-slate-500">No hay servicios asignados aún.</div>
+                ) : (
+                  portalServices.map((srv) => {
+                    const cl = portalClients.find((c) => c.id === srv.clientId);
+                    return (
+                      <div key={srv.id} className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                        <div>
+                          <div className="font-bold text-slate-900">{srv.serviceName}</div>
+                          <div className="text-slate-500">
+                            {cl ? `${cl.name} (${cl.email})` : `Cliente #${srv.clientId}`} · Plan {srv.planType}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="font-bold text-slate-900">S/ {(srv.amountCents / 100).toFixed(2)}</span>
+                          <span className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">
+                            Renueva: {new Date(srv.nextRenewalDate).toLocaleDateString('es-PE')}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* TAB 1: LIBRO DE RECLAMACIONES */}
         {activeTab === 'claims' && (
