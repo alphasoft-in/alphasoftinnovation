@@ -1,8 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.jsx';
 import ClientPortal from '../components/ClientPortal.jsx';
-import Footer from '../components/Footer.jsx';
 ---
 
 <Layout
@@ -10,9 +8,7 @@ import Footer from '../components/Footer.jsx';
 	description="Consulta tus servicios contratados, fechas de renovación y realiza pagos automáticos de forma segura."
 	theme="editorial"
 >
-	<Header variant="editorial" client:load />
-	<main class="pt-20">
+	<main>
 		<ClientPortal client:load />
 	</main>
-	<Footer />
 </Layout>

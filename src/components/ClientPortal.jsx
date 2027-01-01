@@ -169,8 +169,24 @@ export default function ClientPortal() {
 
   if (!client) {
     return (
-      <section className="bg-[#F7F6F2] text-[#111113] py-14 md:py-24 border-b border-[#E4E4E7]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-[#F7F6F2] text-[#111113] flex flex-col">
+        {/* Minimal Portal Top Bar */}
+        <header className="border-b border-[#E4E4E7] bg-[#F7F6F2]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="/" className="flex items-center gap-2">
+              <img src="/icons/logo-80.png" alt="AlphaSoft Logo" width="32" height="32" className="w-8 h-8 object-contain" />
+              <span className="font-bold text-sm tracking-tight text-[#111113]">
+                ALPHA<span className="text-[#EA580C]">SOFT</span>
+              </span>
+            </a>
+            <a href="/" className="text-xs font-medium text-[#52525B] hover:text-[#111113] transition-colors">
+              ← Volver al sitio
+            </a>
+          </div>
+        </header>
+
+        <section className="flex-1 flex items-center py-12 md:py-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left 6 Cols: Editorial Context */}
             <div className="lg:col-span-6">
@@ -279,20 +295,43 @@ export default function ClientPortal() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
+          </div>
+        </section>
+      </div>
     );
   }
 
   return (
-    <section className="bg-[#F7F6F2] text-[#111113] py-12 md:py-16 border-b border-[#E4E4E7]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-8 border-b border-[#E4E4E7]">
-          <div>
-            <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C2410C] mb-1.5">
-              Portal de Clientes
-            </span>
+    <div className="min-h-screen bg-[#F7F6F2] text-[#111113]">
+      {/* Exclusive Portal Top Bar (No public navigation) */}
+      <header className="bg-white border-b border-[#E4E4E7] sticky top-0 z-30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <img src="/icons/logo-80.png" alt="AlphaSoft Logo" width="32" height="32" className="w-8 h-8 object-contain" />
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-sm tracking-tight text-[#111113]">
+                ALPHA<span className="text-[#EA580C]">SOFT</span>
+              </span>
+              <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-[#F7F6F2] border border-[#E4E4E7] text-[#52525B]">
+                Portal Clientes
+              </span>
+            </div>
+          </div>
+
+          <button
+            onClick={handleLogout}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#FAFAF9] hover:bg-[#F4F4F5] border border-[#D4D4D8] rounded-lg text-xs font-medium text-[#111113] cursor-pointer"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Cerrar Sesión</span>
+          </button>
+        </div>
+      </header>
+
+      <section className="py-10 md:py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Client Greeting */}
+          <div className="pb-6 mb-8 border-b border-[#E4E4E7]">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111113]">
               Hola, {client.name}
             </h1>
@@ -300,14 +339,6 @@ export default function ClientPortal() {
               {client.email} {client.ruc ? `· RUC: ${client.ruc}` : ''}
             </p>
           </div>
-          <button
-            onClick={handleLogout}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-[#F4F4F5] border border-[#D4D4D8] rounded-lg text-xs font-semibold text-[#111113] self-start cursor-pointer"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Cerrar Sesión</span>
-          </button>
-        </div>
 
         {payMessage && (
           <div className="mb-6 p-4 rounded-xl bg-white border border-[#E4E4E7] flex items-center gap-3 text-xs sm:text-sm text-[#111113]">
@@ -415,7 +446,8 @@ export default function ClientPortal() {
             )}
           </div>
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   );
 }
