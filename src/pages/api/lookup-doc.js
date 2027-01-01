@@ -6,22 +6,16 @@ export async function GET({ url }) {
     return new Response(JSON.stringify({ error: 'Ingresa un DNI (8 dígitos) o RUC (11 dígitos).' }), { status: 400 });
   }
 
-  const token = process.env.APIS_NET_PE_TOKEN || '';
   const isDni = doc.length === 8;
   const endpoint = isDni
-    ? `https://api.apis.net.pe/v2/reniec/dni?numero=${doc}`
-    : `https://api.apis.net.pe/v2/sunat/ruc?numero=${doc}`;
+    ? `https://api.apis.net.pe/v1/dni?numero=${doc}`
+    : `https://api.apis.net.pe/v1/ruc?numero=${doc}`;
 
   try {
-    const headers = { Accept: 'application/json' };
-    if (token) {
-      headers.Authorization = `Bearer ${token}`;
-    }
-
-    const res = await fetch(endpoint, { headers });
+    const res = await fetch(endpoint, { headers: { Accept: 'application/json' } });
     if (!res.ok) {
       return new Response(
-        JSON.stringify({ error: 'No se pudo consultar RENIEC/SUNAT. Verifica el número o APIS_NET_PE_TOKEN.' }),
+        JSON.stringify({ error: 'No se pudo consultar RENIEC/SUNAT. Verifica el número ingresado.' }),
         { status: res.status }
       );
     }
