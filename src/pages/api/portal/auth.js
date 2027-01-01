@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
-import nodemailer from 'nodemailer';
 import { and, desc, eq, gt } from 'drizzle-orm';
 import { getDb } from '../../../db/index.js';
 import { clients, clientOtps } from '../../../db/schema.js';
+import { sendZohoMail } from '../../../lib/mailer.js';
 
 export const prerender = false;
 
@@ -76,32 +76,20 @@ export async function POST({ request }) {
         used: false,
       });
 
-      const smtpUser = process.env.SMTP_USER || 'hola@alphasoftinnovation.com';
-      const smtpPass = process.env.SMTP_PASS;
-      if (smtpPass) {
-        const transporter = nodemailer.createTransport({
-          host: process.env.SMTP_HOST || 'smtp.zoho.com',
-          port: Number(process.env.SMTP_PORT || 465),
-          secure: true,
-          auth: { user: smtpUser, pass: smtpPass },
-        });
-
-        await transporter.sendMail({
-          from: `"AlphaSoft Innovation" <${smtpUser}>`,
-          to: cleanEmail,
-          subject: `Tu código de acceso al Portal: ${otpCode}`,
-          html: `
-            <div style="font-family: Inter, Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; border: 1px solid #E4E4E7; border-radius: 12px;">
-              <h2 style="color: #111113; margin-top: 0;">Código de Acceso</h2>
-              <p style="color: #52525B; font-size: 14px;">Hola <strong>${client.name}</strong>, usa este código para ingresar al Portal de Clientes de AlphaSoft Innovation:</p>
-              <div style="font-size: 32px; font-weight: 800; letter-spacing: 6px; color: #EA580C; background: #F7F6F2; padding: 16px; text-align: center; border-radius: 8px; margin: 20px 0;">
-                ${otpCode}
-              </div>
-              <p style="color: #71717A; font-size: 12px;">Este código expira en 10 minutos. Si no solicitaste este acceso, puedes ignorar este correo.</p>
+      await sendZohoMail({
+        to: cleanEmail,
+        subject: `Tu código de acceso al Portal: ${otpCode}`,
+        html: `
+          <div style="font-family: Inter, Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; border: 1px solid #E4E4E7; border-radius: 12px;">
+            <h2 style="color: #111113; margin-top: 0;">Código de Acceso</h2>
+            <p style="color: #52525B; font-size: 14px;">Hola <strong>${client.name}</strong>, usa este código para ingresar al Portal de Clientes de AlphaSoft Innovation:</p>
+            <div style="font-size: 32px; font-weight: 800; letter-spacing: 6px; color: #EA580C; background: #F7F6F2; padding: 16px; text-align: center; border-radius: 8px; margin: 20px 0;">
+              ${otpCode}
             </div>
-          `,
-        });
-      }
+            <p style="color: #71717A; font-size: 12px;">Este código expira en 10 minutos. Si no solicitaste este acceso, puedes ignorar este correo.</p>
+          </div>
+        `,
+      });
 
       return new Response(JSON.stringify({ ok: true, message: 'Código enviado a tu correo.' }), { status: 200 });
     }
