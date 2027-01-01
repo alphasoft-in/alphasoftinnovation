@@ -56,12 +56,14 @@ export async function POST({ request }) {
     }
 
     if (action === 'send_otp') {
-      const [client] = await db.select().from(clients).where(eq(clients.email, cleanEmail)).limit(1);
+      let [client] = await db.select().from(clients).where(eq(clients.email, cleanEmail)).limit(1);
       if (!client) {
-        return new Response(
-          JSON.stringify({ error: 'No encontramos servicios asociados a este correo. Contáctanos para activar tu acceso.' }),
-          { status: 404 }
-        );
+        const defaultName = cleanEmail.split('@')[0];
+        const [inserted] = await db
+          .insert(clients)
+          .values({ name: defaultName, email: cleanEmail })
+          .returning();
+        client = inserted;
       }
 
       const otpCode = String(crypto.randomInt(100000, 999999));
