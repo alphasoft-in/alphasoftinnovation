@@ -177,10 +177,10 @@ export default function ClientPortal() {
               <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C2410C] mb-3">
                 01 / Portal de Clientes
               </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#111113] mb-4">
+              <h1 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold tracking-[-0.03em] leading-[1.12] text-[#111113] mb-3.5">
                 Gestiona tus servicios y renovaciones en un solo lugar.
               </h1>
-              <p className="text-sm sm:text-base text-[#52525B] leading-relaxed mb-8">
+              <p className="text-sm text-[#52525B] leading-relaxed mb-7">
                 Consulta el estado de tus sistemas contratados, revisa tus próximas fechas de renovación y activa el pago automático de forma segura.
               </p>
 
