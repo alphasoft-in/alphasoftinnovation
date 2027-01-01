@@ -169,85 +169,115 @@ export default function ClientPortal() {
 
   if (!client) {
     return (
-      <section className="bg-[#F7F6F2] text-[#111113] py-16 md:py-24 border-b border-[#E4E4E7]">
-        <div className="max-w-md mx-auto px-4">
-          <div className="bg-white border border-[#E4E4E7] rounded-2xl p-7 sm:p-8">
-            <div className="w-10 h-10 rounded-xl bg-[#F7F6F2] border border-[#E4E4E7] flex items-center justify-center mb-5">
-              <Lock className="w-5 h-5 text-[#C2410C]" strokeWidth={1.8} />
-            </div>
-            <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C2410C] mb-2">
-              Portal de Clientes
-            </span>
-            <h1 className="text-2xl font-bold tracking-tight text-[#111113] mb-2">
-              Accede a tus servicios y renovaciones
-            </h1>
-            <p className="text-xs sm:text-sm text-[#52525B] mb-6 leading-relaxed">
-              Ingresa con tu correo corporativo registrado. Te enviaremos un código de 6 dígitos sin contraseñas.
-            </p>
+      <section className="bg-[#F7F6F2] text-[#111113] py-14 md:py-24 border-b border-[#E4E4E7]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left 6 Cols: Editorial Context */}
+            <div className="lg:col-span-6">
+              <span className="inline-block text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C2410C] mb-3">
+                01 / Portal de Clientes
+              </span>
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#111113] mb-4">
+                Gestiona tus servicios y renovaciones en un solo lugar.
+              </h1>
+              <p className="text-sm sm:text-base text-[#52525B] leading-relaxed mb-8">
+                Consulta el estado de tus sistemas contratados, revisa tus próximas fechas de renovación y activa el pago automático de forma segura.
+              </p>
 
-            {authError && (
-              <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs">
-                {authError}
+              <div className="space-y-3.5 pt-6 border-t border-[#E4E4E7]">
+                <div className="flex items-center gap-3 text-xs sm:text-sm text-[#111113]">
+                  <ShieldCheck className="w-4 h-4 text-[#C2410C] shrink-0" />
+                  <span>Acceso seguro con código de verificación de un solo uso</span>
+                </div>
+                <div className="flex items-center gap-3 text-xs sm:text-sm text-[#111113]">
+                  <CreditCard className="w-4 h-4 text-[#C2410C] shrink-0" />
+                  <span>Pagos con tarjeta o Yape procesados con Culqi</span>
+                </div>
+                <div className="flex items-center gap-3 text-xs sm:text-sm text-[#111113]">
+                  <RefreshCw className="w-4 h-4 text-[#C2410C] shrink-0" />
+                  <span>Control total para activar o pausar tu renovación automática</span>
+                </div>
               </div>
-            )}
+            </div>
 
-            {!otpSent ? (
-              <form onSubmit={handleSendOtp} className="space-y-4">
-                <div>
-                  <label htmlFor="portal-email" className="block text-xs font-semibold text-[#111113] mb-1.5">
-                    Correo Electrónico
-                  </label>
-                  <input
-                    id="portal-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="tu@empresa.com"
-                    className="w-full bg-[#FAFAF9] border border-[#D4D4D8] rounded-xl px-3.5 py-2.5 text-sm text-[#111113] focus:outline-none focus:border-[#EA580C]"
-                  />
+            {/* Right 6 Cols: Login Card */}
+            <div className="lg:col-span-6">
+              <div className="bg-white border border-[#E4E4E7] rounded-2xl p-7 sm:p-8 max-w-md lg:ml-auto w-full">
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-9 h-9 rounded-lg bg-[#F7F6F2] border border-[#E4E4E7] flex items-center justify-center shrink-0">
+                    <Lock className="w-4 h-4 text-[#C2410C]" strokeWidth={1.8} />
+                  </div>
+                  <div>
+                    <h2 className="text-base font-bold text-[#111113]">Iniciar Sesión</h2>
+                    <p className="text-xs text-[#52525B]">Ingresa con tu correo corporativo</p>
+                  </div>
                 </div>
-                <button
-                  type="submit"
-                  disabled={authLoading}
-                  className="w-full py-3 bg-[#111113] hover:bg-[#EA580C] text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer"
-                >
-                  {authLoading ? 'Enviando código...' : 'Enviar código de acceso'}
-                </button>
-              </form>
-            ) : (
-              <form onSubmit={handleVerifyOtp} className="space-y-4">
-                <div>
-                  <label htmlFor="portal-code" className="block text-xs font-semibold text-[#111113] mb-1.5">
-                    Código de 6 dígitos enviado a {email}
-                  </label>
-                  <input
-                    id="portal-code"
-                    type="text"
-                    required
-                    maxLength={6}
-                    value={code}
-                    onChange={(e) => setCode(e.target.value)}
-                    placeholder="123456"
-                    className="w-full bg-[#FAFAF9] border border-[#D4D4D8] rounded-xl px-3.5 py-2.5 text-center text-lg font-bold tracking-[0.25em] text-[#111113] focus:outline-none focus:border-[#EA580C]"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={authLoading}
-                  className="w-full py-3 bg-[#111113] hover:bg-[#EA580C] text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer"
-                >
-                  {authLoading ? 'Verificando...' : 'Ingresar al Portal'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setOtpSent(false); setCode(''); setAuthError(''); }}
-                  className="w-full text-xs text-[#52525B] hover:text-[#111113] py-1 cursor-pointer"
-                >
-                  Cambiar correo electrónico
-                </button>
-              </form>
-            )}
+
+                {authError && (
+                  <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs">
+                    {authError}
+                  </div>
+                )}
+
+                {!otpSent ? (
+                  <form onSubmit={handleSendOtp} className="space-y-4">
+                    <div>
+                      <label htmlFor="portal-email" className="block text-xs font-semibold text-[#111113] mb-1.5">
+                        Correo Electrónico
+                      </label>
+                      <input
+                        id="portal-email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="tu@empresa.com"
+                        className="w-full bg-[#FAFAF9] border border-[#D4D4D8] rounded-xl px-3.5 py-2.5 text-sm text-[#111113] focus:outline-none focus:border-[#EA580C]"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={authLoading}
+                      className="w-full py-3 bg-[#111113] hover:bg-[#EA580C] text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer"
+                    >
+                      {authLoading ? 'Enviando código...' : 'Enviar código de acceso'}
+                    </button>
+                  </form>
+                ) : (
+                  <form onSubmit={handleVerifyOtp} className="space-y-4">
+                    <div>
+                      <label htmlFor="portal-code" className="block text-xs font-semibold text-[#111113] mb-1.5">
+                        Código de 6 dígitos enviado a {email}
+                      </label>
+                      <input
+                        id="portal-code"
+                        type="text"
+                        required
+                        maxLength={6}
+                        value={code}
+                        onChange={(e) => setCode(e.target.value)}
+                        placeholder="123456"
+                        className="w-full bg-[#FAFAF9] border border-[#D4D4D8] rounded-xl px-3.5 py-2.5 text-center text-lg font-bold tracking-[0.25em] text-[#111113] focus:outline-none focus:border-[#EA580C]"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={authLoading}
+                      className="w-full py-3 bg-[#111113] hover:bg-[#EA580C] text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer"
+                    >
+                      {authLoading ? 'Verificando...' : 'Ingresar al Portal'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setOtpSent(false); setCode(''); setAuthError(''); }}
+                      className="w-full text-xs text-[#52525B] hover:text-[#111113] py-1 cursor-pointer"
+                    >
+                      Cambiar correo electrónico
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </section>
