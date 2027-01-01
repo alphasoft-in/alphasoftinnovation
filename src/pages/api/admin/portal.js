@@ -34,7 +34,7 @@ export async function POST({ request }) {
   }
 
   try {
-    const { email, clientName, serviceName, planType, amountSoles, nextRenewalDate, status } = await request.json();
+    const { email, clientName, documentNumber, serviceName, planType, amountSoles, nextRenewalDate, status } = await request.json();
     const cleanEmail = (email || '').trim().toLowerCase();
 
     if (!cleanEmail || !serviceName || !amountSoles) {
@@ -49,9 +49,12 @@ export async function POST({ request }) {
         .values({
           name: (clientName || cleanEmail.split('@')[0]).trim(),
           email: cleanEmail,
+          ruc: (documentNumber || '').trim() || null,
         })
         .returning();
       client = inserted;
+    } else if (documentNumber && !client.ruc) {
+      await db.update(clients).set({ ruc: documentNumber.trim() }).where(eq(clients.id, client.id));
     }
 
     const amountCents = Math.round(Number(amountSoles) * 100);

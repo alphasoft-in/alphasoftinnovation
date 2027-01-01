@@ -16,6 +16,7 @@ export default function AdminDashboard() {
   const [portalServices, setPortalServices] = useState([]);
   const [newService, setNewService] = useState({
     email: '',
+    documentNumber: '',
     clientName: '',
     serviceName: '',
     planType: 'Mensual',
@@ -23,6 +24,7 @@ export default function AdminDashboard() {
     nextRenewalDate: '',
     status: 'active',
   });
+  const [isLookingUpDoc, setIsLookingUpDoc] = useState(false);
   const [isAssigning, setIsAssigning] = useState(false);
   const [showAssignModal, setShowAssignModal] = useState(false);
   const [claims, setClaims] = useState([]);
@@ -571,6 +573,41 @@ export default function AdminDashboard() {
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
+                        <label className="block text-xs font-medium text-slate-700 mb-1">DNI / RUC (RENIEC / SUNAT)</label>
+                        <div className="relative">
+                          <input
+                            type="text"
+                            maxLength={11}
+                            placeholder="Ej. 20612026387 o 42578369"
+                            value={newService.documentNumber}
+                            onChange={async (e) => {
+                              const val = e.target.value.replace(/\D/g, '');
+                              setNewService((prev) => ({ ...prev, documentNumber: val }));
+                              if (val.length === 8 || val.length === 11) {
+                                setIsLookingUpDoc(true);
+                                try {
+                                  const r = await fetch(`/api/lookup-doc?doc=${val}`);
+                                  if (r.ok) {
+                                    const d = await r.json();
+                                    if (d.name) {
+                                      setNewService((prev) => ({ ...prev, clientName: d.name }));
+                                    }
+                                  }
+                                } finally {
+                                  setIsLookingUpDoc(false);
+                                }
+                              }
+                            }}
+                            className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900"
+                          />
+                          {isLookingUpDoc && (
+                            <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-orange-600 font-medium">
+                              Buscando...
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <div>
                         <label className="block text-xs font-medium text-slate-700 mb-1">Correo del cliente *</label>
                         <input
                           type="email"
@@ -581,16 +618,17 @@ export default function AdminDashboard() {
                           className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900"
                         />
                       </div>
-                      <div>
-                        <label className="block text-xs font-medium text-slate-700 mb-1">Nombre o Empresa</label>
-                        <input
-                          type="text"
-                          placeholder="Opcional"
-                          value={newService.clientName}
-                          onChange={(e) => setNewService({ ...newService, clientName: e.target.value })}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900"
-                        />
-                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1">Nombre o Razón Social</label>
+                      <input
+                        type="text"
+                        placeholder="Se completa automáticamente con DNI/RUC"
+                        value={newService.clientName}
+                        onChange={(e) => setNewService({ ...newService, clientName: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900"
+                      />
                     </div>
 
                     <div>
