@@ -62,7 +62,7 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-[#27272A] text-center md:flex md:justify-between md:items-center">
           <p className="text-zinc-400 text-xs md:text-sm">
-            &copy; {new Date().getFullYear()} Alphasoft Innovation - RUC 20612026387
+            &copy; {new Date().getFullYear()} Alphasoft Innovation - RUC 20612026387 · Lima e Ica, Perú
           </p>
           <div className="mt-4 md:mt-0 flex flex-wrap justify-center md:justify-end items-center gap-4 md:gap-6 text-xs md:text-sm text-zinc-400">
             <a href="/libro-de-reclamaciones" className="flex items-center gap-2 hover:text-white transition-colors bg-[#18181B] px-3 py-1.5 rounded-lg border border-[#27272A] hover:border-orange-500/40 text-zinc-300">
