@@ -457,14 +457,14 @@ export default function AdminDashboard() {
                     }}
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
                       activeTab === item.id
-                        ? 'bg-[#111111] text-white'
-                        : 'text-[#444444] hover:bg-[#FBF9F6] hover:text-[#111111]'
+                        ? 'bg-[#FFF4ED] text-[#EA580C] border border-[#FED7AA]/70'
+                        : 'text-[#444444] hover:bg-[#FBF9F6] hover:text-[#111111] border border-transparent'
                     }`}
                   >
                     <span>{item.label}</span>
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] ${
-                        activeTab === item.id ? 'bg-[#EA580C] text-white' : 'bg-[#F3EFE8] text-[#666666]'
+                        activeTab === item.id ? 'bg-[#EA580C]/15 text-[#EA580C]' : 'bg-[#F3EFE8] text-[#666666]'
                       }`}
                     >
                       {item.count}
@@ -493,14 +493,14 @@ export default function AdminDashboard() {
                     }}
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
                       activeTab === item.id
-                        ? 'bg-[#111111] text-white'
-                        : 'text-[#444444] hover:bg-[#FBF9F6] hover:text-[#111111]'
+                        ? 'bg-[#FFF4ED] text-[#EA580C] border border-[#FED7AA]/70'
+                        : 'text-[#444444] hover:bg-[#FBF9F6] hover:text-[#111111] border border-transparent'
                     }`}
                   >
                     <span>{item.label}</span>
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] ${
-                        activeTab === item.id ? 'bg-[#EA580C] text-white' : 'bg-[#F3EFE8] text-[#666666]'
+                        activeTab === item.id ? 'bg-[#EA580C]/15 text-[#EA580C]' : 'bg-[#F3EFE8] text-[#666666]'
                       }`}
                     >
                       {item.count}
