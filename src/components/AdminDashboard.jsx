@@ -994,28 +994,38 @@ export default function AdminDashboard() {
                     <div className="grid grid-cols-2 gap-3">
                       <div>
                         <label className="block text-xs font-medium text-[#333333] mb-1.5">Categoría</label>
-                        <select
-                          value={catalogForm.category}
-                          onChange={(e) => setCatalogForm({ ...catalogForm, category: e.target.value })}
-                          className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
-                        >
-                          <option value="Software">Software</option>
-                          <option value="Desarrollo Web">Desarrollo Web</option>
-                          <option value="Hosting / Cloud">Hosting / Cloud</option>
-                          <option value="Soporte">Soporte</option>
-                        </select>
+                        <div className="relative">
+                          <select
+                            value={catalogForm.category}
+                            onChange={(e) => setCatalogForm({ ...catalogForm, category: e.target.value })}
+                            className="w-full appearance-none bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl pl-3.5 pr-9 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
+                          >
+                            <option value="Software">Software</option>
+                            <option value="Desarrollo Web">Desarrollo Web</option>
+                            <option value="Hosting / Cloud">Hosting / Cloud</option>
+                            <option value="Soporte">Soporte</option>
+                          </select>
+                          <svg className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                          </svg>
+                        </div>
                       </div>
                       <div>
                         <label className="block text-xs font-medium text-[#333333] mb-1.5">Plan Base</label>
-                        <select
-                          value={catalogForm.defaultPlan}
-                          onChange={(e) => setCatalogForm({ ...catalogForm, defaultPlan: e.target.value })}
-                          className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
-                        >
-                          <option value="Mensual">Mensual</option>
-                          <option value="Anual">Anual</option>
-                          <option value="Único">Único</option>
-                        </select>
+                        <div className="relative">
+                          <select
+                            value={catalogForm.defaultPlan}
+                            onChange={(e) => setCatalogForm({ ...catalogForm, defaultPlan: e.target.value })}
+                            className="w-full appearance-none bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl pl-3.5 pr-9 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
+                          >
+                            <option value="Mensual">Mensual</option>
+                            <option value="Anual">Anual</option>
+                            <option value="Único">Único</option>
+                          </select>
+                          <svg className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                          </svg>
+                        </div>
                       </div>
                     </div>
                     <div>
