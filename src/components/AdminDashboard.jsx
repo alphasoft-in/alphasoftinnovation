@@ -20,8 +20,8 @@ export default function AdminDashboard() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
   const [activeTab, setActiveTab] = useState(() =>
-    typeof window !== 'undefined' ? sessionStorage.getItem('alphasoft_admin_tab') || 'portal' : 'portal'
-  ); // 'portal' | 'catalog' | 'renewals' | 'claims' | 'contacts' | 'scans'
+    typeof window !== 'undefined' ? sessionStorage.getItem('alphasoft_admin_tab') || 'overview' : 'overview'
+  ); // 'overview' | 'portal' | 'catalog' | 'renewals' | 'claims' | 'contacts' | 'scans'
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -440,6 +440,28 @@ export default function AdminDashboard() {
           <nav className="flex-1 p-4 space-y-6 overflow-y-auto">
             <div>
               <p className="px-3 text-[10px] font-medium uppercase tracking-widest text-[#888888] mb-2">
+                Gerencia
+              </p>
+              <div className="space-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('overview');
+                    setSidebarOpen(false);
+                  }}
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                    activeTab === 'overview'
+                      ? 'bg-[#FFF4ED] text-[#EA580C] border border-[#FED7AA]/70'
+                      : 'text-[#444444] hover:bg-[#FBF9F6] hover:text-[#111111] border border-transparent'
+                  }`}
+                >
+                  <span>Resumen Gerencial</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p className="px-3 text-[10px] font-medium uppercase tracking-widest text-[#888888] mb-2">
                 Gestión Comercial
               </p>
               <div className="space-y-1">
@@ -551,6 +573,118 @@ export default function AdminDashboard() {
               {dataError}
             </div>
           )}
+
+        {/* TAB: RESUMEN GERENCIAL */}
+        {activeTab === 'overview' && (() => {
+          const activeServices = portalServices.filter((s) => s.status === 'active');
+          const mrrCents = activeServices.reduce((acc, s) => {
+            if (s.planType === 'Mensual') return acc + (s.amountCents || 0);
+            if (s.planType === 'Anual') return acc + Math.round((s.amountCents || 0) / 12);
+            return acc;
+          }, 0);
+          const totalRevenueCents = portalPayments.reduce((acc, p) => acc + (p.amountCents || 0), 0);
+          const now = Date.now();
+          const in7Days = now + 7 * 24 * 60 * 60 * 1000;
+          const upcomingRenewals = activeServices.filter((s) => {
+            if (!s.nextRenewalDate) return false;
+            const t = new Date(s.nextRenewalDate).getTime();
+            return t <= in7Days;
+          });
+          const planCounts = {
+            Mensual: activeServices.filter((s) => s.planType === 'Mensual').length,
+            Anual: activeServices.filter((s) => s.planType === 'Anual').length,
+            Único: activeServices.filter((s) => s.planType === 'Único').length,
+          };
+          const totalActive = activeServices.length || 1;
+
+          return (
+            <div className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="bg-white border border-[#E5E0D8] rounded-2xl p-5 shadow-2xs">
+                  <p className="text-[11px] font-medium text-[#666666]">MRR Proyectado (Mensual)</p>
+                  <p className="text-2xl font-semibold text-[#111111] mt-1.5">S/ {(mrrCents / 100).toFixed(2)}</p>
+                  <p className="text-[11px] text-[#888888] mt-1">{activeServices.length} servicios activos</p>
+                </div>
+                <div className="bg-white border border-[#E5E0D8] rounded-2xl p-5 shadow-2xs">
+                  <p className="text-[11px] font-medium text-[#666666]">Ingresos Cobrados</p>
+                  <p className="text-2xl font-semibold text-emerald-600 mt-1.5">S/ {(totalRevenueCents / 100).toFixed(2)}</p>
+                  <p className="text-[11px] text-[#888888] mt-1">{portalPayments.length} pagos registrados</p>
+                </div>
+                <div className="bg-white border border-[#E5E0D8] rounded-2xl p-5 shadow-2xs">
+                  <p className="text-[11px] font-medium text-[#666666]">Cartera de Clientes</p>
+                  <p className="text-2xl font-semibold text-[#111111] mt-1.5">{portalClients.length}</p>
+                  <p className="text-[11px] text-[#888888] mt-1">{catalogItems.filter((i) => i.active).length} productos en catálogo</p>
+                </div>
+                <div className="bg-white border border-[#E5E0D8] rounded-2xl p-5 shadow-2xs">
+                  <p className="text-[11px] font-medium text-[#666666]">Por Vencer (7 días)</p>
+                  <p className="text-2xl font-semibold text-[#EA580C] mt-1.5">{upcomingRenewals.length}</p>
+                  <p className="text-[11px] text-[#888888] mt-1">Requieren seguimiento</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div className="bg-white border border-[#E5E0D8] rounded-2xl p-5 shadow-2xs">
+                  <h3 className="text-sm font-medium text-[#111111] mb-4">Distribución de Servicios por Plan</h3>
+                  <div className="space-y-3.5">
+                    {Object.entries(planCounts).map(([plan, count]) => {
+                      const pct = Math.round((count / totalActive) * 100);
+                      return (
+                        <div key={plan}>
+                          <div className="flex justify-between text-xs mb-1">
+                            <span className="text-[#444444]">{plan}</span>
+                            <span className="text-[#111111] font-medium">{count} ({activeServices.length ? pct : 0}%)</span>
+                          </div>
+                          <div className="h-2 bg-[#F3EFE8] rounded-full overflow-hidden">
+                            <div
+                              className="h-full bg-[#EA580C] rounded-full transition-all"
+                              style={{ width: `${activeServices.length ? pct : 0}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="bg-white border border-[#E5E0D8] rounded-2xl p-5 shadow-2xs">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-sm font-medium text-[#111111]">Próximas Renovaciones</h3>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('renewals')}
+                      className="text-xs text-[#EA580C] hover:underline cursor-pointer"
+                    >
+                      Ver todas →
+                    </button>
+                  </div>
+                  {upcomingRenewals.length === 0 ? (
+                    <p className="text-xs text-[#888888] py-6 text-center">No hay renovaciones próximas en los siguientes 7 días.</p>
+                  ) : (
+                    <div className="divide-y divide-[#F0ECE4]">
+                      {upcomingRenewals.slice(0, 5).map((svc) => {
+                        const cl = portalClients.find((c) => c.id === svc.clientId);
+                        return (
+                          <div key={svc.id} className="py-2.5 flex items-center justify-between text-xs">
+                            <div>
+                              <p className="font-medium text-[#111111]">{cl?.name || cl?.email || 'Cliente'}</p>
+                              <p className="text-[11px] text-[#666666]">{svc.serviceName}</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="font-medium text-[#EA580C]">S/ {(svc.amountCents / 100).toFixed(2)}</p>
+                              <p className="text-[11px] text-[#888888]">
+                                {new Date(svc.nextRenewalDate).toLocaleDateString('es-PE', { timeZone: 'America/Lima' })}
+                              </p>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* TAB 4: CLIENTES & SERVICIOS DEL PORTAL */}
         {activeTab === 'portal' && (
