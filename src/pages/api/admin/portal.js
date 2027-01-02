@@ -1,6 +1,6 @@
 import { desc, eq } from 'drizzle-orm';
 import { getDb } from '../../../db/index.js';
-import { clients, clientServices } from '../../../db/schema.js';
+import { clients, clientServices, clientPayments } from '../../../db/schema.js';
 
 export const prerender = false;
 
@@ -21,8 +21,9 @@ export async function GET({ request }) {
 
   const allClients = await db.select().from(clients).orderBy(desc(clients.createdAt));
   const allServices = await db.select().from(clientServices).orderBy(desc(clientServices.createdAt));
+  const allPayments = await db.select().from(clientPayments).orderBy(desc(clientPayments.paidAt));
 
-  return new Response(JSON.stringify({ clients: allClients, services: allServices }), {
+  return new Response(JSON.stringify({ clients: allClients, services: allServices, payments: allPayments }), {
     status: 200,
     headers: { 'Content-Type': 'application/json' },
   });
@@ -34,14 +35,55 @@ export async function POST({ request }) {
   }
 
   try {
-    const { email, clientName, documentNumber, serviceName, planType, amountSoles, nextRenewalDate, status } = await request.json();
+    const body = await request.json();
+    const db = getDb();
+
+    if (body.action === 'register_payment') {
+      const { serviceId, amountSoles, reference } = body;
+      if (!serviceId || !amountSoles) {
+        return new Response(JSON.stringify({ error: 'Servicio y monto son obligatorios.' }), { status: 400 });
+      }
+      const [svc] = await db.select().from(clientServices).where(eq(clientServices.id, Number(serviceId))).limit(1);
+      if (!svc) {
+        return new Response(JSON.stringify({ error: 'Servicio no encontrado.' }), { status: 404 });
+      }
+
+      const amountCents = Math.round(Number(amountSoles) * 100);
+      const [payment] = await db
+        .insert(clientPayments)
+        .values({
+          clientId: svc.clientId,
+          serviceId: svc.id,
+          amountCents,
+          currency: svc.currency || 'PEN',
+          culqiChargeId: (reference || 'PAGO-MANUAL').trim(),
+          status: 'paid',
+        })
+        .returning();
+
+      const baseDate = svc.nextRenewalDate ? new Date(svc.nextRenewalDate) : new Date();
+      const nextDate = new Date(baseDate.getTime());
+      if (svc.planType === 'Anual') {
+        nextDate.setFullYear(nextDate.getFullYear() + 1);
+      } else if (svc.planType === 'Mensual') {
+        nextDate.setMonth(nextDate.getMonth() + 1);
+      }
+
+      await db
+        .update(clientServices)
+        .set({ status: 'active', nextRenewalDate: nextDate })
+        .where(eq(clientServices.id, svc.id));
+
+      return new Response(JSON.stringify({ ok: true, payment }), { status: 200 });
+    }
+
+    const { email, clientName, documentNumber, serviceName, planType, amountSoles, nextRenewalDate, status } = body;
     const cleanEmail = (email || '').trim().toLowerCase();
 
     if (!cleanEmail || !serviceName || !amountSoles) {
       return new Response(JSON.stringify({ error: 'Correo, nombre del servicio y monto son obligatorios.' }), { status: 400 });
     }
 
-    const db = getDb();
     let [client] = await db.select().from(clients).where(eq(clients.email, cleanEmail)).limit(1);
     if (!client) {
       const [inserted] = await db
@@ -78,5 +120,34 @@ export async function POST({ request }) {
   } catch (err) {
     console.error('Admin Portal POST Error:', err);
     return new Response(JSON.stringify({ error: 'Error al asignar servicio' }), { status: 500 });
+  }
+}
+
+export async function PATCH({ request }) {
+  if (!isAuthorized(request)) {
+    return new Response(JSON.stringify({ error: 'No autorizado' }), { status: 401 });
+  }
+
+  try {
+    const { serviceId, status, autoRenew, nextRenewalDate } = await request.json();
+    if (!serviceId) {
+      return new Response(JSON.stringify({ error: 'serviceId requerido' }), { status: 400 });
+    }
+
+    const db = getDb();
+    const [updated] = await db
+      .update(clientServices)
+      .set({
+        ...(status !== undefined ? { status } : {}),
+        ...(autoRenew !== undefined ? { autoRenew: Boolean(autoRenew) } : {}),
+        ...(nextRenewalDate !== undefined ? { nextRenewalDate: new Date(nextRenewalDate) } : {}),
+      })
+      .where(eq(clientServices.id, Number(serviceId)))
+      .returning();
+
+    return new Response(JSON.stringify({ ok: true, service: updated }), { status: 200 });
+  } catch (err) {
+    console.error('Admin Portal PATCH Error:', err);
+    return new Response(JSON.stringify({ error: 'Error al actualizar servicio' }), { status: 500 });
   }
 }

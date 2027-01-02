@@ -91,3 +91,14 @@ export const clientPayments = pgTable('client_payments', {
   status: varchar('status', { length: 50 }).default('paid').notNull(),
   paidAt: timestamp('paid_at').defaultNow().notNull(),
 });
+
+export const catalogItems = pgTable('catalog_items', {
+  id: serial('id').primaryKey(),
+  name: varchar('name', { length: 200 }).notNull(),
+  category: varchar('category', { length: 100 }).default('Software').notNull(),
+  description: text('description'),
+  defaultPlan: varchar('default_plan', { length: 50 }).default('Mensual').notNull(),
+  defaultPriceCents: integer('default_price_cents').notNull(),
+  active: boolean('active').default(true).notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});

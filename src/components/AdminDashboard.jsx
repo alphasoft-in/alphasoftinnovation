@@ -11,9 +11,25 @@ export default function AdminDashboard() {
   const [loginError, setLoginError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
-  const [activeTab, setActiveTab] = useState('claims'); // 'claims' | 'contacts' | 'scans' | 'portal'
+  const [activeTab, setActiveTab] = useState('portal'); // 'portal' | 'catalog' | 'renewals' | 'claims' | 'contacts' | 'scans'
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [portalClients, setPortalClients] = useState([]);
   const [portalServices, setPortalServices] = useState([]);
+  const [portalPayments, setPortalPayments] = useState([]);
+  const [catalogItems, setCatalogItems] = useState([]);
+  const [showCatalogModal, setShowCatalogModal] = useState(false);
+  const [editingCatalogId, setEditingCatalogId] = useState(null);
+  const [catalogForm, setCatalogForm] = useState({
+    name: '',
+    category: 'Software',
+    description: '',
+    defaultPlan: 'Mensual',
+    defaultPriceSoles: '',
+  });
+  const [isSavingCatalog, setIsSavingCatalog] = useState(false);
+  const [paymentModalService, setPaymentModalService] = useState(null);
+  const [paymentForm, setPaymentForm] = useState({ amountSoles: '', reference: 'Yape / Transferencia' });
+  const [isRegisteringPayment, setIsRegisteringPayment] = useState(false);
   const [newService, setNewService] = useState({
     email: '',
     documentNumber: '',
@@ -77,14 +93,20 @@ export default function AdminDashboard() {
         setScans(data.scans || []);
         if (data.error) setDataError(data.error);
 
-        // Cargar clientes y servicios del portal
-        const portalRes = await fetch('/api/admin/portal', {
-          headers: { Authorization: `Bearer ${authToken}` }
-        });
+        // Cargar clientes, servicios y pagos del portal + catálogo
+        const [portalRes, catalogRes] = await Promise.all([
+          fetch('/api/admin/portal', { headers: { Authorization: `Bearer ${authToken}` } }),
+          fetch('/api/admin/catalog', { headers: { Authorization: `Bearer ${authToken}` } }),
+        ]);
         if (portalRes.ok) {
           const portalData = await portalRes.json();
           setPortalClients(portalData.clients || []);
           setPortalServices(portalData.services || []);
+          setPortalPayments(portalData.payments || []);
+        }
+        if (catalogRes.ok) {
+          const catalogData = await catalogRes.json();
+          setCatalogItems(catalogData.items || []);
         }
       }
     } catch (err) {
@@ -380,76 +402,143 @@ export default function AdminDashboard() {
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        {/* KPIs */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
-          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
-            <p className="text-[11px] font-medium text-slate-500">Total Reclamos / Quejas</p>
-            <p className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">{claims.length}</p>
-          </div>
-          <div className="bg-white border border-red-200 rounded-xl p-4 shadow-2xs">
-            <p className="text-[11px] font-medium text-red-600">Reclamos Pendientes</p>
-            <p className="text-xl sm:text-2xl font-extrabold text-red-600 mt-1">{pendingClaimsCount}</p>
-          </div>
-          <div className="bg-white border border-emerald-200 rounded-xl p-4 shadow-2xs">
-            <p className="text-[11px] font-medium text-emerald-600">Reclamos Atendidos</p>
-            <p className="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">{resolvedClaimsCount}</p>
-          </div>
-          <div className="bg-white border border-orange-200 rounded-xl p-4 shadow-2xs">
-            <p className="text-[11px] font-medium text-orange-600">Consultas de Contacto</p>
-            <p className="text-xl sm:text-2xl font-extrabold text-orange-600 mt-1">{contacts.length}</p>
-          </div>
-        </div>
-
-        {dataError && (
-          <div className="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium">
-            {dataError}
-          </div>
+      <div className="flex min-h-[calc(100vh-64px)] bg-[#FBF9F6]">
+        {/* Sidebar Desktop & Mobile */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 z-40 bg-[#111111]/40 backdrop-blur-xs lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
         )}
+        <aside
+          className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white border-r border-[#E5E0D8] flex flex-col transition-transform duration-200 lg:translate-x-0 ${
+            sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+        >
+          <div className="p-4 border-b border-[#F0ECE4] flex items-center justify-between lg:hidden">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">Menú Admin</span>
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(false)}
+              className="text-[#666666] hover:text-[#111111] text-sm font-bold px-2"
+            >
+              ✕
+            </button>
+          </div>
+          <nav className="flex-1 p-4 space-y-6 overflow-y-auto">
+            <div>
+              <p className="px-3 text-[10px] font-semibold uppercase tracking-widest text-[#888888] mb-2">
+                Gestión Comercial
+              </p>
+              <div className="space-y-1">
+                {[
+                  { id: 'portal', label: 'Clientes & Servicios', count: portalServices.length },
+                  { id: 'catalog', label: 'Productos y Servicios', count: catalogItems.length },
+                  { id: 'renewals', label: 'Renovaciones y Pagos', count: portalPayments.length },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveTab(item.id);
+                      setSidebarOpen(false);
+                    }}
+                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                      activeTab === item.id
+                        ? 'bg-[#111111] text-white'
+                        : 'text-[#444444] hover:bg-[#FBF9F6] hover:text-[#111111]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] ${
+                        activeTab === item.id ? 'bg-[#EA580C] text-white' : 'bg-[#F3EFE8] text-[#666666]'
+                      }`}
+                    >
+                      {item.count}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
 
-        {/* Pestañas */}
-        <div className="flex flex-wrap gap-2 mb-5 border-b border-slate-200 pb-3">
-          <button
-            onClick={() => setActiveTab('claims')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'claims'
-                ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 text-white shadow-sm shadow-orange-500/20'
-                : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-100'
-            }`}
-          >
-            Libro de Reclamaciones ({claims.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('contacts')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'contacts'
-                ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 text-white shadow-sm shadow-orange-500/20'
-                : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-100'
-            }`}
-          >
-            Solicitudes de Contacto ({contacts.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('scans')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'scans'
-                ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 text-white shadow-sm shadow-orange-500/20'
-                : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-100'
-            }`}
-          >
-            Auditorías Web ({scans.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('portal')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'portal'
-                ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 text-white shadow-sm shadow-orange-500/20'
-                : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-100'
-            }`}
-          >
-            Clientes &amp; Servicios ({portalServices.length})
-          </button>
-        </div>
+            <div>
+              <p className="px-3 text-[10px] font-semibold uppercase tracking-widest text-[#888888] mb-2">
+                Atención y Web
+              </p>
+              <div className="space-y-1">
+                {[
+                  { id: 'claims', label: 'Libro de Reclamaciones', count: claims.length },
+                  { id: 'contacts', label: 'Solicitudes de Contacto', count: contacts.length },
+                  { id: 'scans', label: 'Auditorías Web', count: scans.length },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveTab(item.id);
+                      setSidebarOpen(false);
+                    }}
+                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                      activeTab === item.id
+                        ? 'bg-[#111111] text-white'
+                        : 'text-[#444444] hover:bg-[#FBF9F6] hover:text-[#111111]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] ${
+                        activeTab === item.id ? 'bg-[#EA580C] text-white' : 'bg-[#F3EFE8] text-[#666666]'
+                      }`}
+                    >
+                      {item.count}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </nav>
+        </aside>
+
+        {/* Contenido Principal */}
+        <div className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6">
+          <div className="lg:hidden mb-4">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              className="px-3.5 py-2 bg-white border border-[#E5E0D8] rounded-xl text-xs font-semibold text-[#111111] shadow-2xs"
+            >
+              ☰ Menú de Navegación
+            </button>
+          </div>
+
+          {/* KPIs */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+            <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
+              <p className="text-[11px] font-medium text-[#666666]">Servicios Activos</p>
+              <p className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
+                {portalServices.filter((s) => s.status === 'active').length}
+              </p>
+            </div>
+            <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
+              <p className="text-[11px] font-medium text-[#666666]">Pagos Registrados</p>
+              <p className="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">{portalPayments.length}</p>
+            </div>
+            <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
+              <p className="text-[11px] font-medium text-[#666666]">Reclamos Pendientes</p>
+              <p className="text-xl sm:text-2xl font-extrabold text-red-600 mt-1">{pendingClaimsCount}</p>
+            </div>
+            <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
+              <p className="text-[11px] font-medium text-[#666666]">Consultas de Contacto</p>
+              <p className="text-xl sm:text-2xl font-extrabold text-[#EA580C] mt-1">{contacts.length}</p>
+            </div>
+          </div>
+
+          {dataError && (
+            <div className="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium">
+              {dataError}
+            </div>
+          )}
 
         {/* TAB 4: CLIENTES & SERVICIOS DEL PORTAL */}
         {activeTab === 'portal' && (
@@ -696,6 +785,473 @@ export default function AdminDashboard() {
                         className="px-5 py-2.5 bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
                       >
                         {isAssigning ? 'Guardando...' : 'Guardar Servicio'}
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB: PRODUCTOS Y SERVICIOS */}
+        {activeTab === 'catalog' && (
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
+              <div>
+                <h3 className="text-sm font-bold text-[#111111]">Catálogo de Productos y Servicios</h3>
+                <p className="text-xs text-[#666666]">Administra tus planes, sistemas y tarifas base para asignarlos rápidamente.</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingCatalogId(null);
+                  setCatalogForm({ name: '', category: 'Software', description: '', defaultPlan: 'Mensual', defaultPriceSoles: '' });
+                  setShowCatalogModal(true);
+                }}
+                className="px-4 py-2 bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer self-start sm:self-auto"
+              >
+                + Nuevo Producto / Servicio
+              </button>
+            </div>
+
+            <div className="bg-white border border-[#E5E0D8] rounded-2xl overflow-hidden shadow-2xs">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-[#F0ECE4] bg-[#FBF9F6] text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+                      <th className="py-3.5 px-4">Nombre</th>
+                      <th className="py-3.5 px-4">Categoría</th>
+                      <th className="py-3.5 px-4">Plan Base</th>
+                      <th className="py-3.5 px-4">Precio Base</th>
+                      <th className="py-3.5 px-4">Estado</th>
+                      <th className="py-3.5 px-4 text-right">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#F0ECE4] text-xs">
+                    {catalogItems.length === 0 ? (
+                      <tr>
+                        <td colSpan="6" className="py-10 text-center text-[#888888]">
+                          No hay productos o servicios en el catálogo aún.
+                        </td>
+                      </tr>
+                    ) : (
+                      catalogItems.map((item) => (
+                        <tr key={item.id} className="hover:bg-[#FBF9F6]/60">
+                          <td className="py-3.5 px-4">
+                            <div className="font-semibold text-[#111111]">{item.name}</div>
+                            {item.description && <div className="text-[11px] text-[#666666]">{item.description}</div>}
+                          </td>
+                          <td className="py-3.5 px-4 text-[#444444]">{item.category}</td>
+                          <td className="py-3.5 px-4 text-[#444444]">{item.defaultPlan}</td>
+                          <td className="py-3.5 px-4 font-semibold text-[#111111]">
+                            S/ {(item.defaultPriceCents / 100).toFixed(2)}
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <span
+                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                                item.active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'
+                              }`}
+                            >
+                              {item.active ? 'Activo' : 'Inactivo'}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4 text-right space-x-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingCatalogId(item.id);
+                                setCatalogForm({
+                                  name: item.name,
+                                  category: item.category,
+                                  description: item.description || '',
+                                  defaultPlan: item.defaultPlan,
+                                  defaultPriceSoles: (item.defaultPriceCents / 100).toFixed(2),
+                                });
+                                setShowCatalogModal(true);
+                              }}
+                              className="text-xs font-semibold text-[#EA580C] hover:underline cursor-pointer"
+                            >
+                              Editar
+                            </button>
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                if (!confirm('¿Eliminar este producto/servicio del catálogo?')) return;
+                                await fetch(`/api/admin/catalog?id=${item.id}`, {
+                                  method: 'DELETE',
+                                  headers: { Authorization: `Bearer ${token}` },
+                                });
+                                await fetchDashboardData(token);
+                              }}
+                              className="text-xs font-semibold text-red-600 hover:underline cursor-pointer"
+                            >
+                              Eliminar
+                            </button>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {showCatalogModal && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111111]/60 backdrop-blur-sm p-4">
+                <div className="w-full max-w-md bg-white border border-[#E5E0D8] rounded-3xl p-6 shadow-2xl">
+                  <div className="flex items-start justify-between pb-4 mb-5 border-b border-[#F0ECE4]">
+                    <div>
+                      <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#EA580C] mb-1">
+                        Catálogo
+                      </span>
+                      <h3 className="text-lg font-bold text-[#111111]">
+                        {editingCatalogId ? 'Editar Producto / Servicio' : 'Nuevo Producto / Servicio'}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowCatalogModal(false)}
+                      className="w-8 h-8 rounded-full bg-[#FBF9F6] border border-[#E5E0D8] text-[#666666] hover:text-[#111111] flex items-center justify-center text-sm font-semibold cursor-pointer"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      setIsSavingCatalog(true);
+                      try {
+                        const res = await fetch('/api/admin/catalog', {
+                          method: editingCatalogId ? 'PUT' : 'POST',
+                          headers: {
+                            'Content-Type': 'application/json',
+                            Authorization: `Bearer ${token}`,
+                          },
+                          body: JSON.stringify(
+                            editingCatalogId ? { id: editingCatalogId, ...catalogForm } : catalogForm
+                          ),
+                        });
+                        if (res.ok) {
+                          setShowCatalogModal(false);
+                          await fetchDashboardData(token);
+                        }
+                      } finally {
+                        setIsSavingCatalog(false);
+                      }
+                    }}
+                    className="space-y-4"
+                  >
+                    <div>
+                      <label className="block text-xs font-medium text-[#333333] mb-1.5">Nombre *</label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Ej. Sistema ERP + Facturación"
+                        value={catalogForm.name}
+                        onChange={(e) => setCatalogForm({ ...catalogForm, name: e.target.value })}
+                        className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-medium text-[#333333] mb-1.5">Categoría</label>
+                        <select
+                          value={catalogForm.category}
+                          onChange={(e) => setCatalogForm({ ...catalogForm, category: e.target.value })}
+                          className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
+                        >
+                          <option value="Software">Software</option>
+                          <option value="Desarrollo Web">Desarrollo Web</option>
+                          <option value="Hosting / Cloud">Hosting / Cloud</option>
+                          <option value="Soporte">Soporte</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-[#333333] mb-1.5">Plan Base</label>
+                        <select
+                          value={catalogForm.defaultPlan}
+                          onChange={(e) => setCatalogForm({ ...catalogForm, defaultPlan: e.target.value })}
+                          className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
+                        >
+                          <option value="Mensual">Mensual</option>
+                          <option value="Anual">Anual</option>
+                          <option value="Único">Único</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#333333] mb-1.5">Precio Base (S/) *</label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        required
+                        placeholder="350.00"
+                        value={catalogForm.defaultPriceSoles}
+                        onChange={(e) => setCatalogForm({ ...catalogForm, defaultPriceSoles: e.target.value })}
+                        className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#333333] mb-1.5">Descripción</label>
+                      <textarea
+                        rows={2}
+                        placeholder="Detalles opcionales del servicio..."
+                        value={catalogForm.description}
+                        onChange={(e) => setCatalogForm({ ...catalogForm, description: e.target.value })}
+                        className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
+                      />
+                    </div>
+                    <div className="flex justify-end gap-2.5 pt-3 border-t border-[#F0ECE4]">
+                      <button
+                        type="button"
+                        onClick={() => setShowCatalogModal(false)}
+                        className="px-4 py-2.5 bg-[#FBF9F6] hover:bg-[#F3EFE8] border border-[#E5E0D8] text-[#444444] text-xs font-semibold rounded-xl cursor-pointer"
+                      >
+                        Cancelar
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={isSavingCatalog}
+                        className="px-5 py-2.5 bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+                      >
+                        {isSavingCatalog ? 'Guardando...' : 'Guardar'}
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB: RENOVACIONES Y PAGOS */}
+        {activeTab === 'renewals' && (
+          <div className="space-y-6">
+            <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
+              <h3 className="text-sm font-bold text-[#111111]">Control de Renovaciones</h3>
+              <p className="text-xs text-[#666666]">
+                Registra pagos manuales (Yape, Plin o transferencia) para renovar automáticamente la fecha del servicio.
+              </p>
+            </div>
+
+            <div className="bg-white border border-[#E5E0D8] rounded-2xl overflow-hidden shadow-2xs">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-[#F0ECE4] bg-[#FBF9F6] text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+                      <th className="py-3.5 px-4">Cliente</th>
+                      <th className="py-3.5 px-4">Servicio</th>
+                      <th className="py-3.5 px-4">Plan / Monto</th>
+                      <th className="py-3.5 px-4">Próx. Renovación</th>
+                      <th className="py-3.5 px-4">Estado</th>
+                      <th className="py-3.5 px-4 text-right">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#F0ECE4] text-xs">
+                    {portalServices.length === 0 ? (
+                      <tr>
+                        <td colSpan="6" className="py-10 text-center text-[#888888]">
+                          No hay servicios registrados para renovar.
+                        </td>
+                      </tr>
+                    ) : (
+                      portalServices.map((svc) => {
+                        const cl = portalClients.find((c) => c.id === svc.clientId);
+                        return (
+                          <tr key={svc.id} className="hover:bg-[#FBF9F6]/60">
+                            <td className="py-3.5 px-4">
+                              <div className="font-semibold text-[#111111]">{cl?.name || 'Cliente'}</div>
+                              <div className="text-[11px] text-[#666666]">{cl?.email}</div>
+                            </td>
+                            <td className="py-3.5 px-4 font-medium text-[#111111]">{svc.serviceName}</td>
+                            <td className="py-3.5 px-4 text-[#444444]">
+                              {svc.planType} · S/ {(svc.amountCents / 100).toFixed(2)}
+                            </td>
+                            <td className="py-3.5 px-4 text-[#444444]">
+                              {svc.nextRenewalDate ? new Date(svc.nextRenewalDate).toLocaleDateString('es-PE') : '—'}
+                            </td>
+                            <td className="py-3.5 px-4">
+                              <span
+                                className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                                  svc.status === 'active'
+                                    ? 'bg-emerald-50 text-emerald-700'
+                                    : 'bg-amber-50 text-amber-700'
+                                }`}
+                              >
+                                {svc.status === 'active' ? 'Activo' : svc.status}
+                              </span>
+                            </td>
+                            <td className="py-3.5 px-4 text-right space-x-2">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setPaymentModalService(svc);
+                                  setPaymentForm({
+                                    amountSoles: (svc.amountCents / 100).toFixed(2),
+                                    reference: 'Yape / Transferencia',
+                                  });
+                                }}
+                                className="px-3 py-1.5 bg-[#111111] hover:bg-[#EA580C] text-white text-[11px] font-semibold rounded-lg transition-colors cursor-pointer"
+                              >
+                                Registrar Pago
+                              </button>
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  const nextStatus = svc.status === 'active' ? 'suspended' : 'active';
+                                  await fetch('/api/admin/portal', {
+                                    method: 'PATCH',
+                                    headers: {
+                                      'Content-Type': 'application/json',
+                                      Authorization: `Bearer ${token}`,
+                                    },
+                                    body: JSON.stringify({ serviceId: svc.id, status: nextStatus }),
+                                  });
+                                  await fetchDashboardData(token);
+                                }}
+                                className="text-[11px] font-semibold text-[#666666] hover:text-[#111111] cursor-pointer"
+                              >
+                                {svc.status === 'active' ? 'Suspender' : 'Activar'}
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="bg-white border border-[#E5E0D8] rounded-2xl overflow-hidden shadow-2xs">
+              <div className="px-4 py-3.5 border-b border-[#F0ECE4] bg-[#FBF9F6]">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#666666]">
+                  Historial de Pagos ({portalPayments.length})
+                </h4>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-[#F0ECE4] text-[11px] font-bold uppercase tracking-wider text-[#888888]">
+                      <th className="py-3 px-4">Fecha</th>
+                      <th className="py-3 px-4">Cliente</th>
+                      <th className="py-3 px-4">Servicio</th>
+                      <th className="py-3 px-4">Referencia</th>
+                      <th className="py-3 px-4 text-right">Monto</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#F0ECE4] text-xs">
+                    {portalPayments.length === 0 ? (
+                      <tr>
+                        <td colSpan="5" className="py-8 text-center text-[#888888]">
+                          No hay pagos registrados aún.
+                        </td>
+                      </tr>
+                    ) : (
+                      portalPayments.map((pay) => {
+                        const cl = portalClients.find((c) => c.id === pay.clientId);
+                        const svc = portalServices.find((s) => s.id === pay.serviceId);
+                        return (
+                          <tr key={pay.id}>
+                            <td className="py-3 px-4 text-[#444444]">{formatPeruDateTime(pay.paidAt)}</td>
+                            <td className="py-3 px-4 font-medium text-[#111111]">{cl?.name || cl?.email || 'Cliente'}</td>
+                            <td className="py-3 px-4 text-[#444444]">{svc?.serviceName || `Servicio #${pay.serviceId}`}</td>
+                            <td className="py-3 px-4 text-[#666666]">{pay.culqiChargeId || '—'}</td>
+                            <td className="py-3 px-4 text-right font-semibold text-emerald-700">
+                              S/ {(pay.amountCents / 100).toFixed(2)}
+                            </td>
+                          </tr>
+                        );
+                      })
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {paymentModalService && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111111]/60 backdrop-blur-sm p-4">
+                <div className="w-full max-w-md bg-white border border-[#E5E0D8] rounded-3xl p-6 shadow-2xl">
+                  <div className="flex items-start justify-between pb-4 mb-5 border-b border-[#F0ECE4]">
+                    <div>
+                      <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#EA580C] mb-1">
+                        Renovación Manual
+                      </span>
+                      <h3 className="text-lg font-bold text-[#111111]">Registrar Pago</h3>
+                      <p className="text-xs text-[#666666] mt-0.5">{paymentModalService.serviceName}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setPaymentModalService(null)}
+                      className="w-8 h-8 rounded-full bg-[#FBF9F6] border border-[#E5E0D8] text-[#666666] hover:text-[#111111] flex items-center justify-center text-sm font-semibold cursor-pointer"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      setIsRegisteringPayment(true);
+                      try {
+                        const res = await fetch('/api/admin/portal', {
+                          method: 'POST',
+                          headers: {
+                            'Content-Type': 'application/json',
+                            Authorization: `Bearer ${token}`,
+                          },
+                          body: JSON.stringify({
+                            action: 'register_payment',
+                            serviceId: paymentModalService.id,
+                            amountSoles: paymentForm.amountSoles,
+                            reference: paymentForm.reference,
+                          }),
+                        });
+                        if (res.ok) {
+                          setPaymentModalService(null);
+                          await fetchDashboardData(token);
+                        }
+                      } finally {
+                        setIsRegisteringPayment(false);
+                      }
+                    }}
+                    className="space-y-4"
+                  >
+                    <div>
+                      <label className="block text-xs font-medium text-[#333333] mb-1.5">Monto Pagado (S/) *</label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        required
+                        value={paymentForm.amountSoles}
+                        onChange={(e) => setPaymentForm({ ...paymentForm, amountSoles: e.target.value })}
+                        className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#333333] mb-1.5">Método / Nro. Operación</label>
+                      <input
+                        type="text"
+                        placeholder="Ej. Yape #123456 o BCP"
+                        value={paymentForm.reference}
+                        onChange={(e) => setPaymentForm({ ...paymentForm, reference: e.target.value })}
+                        className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
+                      />
+                    </div>
+                    <div className="flex justify-end gap-2.5 pt-3 border-t border-[#F0ECE4]">
+                      <button
+                        type="button"
+                        onClick={() => setPaymentModalService(null)}
+                        className="px-4 py-2.5 bg-[#FBF9F6] hover:bg-[#F3EFE8] border border-[#E5E0D8] text-[#444444] text-xs font-semibold rounded-xl cursor-pointer"
+                      >
+                        Cancelar
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={isRegisteringPayment}
+                        className="px-5 py-2.5 bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+                      >
+                        {isRegisteringPayment ? 'Registrando...' : 'Confirmar Pago'}
                       </button>
                     </div>
                   </form>
@@ -1197,6 +1753,7 @@ export default function AdminDashboard() {
             </div>
           </div>
         )}
+        </div>
       </div>
     </div>
   );
