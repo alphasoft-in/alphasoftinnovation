@@ -602,7 +602,7 @@ export default function AdminDashboard() {
                             <td className="py-3.5 px-4 text-slate-600">{srv.planType}</td>
                             <td className="py-3.5 px-4 font-medium text-slate-900">S/ {(srv.amountCents / 100).toFixed(2)}</td>
                             <td className="py-3.5 px-4 text-slate-600">
-                              {new Date(srv.nextRenewalDate).toLocaleDateString('es-PE')}
+                              {new Date(srv.nextRenewalDate).toLocaleDateString('es-PE', { timeZone: 'America/Lima' })}
                             </td>
                             <td className="py-3.5 px-4">
                               <span className={`px-2.5 py-1 rounded-full text-[11px] font-medium ${
@@ -1135,7 +1135,7 @@ export default function AdminDashboard() {
                               {svc.planType} · S/ {(svc.amountCents / 100).toFixed(2)}
                             </td>
                             <td className="py-3.5 px-4 text-[#444444]">
-                              {svc.nextRenewalDate ? new Date(svc.nextRenewalDate).toLocaleDateString('es-PE') : '—'}
+                              {svc.nextRenewalDate ? new Date(svc.nextRenewalDate).toLocaleDateString('es-PE', { timeZone: 'America/Lima' }) : '—'}
                             </td>
                             <td className="py-3.5 px-4">
                               <span
