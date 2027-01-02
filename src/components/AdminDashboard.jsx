@@ -360,7 +360,7 @@ export default function AdminDashboard() {
     <div className="h-screen flex flex-col overflow-hidden bg-[#FBF9F6] text-slate-900">
       {/* Cabecera exclusiva de Backoffice Admin (Tema Claro) */}
       <header className="bg-white/95 border-b border-slate-200 sticky top-0 z-40 backdrop-blur-md shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
               src="/apple-touch-icon.png?v=2"
