@@ -1,8 +1,23 @@
-import { desc, eq } from 'drizzle-orm';
+import { desc, eq, sql } from 'drizzle-orm';
 import { getDb } from '../../../db/index.js';
 import { catalogItems } from '../../../db/schema.js';
 
 export const prerender = false;
+
+async function ensureCatalogTable(db) {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS catalog_items (
+      id SERIAL PRIMARY KEY,
+      name VARCHAR(200) NOT NULL,
+      category VARCHAR(100) NOT NULL DEFAULT 'Software',
+      description TEXT,
+      default_plan VARCHAR(50) NOT NULL DEFAULT 'Mensual',
+      default_price_cents INTEGER NOT NULL,
+      active BOOLEAN NOT NULL DEFAULT true,
+      created_at TIMESTAMP NOT NULL DEFAULT NOW()
+    )
+  `);
+}
 
 function isAuthorized(request) {
   const authHeader = request.headers.get('authorization') || '';
@@ -20,6 +35,7 @@ export async function GET({ request }) {
   }
 
   try {
+    await ensureCatalogTable(db);
     const items = await db.select().from(catalogItems).orderBy(desc(catalogItems.createdAt));
     return new Response(JSON.stringify({ items }), {
       status: 200,
@@ -43,6 +59,7 @@ export async function POST({ request }) {
     }
 
     const db = getDb();
+    await ensureCatalogTable(db);
     const [created] = await db
       .insert(catalogItems)
       .values({
