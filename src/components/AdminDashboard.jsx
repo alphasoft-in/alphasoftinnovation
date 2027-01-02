@@ -667,7 +667,7 @@ export default function AdminDashboard() {
                             status: 'active',
                           });
                           setShowAssignModal(false);
-                          await fetchData(token);
+                          await fetchDashboardData(token);
                         }
                       } finally {
                         setIsAssigning(false);
