@@ -19,7 +19,15 @@ export default function AdminDashboard() {
   const [loginError, setLoginError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
-  const [activeTab, setActiveTab] = useState('portal'); // 'portal' | 'catalog' | 'renewals' | 'claims' | 'contacts' | 'scans'
+  const [activeTab, setActiveTab] = useState(() =>
+    typeof window !== 'undefined' ? sessionStorage.getItem('alphasoft_admin_tab') || 'portal' : 'portal'
+  ); // 'portal' | 'catalog' | 'renewals' | 'claims' | 'contacts' | 'scans'
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('alphasoft_admin_tab', activeTab);
+    }
+  }, [activeTab]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [portalClients, setPortalClients] = useState([]);
   const [portalServices, setPortalServices] = useState([]);
