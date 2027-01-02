@@ -230,7 +230,7 @@ export default function AdminDashboard() {
   const getStatusBadge = (status) => {
     if (status === 'resolved') {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           Atendido
         </span>
@@ -238,14 +238,14 @@ export default function AdminDashboard() {
     }
     if (status === 'in_progress') {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
           En Proceso
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-700 border border-red-200">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-red-50 text-red-700 border border-red-200">
         <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
         Pendiente
       </span>
@@ -266,14 +266,14 @@ export default function AdminDashboard() {
                 height="32"
                 className="w-8 h-8 object-contain"
               />
-              <span className="font-bold text-sm tracking-tight text-[#111113]">
+              <span className="font-semibold text-sm tracking-tight text-[#111113]">
                 ALPHA<span className="text-[#EA580C]">SOFT</span>
               </span>
             </div>
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C2410C] mb-1.5">
               Acceso Interno
             </span>
-            <h1 className="text-xl font-bold tracking-tight text-[#111113]">Panel de Administración</h1>
+            <h1 className="text-xl font-semibold tracking-tight text-[#111113]">Panel de Administración</h1>
             <p className="text-xs text-[#52525B] mt-1">
               Gestión de reclamos, solicitudes comerciales y clientes.
             </p>
@@ -366,7 +366,7 @@ export default function AdminDashboard() {
             <div className="flex flex-col leading-none">
               <span className="font-extrabold text-sm sm:text-base tracking-tight text-slate-900">
                 ALPHA<span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-500 to-red-600">SOFT</span>
-                <span className="ml-2 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-orange-50 text-orange-600 border border-orange-200">
+                <span className="ml-2 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-orange-50 text-orange-600 border border-orange-200">
                   Admin
                 </span>
               </span>
@@ -416,11 +416,11 @@ export default function AdminDashboard() {
           }`}
         >
           <div className="p-4 border-b border-[#F0ECE4] flex items-center justify-between lg:hidden">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">Menú Admin</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#EA580C]">Menú Admin</span>
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
-              className="text-[#666666] hover:text-[#111111] text-sm font-bold px-2"
+              className="text-[#666666] hover:text-[#111111] text-sm font-semibold px-2"
             >
               ✕
             </button>
@@ -516,21 +516,21 @@ export default function AdminDashboard() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
             <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
               <p className="text-[11px] font-medium text-[#666666]">Servicios Activos</p>
-              <p className="text-xl sm:text-2xl font-extrabold text-[#111111] mt-1">
+              <p className="text-xl sm:text-2xl font-semibold text-[#111111] mt-1">
                 {portalServices.filter((s) => s.status === 'active').length}
               </p>
             </div>
             <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
               <p className="text-[11px] font-medium text-[#666666]">Pagos Registrados</p>
-              <p className="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">{portalPayments.length}</p>
+              <p className="text-xl sm:text-2xl font-semibold text-emerald-600 mt-1">{portalPayments.length}</p>
             </div>
             <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
               <p className="text-[11px] font-medium text-[#666666]">Reclamos Pendientes</p>
-              <p className="text-xl sm:text-2xl font-extrabold text-red-600 mt-1">{pendingClaimsCount}</p>
+              <p className="text-xl sm:text-2xl font-semibold text-red-600 mt-1">{pendingClaimsCount}</p>
             </div>
             <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
               <p className="text-[11px] font-medium text-[#666666]">Consultas de Contacto</p>
-              <p className="text-xl sm:text-2xl font-extrabold text-[#EA580C] mt-1">{contacts.length}</p>
+              <p className="text-xl sm:text-2xl font-semibold text-[#EA580C] mt-1">{contacts.length}</p>
             </div>
           </div>
 
@@ -545,7 +545,7 @@ export default function AdminDashboard() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Clientes &amp; Servicios Contratados</h3>
+                <h3 className="text-sm font-semibold text-slate-900">Clientes &amp; Servicios Contratados</h3>
                 <p className="text-xs text-slate-500">Gestiona los sistemas activos y fechas de renovación del Portal de Clientes.</p>
               </div>
               <button
@@ -561,7 +561,7 @@ export default function AdminDashboard() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                       <th className="py-3.5 px-4">Cliente</th>
                       <th className="py-3.5 px-4">Servicio</th>
                       <th className="py-3.5 px-4">Plan</th>
@@ -588,7 +588,7 @@ export default function AdminDashboard() {
                             </td>
                             <td className="py-3.5 px-4 font-semibold text-slate-900">{srv.serviceName}</td>
                             <td className="py-3.5 px-4 text-slate-600">{srv.planType}</td>
-                            <td className="py-3.5 px-4 font-bold text-slate-900">S/ {(srv.amountCents / 100).toFixed(2)}</td>
+                            <td className="py-3.5 px-4 font-semibold text-slate-900">S/ {(srv.amountCents / 100).toFixed(2)}</td>
                             <td className="py-3.5 px-4 text-slate-600">
                               {new Date(srv.nextRenewalDate).toLocaleDateString('es-PE')}
                             </td>
@@ -619,7 +619,7 @@ export default function AdminDashboard() {
                       <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#EA580C] mb-1">
                         Nuevo Registro
                       </span>
-                      <h3 className="text-lg font-bold text-[#111111]">Asignar Servicio a Cliente</h3>
+                      <h3 className="text-lg font-semibold text-[#111111]">Asignar Servicio a Cliente</h3>
                       <p className="text-xs text-[#666666] mt-0.5">El cliente lo verá de inmediato en su Portal (/portal).</p>
                     </div>
                     <button
@@ -725,14 +725,38 @@ export default function AdminDashboard() {
 
                     <div>
                       <label className="block text-xs font-medium text-[#333333] mb-1.5">Servicio Contratado *</label>
-                      <input
-                        type="text"
+                      <select
                         required
-                        placeholder="Ej. Sistema ERP + Facturación SUNAT"
                         value={newService.serviceName}
-                        onChange={(e) => setNewService({ ...newService, serviceName: e.target.value })}
-                        className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#EA580C] focus:bg-white transition-colors"
-                      />
+                        onChange={(e) => {
+                          const selectedName = e.target.value;
+                          const item = catalogItems.find((i) => i.name === selectedName);
+                          if (item) {
+                            setNewService((prev) => ({
+                              ...prev,
+                              serviceName: item.name,
+                              planType: item.defaultPlan || prev.planType,
+                              amountSoles: (item.defaultPriceCents / 100).toFixed(2),
+                            }));
+                          } else {
+                            setNewService((prev) => ({ ...prev, serviceName: selectedName }));
+                          }
+                        }}
+                        className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white transition-colors"
+                      >
+                        <option value="">
+                          {catalogItems.filter((i) => i.active).length === 0
+                            ? 'Primero agrega productos en "Productos y Servicios"'
+                            : 'Selecciona un producto o servicio...'}
+                        </option>
+                        {catalogItems
+                          .filter((i) => i.active)
+                          .map((item) => (
+                            <option key={item.id} value={item.name}>
+                              {item.name} ({item.defaultPlan} · S/ {(item.defaultPriceCents / 100).toFixed(2)})
+                            </option>
+                          ))}
+                      </select>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
@@ -799,7 +823,7 @@ export default function AdminDashboard() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
               <div>
-                <h3 className="text-sm font-bold text-[#111111]">Catálogo de Productos y Servicios</h3>
+                <h3 className="text-sm font-semibold text-[#111111]">Catálogo de Productos y Servicios</h3>
                 <p className="text-xs text-[#666666]">Administra tus planes, sistemas y tarifas base para asignarlos rápidamente.</p>
               </div>
               <button
@@ -819,7 +843,7 @@ export default function AdminDashboard() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#F0ECE4] bg-[#FBF9F6] text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+                    <tr className="border-b border-[#F0ECE4] bg-[#FBF9F6] text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
                       <th className="py-3.5 px-4">Nombre</th>
                       <th className="py-3.5 px-4">Categoría</th>
                       <th className="py-3.5 px-4">Plan Base</th>
@@ -905,7 +929,7 @@ export default function AdminDashboard() {
                       <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#EA580C] mb-1">
                         Catálogo
                       </span>
-                      <h3 className="text-lg font-bold text-[#111111]">
+                      <h3 className="text-lg font-semibold text-[#111111]">
                         {editingCatalogId ? 'Editar Producto / Servicio' : 'Nuevo Producto / Servicio'}
                       </h3>
                     </div>
@@ -1029,7 +1053,7 @@ export default function AdminDashboard() {
         {activeTab === 'renewals' && (
           <div className="space-y-6">
             <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
-              <h3 className="text-sm font-bold text-[#111111]">Control de Renovaciones</h3>
+              <h3 className="text-sm font-semibold text-[#111111]">Control de Renovaciones</h3>
               <p className="text-xs text-[#666666]">
                 Registra pagos manuales (Yape, Plin o transferencia) para renovar automáticamente la fecha del servicio.
               </p>
@@ -1039,7 +1063,7 @@ export default function AdminDashboard() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#F0ECE4] bg-[#FBF9F6] text-[11px] font-bold uppercase tracking-wider text-[#666666]">
+                    <tr className="border-b border-[#F0ECE4] bg-[#FBF9F6] text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
                       <th className="py-3.5 px-4">Cliente</th>
                       <th className="py-3.5 px-4">Servicio</th>
                       <th className="py-3.5 px-4">Plan / Monto</th>
@@ -1126,14 +1150,14 @@ export default function AdminDashboard() {
 
             <div className="bg-white border border-[#E5E0D8] rounded-2xl overflow-hidden shadow-2xs">
               <div className="px-4 py-3.5 border-b border-[#F0ECE4] bg-[#FBF9F6]">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#666666]">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#666666]">
                   Historial de Pagos ({portalPayments.length})
                 </h4>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#F0ECE4] text-[11px] font-bold uppercase tracking-wider text-[#888888]">
+                    <tr className="border-b border-[#F0ECE4] text-[11px] font-semibold uppercase tracking-wider text-[#888888]">
                       <th className="py-3 px-4">Fecha</th>
                       <th className="py-3 px-4">Cliente</th>
                       <th className="py-3 px-4">Servicio</th>
@@ -1178,7 +1202,7 @@ export default function AdminDashboard() {
                       <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#EA580C] mb-1">
                         Renovación Manual
                       </span>
-                      <h3 className="text-lg font-bold text-[#111111]">Registrar Pago</h3>
+                      <h3 className="text-lg font-semibold text-[#111111]">Registrar Pago</h3>
                       <p className="text-xs text-[#666666] mt-0.5">{paymentModalService.serviceName}</p>
                     </div>
                     <button
@@ -1318,7 +1342,7 @@ export default function AdminDashboard() {
                     <tbody className="divide-y divide-slate-200">
                       {filteredClaims.map((claim) => (
                         <tr key={claim.id} className="hover:bg-slate-50/80 transition-colors">
-                          <td className="py-3 px-4 font-bold text-orange-600">
+                          <td className="py-3 px-4 font-semibold text-orange-600">
                             LR-{String(claim.id).padStart(5, '0')}
                           </td>
                           <td className="py-3 px-4 text-slate-600 whitespace-nowrap">
@@ -1334,7 +1358,7 @@ export default function AdminDashboard() {
                             )}
                           </td>
                           <td className="py-3 px-4">
-                            <span className="uppercase font-bold text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                            <span className="uppercase font-semibold text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
                               {claim.claimType}
                             </span>
                           </td>
@@ -1454,7 +1478,7 @@ export default function AdminDashboard() {
                         </td>
                         <td className="py-3 px-4 text-slate-900 font-medium">{s.url}</td>
                         <td className="py-3 px-4">
-                          <span className="font-bold text-orange-600">{s.score || '-'} / 100</span>
+                          <span className="font-semibold text-orange-600">{s.score || '-'} / 100</span>
                         </td>
                       </tr>
                     ))}
@@ -1480,7 +1504,7 @@ export default function AdminDashboard() {
                   <span className="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-orange-50 text-orange-600 border border-orange-200">
                     LR-{String(selectedClaim.id).padStart(5, '0')}
                   </span>
-                  <span className="uppercase text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-700 border border-slate-300">
+                  <span className="uppercase text-[10px] font-semibold tracking-wider px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-700 border border-slate-300">
                     {selectedClaim.claimType}
                   </span>
                   {getStatusBadge(selectedClaim.status)}
@@ -1526,7 +1550,7 @@ export default function AdminDashboard() {
                   {/* 1. Identificación del Consumidor */}
                   <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
                     <div className="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-3">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                         1. Datos del Consumidor
                       </span>
                       <span className="text-[11px] font-semibold text-slate-700 bg-white px-2.5 py-0.5 rounded border border-slate-200">
@@ -1537,7 +1561,7 @@ export default function AdminDashboard() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="sm:col-span-2">
                         <span className="text-[10px] font-medium text-slate-500 block">Nombre o Razón Social</span>
-                        <span className="text-sm font-bold text-slate-900">{selectedClaim.fullName}</span>
+                        <span className="text-sm font-semibold text-slate-900">{selectedClaim.fullName}</span>
                       </div>
                       <div>
                         <span className="text-[10px] font-medium text-slate-500 block">Correo Electrónico</span>
@@ -1559,10 +1583,10 @@ export default function AdminDashboard() {
                   {/* 2. Bien Contratado */}
                   <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5 mb-3">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                         2. Bien Contratado ({selectedClaim.goodsType})
                       </span>
-                      <span className="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-md">
+                      <span className="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-md">
                         Monto: {selectedClaim.claimedAmount ? `S/ ${selectedClaim.claimedAmount}` : 'No especificado'}
                       </span>
                     </div>
@@ -1574,7 +1598,7 @@ export default function AdminDashboard() {
                   {/* 3. Detalle y Pedido */}
                   <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3.5">
                     <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                         3. Fundamento del Reclamo
                       </span>
                       <span className="text-[11px] text-slate-500">
@@ -1583,7 +1607,7 @@ export default function AdminDashboard() {
                     </div>
 
                     <div className="pl-3 border-l-2 border-orange-500">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-orange-600 block mb-1">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-orange-600 block mb-1">
                         Detalle de los Hechos
                       </span>
                       <p className="text-slate-800 leading-relaxed whitespace-pre-wrap">
@@ -1592,7 +1616,7 @@ export default function AdminDashboard() {
                     </div>
 
                     <div className="pl-3 border-l-2 border-amber-500 pt-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 block mb-1">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-700 block mb-1">
                         Pedido Concreto del Consumidor
                       </span>
                       <p className="text-slate-800 leading-relaxed whitespace-pre-wrap">
@@ -1609,7 +1633,7 @@ export default function AdminDashboard() {
                     <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col justify-between h-full space-y-4">
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between border-b border-slate-200 pb-2.5 gap-2">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 truncate">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 truncate">
                             4. Respuesta de la Empresa
                           </span>
                           {selectedClaim.providerResponseDate && (
@@ -1621,7 +1645,7 @@ export default function AdminDashboard() {
 
                         <div>
                           <span className="text-[10px] font-medium text-slate-500 block mb-1">Estado</span>
-                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             Atendido / Resuelto
                           </div>
@@ -1663,7 +1687,7 @@ export default function AdminDashboard() {
                     >
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                             4. Respuesta de la Empresa
                           </span>
                         </div>
@@ -1741,7 +1765,7 @@ export default function AdminDashboard() {
                         <button
                           type="submit"
                           disabled={isSavingClaim}
-                          className="flex-1 sm:flex-none px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 hover:from-amber-400 hover:to-red-500 text-white text-xs font-bold shadow-md shadow-orange-500/20 transition-all cursor-pointer"
+                          className="flex-1 sm:flex-none px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 hover:from-amber-400 hover:to-red-500 text-white text-xs font-semibold shadow-md shadow-orange-500/20 transition-all cursor-pointer"
                         >
                           {isSavingClaim ? 'Procesando...' : 'Guardar y Notificar'}
                         </button>
