@@ -1283,26 +1283,28 @@ export default function AdminDashboard() {
                     }}
                     className="space-y-4"
                   >
-                    <div>
-                      <label className="block text-xs font-medium text-[#333333] mb-1.5">Monto Pagado (S/) *</label>
-                      <input
-                        type="number"
-                        step="0.01"
-                        required
-                        value={paymentForm.amountSoles}
-                        onChange={(e) => setPaymentForm({ ...paymentForm, amountSoles: e.target.value })}
-                        className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-[#333333] mb-1.5">Método / Nro. Operación</label>
-                      <input
-                        type="text"
-                        placeholder="Ej. Yape #123456 o BCP"
-                        value={paymentForm.reference}
-                        onChange={(e) => setPaymentForm({ ...paymentForm, reference: e.target.value })}
-                        className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
-                      />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div>
+                        <label className="block text-xs font-medium text-[#333333] mb-1.5">Monto Pagado (S/) *</label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          required
+                          value={paymentForm.amountSoles}
+                          onChange={(e) => setPaymentForm({ ...paymentForm, amountSoles: e.target.value })}
+                          className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-[#333333] mb-1.5">Nro. de Operación / Método</label>
+                        <input
+                          type="text"
+                          placeholder="Ej. Yape #123456 o BCP"
+                          value={paymentForm.reference}
+                          onChange={(e) => setPaymentForm({ ...paymentForm, reference: e.target.value })}
+                          className="w-full bg-[#FBF9F6] border border-[#E5E0D8] rounded-xl px-3.5 py-2.5 text-xs text-[#111111] focus:outline-none focus:border-[#EA580C] focus:bg-white"
+                        />
+                      </div>
                     </div>
                     <div className="flex justify-end gap-2.5 pt-3 border-t border-[#F0ECE4]">
                       <button
