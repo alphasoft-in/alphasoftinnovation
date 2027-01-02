@@ -513,7 +513,7 @@ export default function AdminDashboard() {
         </aside>
 
         {/* Contenido Principal */}
-        <div className="flex-1 min-w-0 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className={`flex-1 min-w-0 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6 transition-opacity duration-200 ${isLoadingData ? 'opacity-60 pointer-events-none' : 'opacity-100'}`}>
           <div className="lg:hidden mb-4">
             <button
               type="button"
@@ -583,7 +583,18 @@ export default function AdminDashboard() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-xs">
-                    {portalServices.length === 0 ? (
+                    {isLoadingData && portalServices.length === 0 ? (
+                      [1, 2, 3].map((n) => (
+                        <tr key={n} className="animate-pulse">
+                          <td className="py-3.5 px-4"><div className="h-3.5 w-32 bg-[#F3EFE8] rounded" /></td>
+                          <td className="py-3.5 px-4"><div className="h-3.5 w-40 bg-[#F3EFE8] rounded" /></td>
+                          <td className="py-3.5 px-4"><div className="h-3.5 w-16 bg-[#F3EFE8] rounded" /></td>
+                          <td className="py-3.5 px-4"><div className="h-3.5 w-16 bg-[#F3EFE8] rounded" /></td>
+                          <td className="py-3.5 px-4"><div className="h-3.5 w-20 bg-[#F3EFE8] rounded" /></td>
+                          <td className="py-3.5 px-4"><div className="h-5 w-14 bg-[#F3EFE8] rounded-full" /></td>
+                        </tr>
+                      ))
+                    ) : portalServices.length === 0 ? (
                       <tr>
                         <td colSpan={6} className="py-10 text-center text-slate-500">
                           No hay servicios asignados aún. Haz clic en &ldquo;+ Asignar Servicio&rdquo; para registrar uno.
@@ -875,7 +886,18 @@ export default function AdminDashboard() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#F0ECE4] text-xs">
-                    {catalogItems.length === 0 ? (
+                    {isLoadingData && catalogItems.length === 0 ? (
+                      [1, 2, 3].map((n) => (
+                        <tr key={n} className="animate-pulse">
+                          <td className="py-3.5 px-4"><div className="h-3.5 w-36 bg-[#F3EFE8] rounded" /></td>
+                          <td className="py-3.5 px-4"><div className="h-3.5 w-20 bg-[#F3EFE8] rounded" /></td>
+                          <td className="py-3.5 px-4"><div className="h-3.5 w-16 bg-[#F3EFE8] rounded" /></td>
+                          <td className="py-3.5 px-4"><div className="h-3.5 w-16 bg-[#F3EFE8] rounded" /></td>
+                          <td className="py-3.5 px-4"><div className="h-5 w-14 bg-[#F3EFE8] rounded-full" /></td>
+                          <td className="py-3.5 px-4"><div className="h-5 w-12 bg-[#F3EFE8] rounded ml-auto" /></td>
+                        </tr>
+                      ))
+                    ) : catalogItems.length === 0 ? (
                       <tr>
                         <td colSpan="6" className="py-10 text-center text-[#888888]">
                           No hay productos o servicios en el catálogo aún.
