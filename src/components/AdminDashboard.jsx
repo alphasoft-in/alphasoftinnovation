@@ -357,7 +357,7 @@ export default function AdminDashboard() {
   const resolvedClaimsCount = claims.filter((c) => c.status === 'resolved').length;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="h-screen flex flex-col overflow-hidden bg-[#FBF9F6] text-slate-900">
       {/* Cabecera exclusiva de Backoffice Admin (Tema Claro) */}
       <header className="bg-white/95 border-b border-slate-200 sticky top-0 z-40 backdrop-blur-md shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -406,7 +406,7 @@ export default function AdminDashboard() {
         </div>
       </header>
 
-      <div className="flex min-h-[calc(100vh-64px)] bg-[#FBF9F6]">
+      <div className="flex flex-1 min-h-0 bg-[#FBF9F6] overflow-hidden">
         {/* Sidebar Desktop & Mobile */}
         {sidebarOpen && (
           <div
@@ -505,7 +505,7 @@ export default function AdminDashboard() {
         </aside>
 
         {/* Contenido Principal */}
-        <div className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6">
+        <div className="flex-1 min-w-0 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="lg:hidden mb-4">
             <button
               type="button"
