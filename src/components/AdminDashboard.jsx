@@ -4,6 +4,7 @@ import { printClaimPdf } from '../lib/claimPdf.js';
 
 export default function AdminDashboard() {
   const [token, setToken] = useState('');
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
   const [adminUser, setAdminUser] = useState(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -67,6 +68,7 @@ export default function AdminDashboard() {
       setAdminUser({ email: savedEmail || 'rtipiani@gmail.com', role: 'Superadministrador' });
       fetchDashboardData(savedToken);
     }
+    setIsCheckingAuth(false);
   }, []);
 
   const fetchDashboardData = async (authToken) => {
@@ -230,7 +232,7 @@ export default function AdminDashboard() {
   const getStatusBadge = (status) => {
     if (status === 'resolved') {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           Atendido
         </span>
@@ -238,19 +240,34 @@ export default function AdminDashboard() {
     }
     if (status === 'in_progress') {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
           En Proceso
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-red-50 text-red-700 border border-red-200">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-red-50 text-red-700 border border-red-200">
         <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
         Pendiente
       </span>
     );
   };
+
+  if (isCheckingAuth) {
+    return (
+      <div className="min-h-screen bg-[#FBF9F6] flex items-center justify-center p-6">
+        <div className="w-full max-w-md space-y-4 animate-pulse">
+          <div className="h-8 w-40 bg-[#E5E0D8] rounded-xl mx-auto" />
+          <div className="h-48 bg-white border border-[#E5E0D8] rounded-2xl p-6 space-y-3">
+            <div className="h-4 w-3/4 bg-[#F3EFE8] rounded" />
+            <div className="h-4 w-1/2 bg-[#F3EFE8] rounded" />
+            <div className="h-10 w-full bg-[#F3EFE8] rounded-xl mt-4" />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // Vista 1: Login de Superadministrador (Tema Editorial Claro)
   if (!token) {
@@ -266,14 +283,14 @@ export default function AdminDashboard() {
                 height="32"
                 className="w-8 h-8 object-contain"
               />
-              <span className="font-semibold text-sm tracking-tight text-[#111113]">
+              <span className="font-medium text-sm tracking-tight text-[#111113]">
                 ALPHA<span className="text-[#EA580C]">SOFT</span>
               </span>
             </div>
-            <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C2410C] mb-1.5">
+            <span className="inline-block text-[11px] font-medium uppercase tracking-[0.14em] text-[#C2410C] mb-1.5">
               Acceso Interno
             </span>
-            <h1 className="text-xl font-semibold tracking-tight text-[#111113]">Panel de Administración</h1>
+            <h1 className="text-xl font-medium tracking-tight text-[#111113]">Panel de Administración</h1>
             <p className="text-xs text-[#52525B] mt-1">
               Gestión de reclamos, solicitudes comerciales y clientes.
             </p>
@@ -366,7 +383,7 @@ export default function AdminDashboard() {
             <div className="flex flex-col leading-none">
               <span className="font-extrabold text-sm sm:text-base tracking-tight text-slate-900">
                 ALPHA<span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-500 to-red-600">SOFT</span>
-                <span className="ml-2 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-orange-50 text-orange-600 border border-orange-200">
+                <span className="ml-2 text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-md bg-orange-50 text-orange-600 border border-orange-200">
                   Admin
                 </span>
               </span>
@@ -388,13 +405,13 @@ export default function AdminDashboard() {
             <button
               onClick={() => fetchDashboardData(token)}
               disabled={isLoadingData}
-              className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-300 shadow-2xs transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium border border-slate-300 shadow-2xs transition-colors cursor-pointer"
             >
               {isLoadingData ? 'Actualizando...' : 'Actualizar Datos'}
             </button>
             <button
               onClick={handleLogout}
-              className="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold border border-red-200 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-medium border border-red-200 transition-colors cursor-pointer"
             >
               Cerrar Sesión
             </button>
@@ -416,18 +433,18 @@ export default function AdminDashboard() {
           }`}
         >
           <div className="p-4 border-b border-[#F0ECE4] flex items-center justify-between lg:hidden">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#EA580C]">Menú Admin</span>
+            <span className="text-xs font-medium uppercase tracking-widest text-[#EA580C]">Menú Admin</span>
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
-              className="text-[#666666] hover:text-[#111111] text-sm font-semibold px-2"
+              className="text-[#666666] hover:text-[#111111] text-sm font-medium px-2"
             >
               ✕
             </button>
           </div>
           <nav className="flex-1 p-4 space-y-6 overflow-y-auto">
             <div>
-              <p className="px-3 text-[10px] font-semibold uppercase tracking-widest text-[#888888] mb-2">
+              <p className="px-3 text-[10px] font-medium uppercase tracking-widest text-[#888888] mb-2">
                 Gestión Comercial
               </p>
               <div className="space-y-1">
@@ -443,7 +460,7 @@ export default function AdminDashboard() {
                       setActiveTab(item.id);
                       setSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
                       activeTab === item.id
                         ? 'bg-[#111111] text-white'
                         : 'text-[#444444] hover:bg-[#FBF9F6] hover:text-[#111111]'
@@ -463,7 +480,7 @@ export default function AdminDashboard() {
             </div>
 
             <div>
-              <p className="px-3 text-[10px] font-semibold uppercase tracking-widest text-[#888888] mb-2">
+              <p className="px-3 text-[10px] font-medium uppercase tracking-widest text-[#888888] mb-2">
                 Atención y Web
               </p>
               <div className="space-y-1">
@@ -479,7 +496,7 @@ export default function AdminDashboard() {
                       setActiveTab(item.id);
                       setSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
                       activeTab === item.id
                         ? 'bg-[#111111] text-white'
                         : 'text-[#444444] hover:bg-[#FBF9F6] hover:text-[#111111]'
@@ -506,7 +523,7 @@ export default function AdminDashboard() {
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="px-3.5 py-2 bg-white border border-[#E5E0D8] rounded-xl text-xs font-semibold text-[#111111] shadow-2xs"
+              className="px-3.5 py-2 bg-white border border-[#E5E0D8] rounded-xl text-xs font-medium text-[#111111] shadow-2xs"
             >
               ☰ Menú de Navegación
             </button>
@@ -516,21 +533,21 @@ export default function AdminDashboard() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
             <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
               <p className="text-[11px] font-medium text-[#666666]">Servicios Activos</p>
-              <p className="text-xl sm:text-2xl font-semibold text-[#111111] mt-1">
+              <p className="text-xl sm:text-2xl font-medium text-[#111111] mt-1">
                 {portalServices.filter((s) => s.status === 'active').length}
               </p>
             </div>
             <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
               <p className="text-[11px] font-medium text-[#666666]">Pagos Registrados</p>
-              <p className="text-xl sm:text-2xl font-semibold text-emerald-600 mt-1">{portalPayments.length}</p>
+              <p className="text-xl sm:text-2xl font-medium text-emerald-600 mt-1">{portalPayments.length}</p>
             </div>
             <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
               <p className="text-[11px] font-medium text-[#666666]">Reclamos Pendientes</p>
-              <p className="text-xl sm:text-2xl font-semibold text-red-600 mt-1">{pendingClaimsCount}</p>
+              <p className="text-xl sm:text-2xl font-medium text-red-600 mt-1">{pendingClaimsCount}</p>
             </div>
             <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
               <p className="text-[11px] font-medium text-[#666666]">Consultas de Contacto</p>
-              <p className="text-xl sm:text-2xl font-semibold text-[#EA580C] mt-1">{contacts.length}</p>
+              <p className="text-xl sm:text-2xl font-medium text-[#EA580C] mt-1">{contacts.length}</p>
             </div>
           </div>
 
@@ -545,13 +562,13 @@ export default function AdminDashboard() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">Clientes &amp; Servicios Contratados</h3>
+                <h3 className="text-sm font-medium text-slate-900">Clientes &amp; Servicios Contratados</h3>
                 <p className="text-xs text-slate-500">Gestiona los sistemas activos y fechas de renovación del Portal de Clientes.</p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAssignModal(true)}
-                className="px-4 py-2 bg-slate-900 hover:bg-orange-600 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer self-start sm:self-auto"
+                className="px-4 py-2 bg-slate-900 hover:bg-orange-600 text-white text-xs font-medium rounded-lg transition-colors cursor-pointer self-start sm:self-auto"
               >
                 + Asignar Servicio
               </button>
@@ -561,7 +578,7 @@ export default function AdminDashboard() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-medium uppercase tracking-wider text-slate-500">
                       <th className="py-3.5 px-4">Cliente</th>
                       <th className="py-3.5 px-4">Servicio</th>
                       <th className="py-3.5 px-4">Plan</th>
@@ -583,17 +600,17 @@ export default function AdminDashboard() {
                         return (
                           <tr key={srv.id} className="hover:bg-slate-50/80 transition-colors">
                             <td className="py-3.5 px-4">
-                              <div className="font-semibold text-slate-900">{cl ? cl.name : `Cliente #${srv.clientId}`}</div>
+                              <div className="font-medium text-slate-900">{cl ? cl.name : `Cliente #${srv.clientId}`}</div>
                               <div className="text-[11px] text-slate-500">{cl ? cl.email : ''}</div>
                             </td>
-                            <td className="py-3.5 px-4 font-semibold text-slate-900">{srv.serviceName}</td>
+                            <td className="py-3.5 px-4 font-medium text-slate-900">{srv.serviceName}</td>
                             <td className="py-3.5 px-4 text-slate-600">{srv.planType}</td>
-                            <td className="py-3.5 px-4 font-semibold text-slate-900">S/ {(srv.amountCents / 100).toFixed(2)}</td>
+                            <td className="py-3.5 px-4 font-medium text-slate-900">S/ {(srv.amountCents / 100).toFixed(2)}</td>
                             <td className="py-3.5 px-4 text-slate-600">
                               {new Date(srv.nextRenewalDate).toLocaleDateString('es-PE')}
                             </td>
                             <td className="py-3.5 px-4">
-                              <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
+                              <span className={`px-2.5 py-1 rounded-full text-[11px] font-medium ${
                                 srv.status === 'active'
                                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                   : 'bg-orange-50 text-orange-700 border border-orange-200'
@@ -616,16 +633,16 @@ export default function AdminDashboard() {
                 <div className="w-full max-w-lg bg-white border border-[#E5E0D8] rounded-3xl p-6 sm:p-7 shadow-2xl">
                   <div className="flex items-start justify-between pb-4 mb-5 border-b border-[#F0ECE4]">
                     <div>
-                      <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#EA580C] mb-1">
+                      <span className="block text-[10px] font-medium uppercase tracking-widest text-[#EA580C] mb-1">
                         Nuevo Registro
                       </span>
-                      <h3 className="text-lg font-semibold text-[#111111]">Asignar Servicio a Cliente</h3>
+                      <h3 className="text-lg font-medium text-[#111111]">Asignar Servicio a Cliente</h3>
                       <p className="text-xs text-[#666666] mt-0.5">El cliente lo verá de inmediato en su Portal (/portal).</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowAssignModal(false)}
-                      className="w-8 h-8 rounded-full bg-[#FBF9F6] border border-[#E5E0D8] text-[#666666] hover:text-[#111111] hover:border-[#D4CEC3] flex items-center justify-center text-sm font-semibold transition-colors cursor-pointer"
+                      className="w-8 h-8 rounded-full bg-[#FBF9F6] border border-[#E5E0D8] text-[#666666] hover:text-[#111111] hover:border-[#D4CEC3] flex items-center justify-center text-sm font-medium transition-colors cursor-pointer"
                     >
                       ✕
                     </button>
@@ -799,14 +816,14 @@ export default function AdminDashboard() {
                       <button
                         type="button"
                         onClick={() => setShowAssignModal(false)}
-                        className="px-4 py-2.5 bg-[#FBF9F6] hover:bg-[#F3EFE8] border border-[#E5E0D8] text-[#444444] text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+                        className="px-4 py-2.5 bg-[#FBF9F6] hover:bg-[#F3EFE8] border border-[#E5E0D8] text-[#444444] text-xs font-medium rounded-xl transition-colors cursor-pointer"
                       >
                         Cancelar
                       </button>
                       <button
                         type="submit"
                         disabled={isAssigning}
-                        className="px-5 py-2.5 bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+                        className="px-5 py-2.5 bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-medium rounded-xl transition-colors cursor-pointer"
                       >
                         {isAssigning ? 'Guardando...' : 'Guardar Servicio'}
                       </button>
@@ -823,7 +840,7 @@ export default function AdminDashboard() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
               <div>
-                <h3 className="text-sm font-semibold text-[#111111]">Catálogo de Productos y Servicios</h3>
+                <h3 className="text-sm font-medium text-[#111111]">Catálogo de Productos y Servicios</h3>
                 <p className="text-xs text-[#666666]">Administra tus planes, sistemas y tarifas base para asignarlos rápidamente.</p>
               </div>
               <button
@@ -833,7 +850,7 @@ export default function AdminDashboard() {
                   setCatalogForm({ name: '', category: 'Software', description: '', defaultPlan: 'Mensual', defaultPriceSoles: '' });
                   setShowCatalogModal(true);
                 }}
-                className="px-4 py-2 bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer self-start sm:self-auto"
+                className="px-4 py-2 bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-medium rounded-xl transition-colors cursor-pointer self-start sm:self-auto"
               >
                 + Nuevo Producto / Servicio
               </button>
@@ -843,7 +860,7 @@ export default function AdminDashboard() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#F0ECE4] bg-[#FBF9F6] text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
+                    <tr className="border-b border-[#F0ECE4] bg-[#FBF9F6] text-[11px] font-medium uppercase tracking-wider text-[#666666]">
                       <th className="py-3.5 px-4">Nombre</th>
                       <th className="py-3.5 px-4">Categoría</th>
                       <th className="py-3.5 px-4">Plan Base</th>
@@ -863,17 +880,17 @@ export default function AdminDashboard() {
                       catalogItems.map((item) => (
                         <tr key={item.id} className="hover:bg-[#FBF9F6]/60">
                           <td className="py-3.5 px-4">
-                            <div className="font-semibold text-[#111111]">{item.name}</div>
+                            <div className="font-medium text-[#111111]">{item.name}</div>
                             {item.description && <div className="text-[11px] text-[#666666]">{item.description}</div>}
                           </td>
                           <td className="py-3.5 px-4 text-[#444444]">{item.category}</td>
                           <td className="py-3.5 px-4 text-[#444444]">{item.defaultPlan}</td>
-                          <td className="py-3.5 px-4 font-semibold text-[#111111]">
+                          <td className="py-3.5 px-4 font-medium text-[#111111]">
                             S/ {(item.defaultPriceCents / 100).toFixed(2)}
                           </td>
                           <td className="py-3.5 px-4">
                             <span
-                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium ${
                                 item.active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'
                               }`}
                             >
@@ -894,7 +911,7 @@ export default function AdminDashboard() {
                                 });
                                 setShowCatalogModal(true);
                               }}
-                              className="text-xs font-semibold text-[#EA580C] hover:underline cursor-pointer"
+                              className="text-xs font-medium text-[#EA580C] hover:underline cursor-pointer"
                             >
                               Editar
                             </button>
@@ -908,7 +925,7 @@ export default function AdminDashboard() {
                                 });
                                 await fetchDashboardData(token);
                               }}
-                              className="text-xs font-semibold text-red-600 hover:underline cursor-pointer"
+                              className="text-xs font-medium text-red-600 hover:underline cursor-pointer"
                             >
                               Eliminar
                             </button>
@@ -926,17 +943,17 @@ export default function AdminDashboard() {
                 <div className="w-full max-w-md bg-white border border-[#E5E0D8] rounded-3xl p-6 shadow-2xl">
                   <div className="flex items-start justify-between pb-4 mb-5 border-b border-[#F0ECE4]">
                     <div>
-                      <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#EA580C] mb-1">
+                      <span className="block text-[10px] font-medium uppercase tracking-widest text-[#EA580C] mb-1">
                         Catálogo
                       </span>
-                      <h3 className="text-lg font-semibold text-[#111111]">
+                      <h3 className="text-lg font-medium text-[#111111]">
                         {editingCatalogId ? 'Editar Producto / Servicio' : 'Nuevo Producto / Servicio'}
                       </h3>
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowCatalogModal(false)}
-                      className="w-8 h-8 rounded-full bg-[#FBF9F6] border border-[#E5E0D8] text-[#666666] hover:text-[#111111] flex items-center justify-center text-sm font-semibold cursor-pointer"
+                      className="w-8 h-8 rounded-full bg-[#FBF9F6] border border-[#E5E0D8] text-[#666666] hover:text-[#111111] flex items-center justify-center text-sm font-medium cursor-pointer"
                     >
                       ✕
                     </button>
@@ -1030,14 +1047,14 @@ export default function AdminDashboard() {
                       <button
                         type="button"
                         onClick={() => setShowCatalogModal(false)}
-                        className="px-4 py-2.5 bg-[#FBF9F6] hover:bg-[#F3EFE8] border border-[#E5E0D8] text-[#444444] text-xs font-semibold rounded-xl cursor-pointer"
+                        className="px-4 py-2.5 bg-[#FBF9F6] hover:bg-[#F3EFE8] border border-[#E5E0D8] text-[#444444] text-xs font-medium rounded-xl cursor-pointer"
                       >
                         Cancelar
                       </button>
                       <button
                         type="submit"
                         disabled={isSavingCatalog}
-                        className="px-5 py-2.5 bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+                        className="px-5 py-2.5 bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-medium rounded-xl transition-colors cursor-pointer"
                       >
                         {isSavingCatalog ? 'Guardando...' : 'Guardar'}
                       </button>
@@ -1053,7 +1070,7 @@ export default function AdminDashboard() {
         {activeTab === 'renewals' && (
           <div className="space-y-6">
             <div className="bg-white border border-[#E5E0D8] rounded-2xl p-4 shadow-2xs">
-              <h3 className="text-sm font-semibold text-[#111111]">Control de Renovaciones</h3>
+              <h3 className="text-sm font-medium text-[#111111]">Control de Renovaciones</h3>
               <p className="text-xs text-[#666666]">
                 Registra pagos manuales (Yape, Plin o transferencia) para renovar automáticamente la fecha del servicio.
               </p>
@@ -1063,7 +1080,7 @@ export default function AdminDashboard() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#F0ECE4] bg-[#FBF9F6] text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
+                    <tr className="border-b border-[#F0ECE4] bg-[#FBF9F6] text-[11px] font-medium uppercase tracking-wider text-[#666666]">
                       <th className="py-3.5 px-4">Cliente</th>
                       <th className="py-3.5 px-4">Servicio</th>
                       <th className="py-3.5 px-4">Plan / Monto</th>
@@ -1085,7 +1102,7 @@ export default function AdminDashboard() {
                         return (
                           <tr key={svc.id} className="hover:bg-[#FBF9F6]/60">
                             <td className="py-3.5 px-4">
-                              <div className="font-semibold text-[#111111]">{cl?.name || 'Cliente'}</div>
+                              <div className="font-medium text-[#111111]">{cl?.name || 'Cliente'}</div>
                               <div className="text-[11px] text-[#666666]">{cl?.email}</div>
                             </td>
                             <td className="py-3.5 px-4 font-medium text-[#111111]">{svc.serviceName}</td>
@@ -1097,7 +1114,7 @@ export default function AdminDashboard() {
                             </td>
                             <td className="py-3.5 px-4">
                               <span
-                                className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                                className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium ${
                                   svc.status === 'active'
                                     ? 'bg-emerald-50 text-emerald-700'
                                     : 'bg-amber-50 text-amber-700'
@@ -1116,7 +1133,7 @@ export default function AdminDashboard() {
                                     reference: 'Yape / Transferencia',
                                   });
                                 }}
-                                className="px-3 py-1.5 bg-[#111111] hover:bg-[#EA580C] text-white text-[11px] font-semibold rounded-lg transition-colors cursor-pointer"
+                                className="px-3 py-1.5 bg-[#111111] hover:bg-[#EA580C] text-white text-[11px] font-medium rounded-lg transition-colors cursor-pointer"
                               >
                                 Registrar Pago
                               </button>
@@ -1134,7 +1151,7 @@ export default function AdminDashboard() {
                                   });
                                   await fetchDashboardData(token);
                                 }}
-                                className="text-[11px] font-semibold text-[#666666] hover:text-[#111111] cursor-pointer"
+                                className="text-[11px] font-medium text-[#666666] hover:text-[#111111] cursor-pointer"
                               >
                                 {svc.status === 'active' ? 'Suspender' : 'Activar'}
                               </button>
@@ -1150,14 +1167,14 @@ export default function AdminDashboard() {
 
             <div className="bg-white border border-[#E5E0D8] rounded-2xl overflow-hidden shadow-2xs">
               <div className="px-4 py-3.5 border-b border-[#F0ECE4] bg-[#FBF9F6]">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#666666]">
+                <h4 className="text-xs font-medium uppercase tracking-wider text-[#666666]">
                   Historial de Pagos ({portalPayments.length})
                 </h4>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#F0ECE4] text-[11px] font-semibold uppercase tracking-wider text-[#888888]">
+                    <tr className="border-b border-[#F0ECE4] text-[11px] font-medium uppercase tracking-wider text-[#888888]">
                       <th className="py-3 px-4">Fecha</th>
                       <th className="py-3 px-4">Cliente</th>
                       <th className="py-3 px-4">Servicio</th>
@@ -1182,7 +1199,7 @@ export default function AdminDashboard() {
                             <td className="py-3 px-4 font-medium text-[#111111]">{cl?.name || cl?.email || 'Cliente'}</td>
                             <td className="py-3 px-4 text-[#444444]">{svc?.serviceName || `Servicio #${pay.serviceId}`}</td>
                             <td className="py-3 px-4 text-[#666666]">{pay.culqiChargeId || '—'}</td>
-                            <td className="py-3 px-4 text-right font-semibold text-emerald-700">
+                            <td className="py-3 px-4 text-right font-medium text-emerald-700">
                               S/ {(pay.amountCents / 100).toFixed(2)}
                             </td>
                           </tr>
@@ -1199,16 +1216,16 @@ export default function AdminDashboard() {
                 <div className="w-full max-w-md bg-white border border-[#E5E0D8] rounded-3xl p-6 shadow-2xl">
                   <div className="flex items-start justify-between pb-4 mb-5 border-b border-[#F0ECE4]">
                     <div>
-                      <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#EA580C] mb-1">
+                      <span className="block text-[10px] font-medium uppercase tracking-widest text-[#EA580C] mb-1">
                         Renovación Manual
                       </span>
-                      <h3 className="text-lg font-semibold text-[#111111]">Registrar Pago</h3>
+                      <h3 className="text-lg font-medium text-[#111111]">Registrar Pago</h3>
                       <p className="text-xs text-[#666666] mt-0.5">{paymentModalService.serviceName}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setPaymentModalService(null)}
-                      className="w-8 h-8 rounded-full bg-[#FBF9F6] border border-[#E5E0D8] text-[#666666] hover:text-[#111111] flex items-center justify-center text-sm font-semibold cursor-pointer"
+                      className="w-8 h-8 rounded-full bg-[#FBF9F6] border border-[#E5E0D8] text-[#666666] hover:text-[#111111] flex items-center justify-center text-sm font-medium cursor-pointer"
                     >
                       ✕
                     </button>
@@ -1266,14 +1283,14 @@ export default function AdminDashboard() {
                       <button
                         type="button"
                         onClick={() => setPaymentModalService(null)}
-                        className="px-4 py-2.5 bg-[#FBF9F6] hover:bg-[#F3EFE8] border border-[#E5E0D8] text-[#444444] text-xs font-semibold rounded-xl cursor-pointer"
+                        className="px-4 py-2.5 bg-[#FBF9F6] hover:bg-[#F3EFE8] border border-[#E5E0D8] text-[#444444] text-xs font-medium rounded-xl cursor-pointer"
                       >
                         Cancelar
                       </button>
                       <button
                         type="submit"
                         disabled={isRegisteringPayment}
-                        className="px-5 py-2.5 bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+                        className="px-5 py-2.5 bg-[#111111] hover:bg-[#EA580C] text-white text-xs font-medium rounded-xl transition-colors cursor-pointer"
                       >
                         {isRegisteringPayment ? 'Registrando...' : 'Confirmar Pago'}
                       </button>
@@ -1307,7 +1324,7 @@ export default function AdminDashboard() {
                   <button
                     key={st.id}
                     onClick={() => setStatusFilter(st.id)}
-                    className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
+                    className={`px-3 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
                       statusFilter === st.id
                         ? 'bg-orange-50 text-orange-600 border border-orange-200'
                         : 'bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200'
@@ -1328,7 +1345,7 @@ export default function AdminDashboard() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="bg-slate-50 border-b border-slate-200 text-[11px] text-slate-500 uppercase font-semibold">
+                      <tr className="bg-slate-50 border-b border-slate-200 text-[11px] text-slate-500 uppercase font-medium">
                         <th className="py-3 px-4">Hoja N°</th>
                         <th className="py-3 px-4">Fecha Registro</th>
                         <th className="py-3 px-4">Fecha Respuesta</th>
@@ -1342,7 +1359,7 @@ export default function AdminDashboard() {
                     <tbody className="divide-y divide-slate-200">
                       {filteredClaims.map((claim) => (
                         <tr key={claim.id} className="hover:bg-slate-50/80 transition-colors">
-                          <td className="py-3 px-4 font-semibold text-orange-600">
+                          <td className="py-3 px-4 font-medium text-orange-600">
                             LR-{String(claim.id).padStart(5, '0')}
                           </td>
                           <td className="py-3 px-4 text-slate-600 whitespace-nowrap">
@@ -1350,7 +1367,7 @@ export default function AdminDashboard() {
                           </td>
                           <td className="py-3 px-4 text-slate-600 whitespace-nowrap">
                             {claim.providerResponseDate ? (
-                              <span className="font-semibold text-slate-800">
+                              <span className="font-medium text-slate-800">
                                 {formatDate(claim.providerResponseDate)}
                               </span>
                             ) : (
@@ -1358,12 +1375,12 @@ export default function AdminDashboard() {
                             )}
                           </td>
                           <td className="py-3 px-4">
-                            <span className="uppercase font-semibold text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                            <span className="uppercase font-medium text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
                               {claim.claimType}
                             </span>
                           </td>
                           <td className="py-3 px-4">
-                            <div className="font-semibold text-slate-900">{claim.fullName}</div>
+                            <div className="font-medium text-slate-900">{claim.fullName}</div>
                             <div className="text-[11px] text-slate-500">{claim.email}</div>
                           </td>
                           <td className="py-3 px-4 text-slate-700 whitespace-nowrap">
@@ -1374,7 +1391,7 @@ export default function AdminDashboard() {
                             <button
                               type="button"
                               onClick={() => openClaimModal(claim)}
-                              className={`px-3.5 py-1.5 rounded-lg font-semibold text-[11px] transition-colors cursor-pointer shadow-2xs ${
+                              className={`px-3.5 py-1.5 rounded-lg font-medium text-[11px] transition-colors cursor-pointer shadow-2xs ${
                                 claim.status === 'resolved'
                                   ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300'
                                   : 'bg-orange-50 hover:bg-orange-100 text-orange-600 border border-orange-200'
@@ -1404,7 +1421,7 @@ export default function AdminDashboard() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200 text-[11px] text-slate-500 uppercase font-semibold">
+                    <tr className="bg-slate-50 border-b border-slate-200 text-[11px] text-slate-500 uppercase font-medium">
                       <th className="py-3 px-4">Fecha</th>
                       <th className="py-3 px-4">Cliente / Empresa</th>
                       <th className="py-3 px-4">Contacto</th>
@@ -1418,7 +1435,7 @@ export default function AdminDashboard() {
                         <td className="py-3 px-4 text-slate-500 whitespace-nowrap align-top">
                           {formatDate(c.createdAt)}
                         </td>
-                        <td className="py-3 px-4 font-semibold text-slate-900 align-top">{c.name}</td>
+                        <td className="py-3 px-4 font-medium text-slate-900 align-top">{c.name}</td>
                         <td className="py-3 px-4 align-top">
                           <div className="text-slate-800 font-medium">{c.email}</div>
                           <div className="text-slate-500 text-[11px]">{c.phone || '-'}</div>
@@ -1432,14 +1449,14 @@ export default function AdminDashboard() {
                               href={`https://wa.me/51${c.phone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hola ${c.name}, te saludamos de AlphaSoft Innovation respecto a tu solicitud de contacto.`)}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold text-[11px]"
+                              className="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-medium text-[11px]"
                             >
                               WhatsApp
                             </a>
                           )}
                           <a
                             href={`mailto:${c.email}?subject=${encodeURIComponent('Respuesta a tu consulta — AlphaSoft Innovation')}`}
-                            className="inline-block px-2.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 font-semibold text-[11px]"
+                            className="inline-block px-2.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 font-medium text-[11px]"
                           >
                             Correo
                           </a>
@@ -1464,7 +1481,7 @@ export default function AdminDashboard() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200 text-[11px] text-slate-500 uppercase font-semibold">
+                    <tr className="bg-slate-50 border-b border-slate-200 text-[11px] text-slate-500 uppercase font-medium">
                       <th className="py-3 px-4">Fecha</th>
                       <th className="py-3 px-4">URL Analizada</th>
                       <th className="py-3 px-4">Puntaje</th>
@@ -1478,7 +1495,7 @@ export default function AdminDashboard() {
                         </td>
                         <td className="py-3 px-4 text-slate-900 font-medium">{s.url}</td>
                         <td className="py-3 px-4">
-                          <span className="font-semibold text-orange-600">{s.score || '-'} / 100</span>
+                          <span className="font-medium text-orange-600">{s.score || '-'} / 100</span>
                         </td>
                       </tr>
                     ))}
@@ -1504,14 +1521,14 @@ export default function AdminDashboard() {
                   <span className="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-orange-50 text-orange-600 border border-orange-200">
                     LR-{String(selectedClaim.id).padStart(5, '0')}
                   </span>
-                  <span className="uppercase text-[10px] font-semibold tracking-wider px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-700 border border-slate-300">
+                  <span className="uppercase text-[10px] font-medium tracking-wider px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-700 border border-slate-300">
                     {selectedClaim.claimType}
                   </span>
                   {getStatusBadge(selectedClaim.status)}
                   <span className="text-[11px] text-slate-500 hidden sm:inline ml-1">
                     • Registrado: {formatDate(selectedClaim.createdAt)}
                     {selectedClaim.providerResponseDate && (
-                      <span className="text-emerald-700 font-semibold ml-2">
+                      <span className="text-emerald-700 font-medium ml-2">
                         • Respuesta: {formatDate(selectedClaim.providerResponseDate)}
                       </span>
                     )}
@@ -1522,7 +1539,7 @@ export default function AdminDashboard() {
                   <button
                     type="button"
                     onClick={() => printClaimPdf(selectedClaim)}
-                    className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-xs shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-medium text-xs shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1.5"
                     title="Imprimir o Guardar como PDF"
                   >
                     <svg className="w-3.5 h-3.5 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1550,10 +1567,10 @@ export default function AdminDashboard() {
                   {/* 1. Identificación del Consumidor */}
                   <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
                     <div className="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-3">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                      <span className="text-[11px] font-medium uppercase tracking-wider text-slate-600">
                         1. Datos del Consumidor
                       </span>
-                      <span className="text-[11px] font-semibold text-slate-700 bg-white px-2.5 py-0.5 rounded border border-slate-200">
+                      <span className="text-[11px] font-medium text-slate-700 bg-white px-2.5 py-0.5 rounded border border-slate-200">
                         {selectedClaim.documentType}: {selectedClaim.documentNumber}
                       </span>
                     </div>
@@ -1561,17 +1578,17 @@ export default function AdminDashboard() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="sm:col-span-2">
                         <span className="text-[10px] font-medium text-slate-500 block">Nombre o Razón Social</span>
-                        <span className="text-sm font-semibold text-slate-900">{selectedClaim.fullName}</span>
+                        <span className="text-sm font-medium text-slate-900">{selectedClaim.fullName}</span>
                       </div>
                       <div>
                         <span className="text-[10px] font-medium text-slate-500 block">Correo Electrónico</span>
-                        <a href={`mailto:${selectedClaim.email}`} className="text-orange-600 hover:underline font-semibold break-all">
+                        <a href={`mailto:${selectedClaim.email}`} className="text-orange-600 hover:underline font-medium break-all">
                           {selectedClaim.email}
                         </a>
                       </div>
                       <div>
                         <span className="text-[10px] font-medium text-slate-500 block">Teléfono</span>
-                        <span className="text-slate-800 font-semibold">{selectedClaim.phone || 'No especificado'}</span>
+                        <span className="text-slate-800 font-medium">{selectedClaim.phone || 'No especificado'}</span>
                       </div>
                       <div className="sm:col-span-2">
                         <span className="text-[10px] font-medium text-slate-500 block">Domicilio</span>
@@ -1583,10 +1600,10 @@ export default function AdminDashboard() {
                   {/* 2. Bien Contratado */}
                   <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5 mb-3">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                      <span className="text-[11px] font-medium uppercase tracking-wider text-slate-600">
                         2. Bien Contratado ({selectedClaim.goodsType})
                       </span>
-                      <span className="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-md">
+                      <span className="text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-md">
                         Monto: {selectedClaim.claimedAmount ? `S/ ${selectedClaim.claimedAmount}` : 'No especificado'}
                       </span>
                     </div>
@@ -1598,7 +1615,7 @@ export default function AdminDashboard() {
                   {/* 3. Detalle y Pedido */}
                   <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3.5">
                     <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                      <span className="text-[11px] font-medium uppercase tracking-wider text-slate-600">
                         3. Fundamento del Reclamo
                       </span>
                       <span className="text-[11px] text-slate-500">
@@ -1607,7 +1624,7 @@ export default function AdminDashboard() {
                     </div>
 
                     <div className="pl-3 border-l-2 border-orange-500">
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-orange-600 block mb-1">
+                      <span className="text-[10px] font-medium uppercase tracking-wider text-orange-600 block mb-1">
                         Detalle de los Hechos
                       </span>
                       <p className="text-slate-800 leading-relaxed whitespace-pre-wrap">
@@ -1616,7 +1633,7 @@ export default function AdminDashboard() {
                     </div>
 
                     <div className="pl-3 border-l-2 border-amber-500 pt-1">
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-700 block mb-1">
+                      <span className="text-[10px] font-medium uppercase tracking-wider text-amber-700 block mb-1">
                         Pedido Concreto del Consumidor
                       </span>
                       <p className="text-slate-800 leading-relaxed whitespace-pre-wrap">
@@ -1633,11 +1650,11 @@ export default function AdminDashboard() {
                     <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col justify-between h-full space-y-4">
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between border-b border-slate-200 pb-2.5 gap-2">
-                          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 truncate">
+                          <span className="text-[11px] font-medium uppercase tracking-wider text-slate-600 truncate">
                             4. Respuesta de la Empresa
                           </span>
                           {selectedClaim.providerResponseDate && (
-                            <span className="text-[10px] font-semibold text-slate-700 bg-white px-2 py-0.5 rounded border border-slate-200 shrink-0 whitespace-nowrap">
+                            <span className="text-[10px] font-medium text-slate-700 bg-white px-2 py-0.5 rounded border border-slate-200 shrink-0 whitespace-nowrap">
                               {formatDate(selectedClaim.providerResponseDate)}
                             </span>
                           )}
@@ -1645,7 +1662,7 @@ export default function AdminDashboard() {
 
                         <div>
                           <span className="text-[10px] font-medium text-slate-500 block mb-1">Estado</span>
-                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             Atendido / Resuelto
                           </div>
@@ -1663,7 +1680,7 @@ export default function AdminDashboard() {
                         <button
                           type="button"
                           onClick={() => printClaimPdf(selectedClaim)}
-                          className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
+                          className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
                         >
                           <svg className="w-3.5 h-3.5 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
@@ -1673,7 +1690,7 @@ export default function AdminDashboard() {
                         <button
                           type="button"
                           onClick={() => setSelectedClaim(null)}
-                          className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+                          className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors cursor-pointer"
                         >
                           Cerrar
                         </button>
@@ -1687,13 +1704,13 @@ export default function AdminDashboard() {
                     >
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
-                          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                          <span className="text-[11px] font-medium uppercase tracking-wider text-slate-600">
                             4. Respuesta de la Empresa
                           </span>
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-700 mb-1.5">
+                          <label className="block text-[11px] font-medium text-slate-700 mb-1.5">
                             Estado
                           </label>
                           <select
@@ -1714,7 +1731,7 @@ export default function AdminDashboard() {
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-700 mb-1.5">
+                          <label className="block text-[11px] font-medium text-slate-700 mb-1.5">
                             Detalle de la Respuesta
                           </label>
                           <textarea
@@ -1743,7 +1760,7 @@ export default function AdminDashboard() {
 
                         {saveMessage && (
                           <div
-                            className={`p-2.5 rounded-lg text-[11px] text-center font-semibold ${
+                            className={`p-2.5 rounded-lg text-[11px] text-center font-medium ${
                               saveMessage.type === 'success'
                                 ? 'bg-emerald-50 border border-emerald-200 text-emerald-700'
                                 : 'bg-red-50 border border-red-200 text-red-600'
@@ -1758,14 +1775,14 @@ export default function AdminDashboard() {
                         <button
                           type="button"
                           onClick={() => setSelectedClaim(null)}
-                          className="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold transition-colors cursor-pointer"
+                          className="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-medium transition-colors cursor-pointer"
                         >
                           Cancelar
                         </button>
                         <button
                           type="submit"
                           disabled={isSavingClaim}
-                          className="flex-1 sm:flex-none px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 hover:from-amber-400 hover:to-red-500 text-white text-xs font-semibold shadow-md shadow-orange-500/20 transition-all cursor-pointer"
+                          className="flex-1 sm:flex-none px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 hover:from-amber-400 hover:to-red-500 text-white text-xs font-medium shadow-md shadow-orange-500/20 transition-all cursor-pointer"
                         >
                           {isSavingClaim ? 'Procesando...' : 'Guardar y Notificar'}
                         </button>
