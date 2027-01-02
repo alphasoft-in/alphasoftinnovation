@@ -3,9 +3,16 @@ import { formatPeruDateTime } from '../lib/dateUtils.js';
 import { printClaimPdf } from '../lib/claimPdf.js';
 
 export default function AdminDashboard() {
-  const [token, setToken] = useState('');
-  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
-  const [adminUser, setAdminUser] = useState(null);
+  const [token, setToken] = useState(() =>
+    typeof window !== 'undefined' ? sessionStorage.getItem('alphasoft_admin_token') || '' : ''
+  );
+  const [adminUser, setAdminUser] = useState(() => {
+    if (typeof window === 'undefined') return null;
+    const savedToken = sessionStorage.getItem('alphasoft_admin_token');
+    if (!savedToken) return null;
+    const savedEmail = sessionStorage.getItem('alphasoft_admin_email');
+    return { email: savedEmail || 'rtipiani@gmail.com', role: 'Superadministrador' };
+  });
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -61,14 +68,9 @@ export default function AdminDashboard() {
   const [saveMessage, setSaveMessage] = useState(null);
 
   useEffect(() => {
-    const savedToken = sessionStorage.getItem('alphasoft_admin_token');
-    const savedEmail = sessionStorage.getItem('alphasoft_admin_email');
-    if (savedToken) {
-      setToken(savedToken);
-      setAdminUser({ email: savedEmail || 'rtipiani@gmail.com', role: 'Superadministrador' });
-      fetchDashboardData(savedToken);
+    if (token) {
+      fetchDashboardData(token);
     }
-    setIsCheckingAuth(false);
   }, []);
 
   const fetchDashboardData = async (authToken) => {
@@ -253,21 +255,6 @@ export default function AdminDashboard() {
       </span>
     );
   };
-
-  if (isCheckingAuth) {
-    return (
-      <div className="min-h-screen bg-[#FBF9F6] flex items-center justify-center p-6">
-        <div className="w-full max-w-md space-y-4 animate-pulse">
-          <div className="h-8 w-40 bg-[#E5E0D8] rounded-xl mx-auto" />
-          <div className="h-48 bg-white border border-[#E5E0D8] rounded-2xl p-6 space-y-3">
-            <div className="h-4 w-3/4 bg-[#F3EFE8] rounded" />
-            <div className="h-4 w-1/2 bg-[#F3EFE8] rounded" />
-            <div className="h-10 w-full bg-[#F3EFE8] rounded-xl mt-4" />
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   // Vista 1: Login de Superadministrador (Tema Editorial Claro)
   if (!token) {
